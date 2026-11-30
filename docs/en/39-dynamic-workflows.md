@@ -157,6 +157,10 @@ log(`Done — ${results.filter((r) => r && r.confirmed).length} confirmed issues
 
 - **`CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL`** — runs every workflow agent on one model while other subagents keep theirs. See [[23-environment-variables]].
 
+### New in v2.1.333
+
+- **Stop one workflow agent** — Claude can stop one running agent of a workflow while the others continue.
+
 ---
 
 ---

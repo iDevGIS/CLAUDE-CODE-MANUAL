@@ -157,6 +157,10 @@ log(`Done — ${results.filter((r) => r && r.confirmed).length} confirmed issues
 
 - **`CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL`** — ให้ทุก agent ใน workflow รันบนโมเดลเดียว ขณะที่ subagent อื่นยังใช้โมเดลของตัวเอง ดู [[23-environment-variables]]
 
+### 🆕 ใหม่ใน v2.1.333
+
+- **หยุด agent ตัวเดียวใน workflow** — Claude หยุด agent ที่กำลังรันอยู่ตัวหนึ่งของ workflow ได้ ขณะที่ตัวอื่นยังทำงานต่อ
+
 ---
 
 ---

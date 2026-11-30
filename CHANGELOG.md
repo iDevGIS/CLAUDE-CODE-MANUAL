@@ -25,6 +25,28 @@
 
 ---
 
+## [1.118.0] — 2026-12-01
+
+### Compatibility
+- **Claude Code:** `v2.1.333+`
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.333": `--allowedTools` / `--tools` ต้องใส่รายการเป็นค่าเดียว (เช่น `--allowedTools "Read,Edit,Write"`) · SDK session ปิด background command/monitor/wakeup เมื่อ host หายไปและไม่มี subagent รัน (`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` ปิดพฤติกรรมนี้, stream-json มีบรรทัด `keep_alive`)
+- **ch.03 Slash Commands** — section "New in v2.1.333": `/code-review` ทำตาม `REVIEW.md` ที่ root ของ default branch · แท็บ Built-in ใน `/plugin` + สวิตช์ "Example prompts" · `/stickers`, `/radio`, spinner tip, example prompt, progress bar และเครื่องหมาย busy บน tab title ย้ายเป็น built-in plugin ที่ปิดได้
+- **ch.06 Configuration** — section "New in v2.1.333": OTel `claude_code.plugin_event` จาก mod · Code Mode ใช้ได้เมื่อเปิด OTel tracing (span ต่อ tool call) · compaction ไม่แนบไฟล์ที่อัปโหลด/ดาวน์โหลด/ผล tool ที่บันทึกไว้กลับเข้ามา
+- **ch.18 Plugins** — section "New in v2.1.333": `claude plugin validate` มี `Runs` list, ชื่อที่ mod register ใน `--json` และแสดง mod ที่ `ui.key` อาจกิน Enter · `/plugin` แท็บ Built-in + แถว `Used by` + คำเตือน skill folder ชื่อซ้ำ · mod API ใหม่ (ไฮไลต์) · พฤติกรรม mod ที่เปลี่ยน (`/compact` → door `compaction`, `next.origin` เพิ่ม `pluginId`, `session.end` reason `unload`)
+- **ch.39 Dynamic Workflows** (atomic) — section "New in v2.1.333": Claude หยุด agent ตัวเดียวของ workflow ได้ขณะที่ตัวอื่นยังรันต่อ
+- **ch.23 Environment Variables** — แถว `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP`, `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`
+- README / README.EN — แถว What's-new (v2.1.333)
+
+### Changed
+- Version strings `2.1.332` → `2.1.333` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.333` — release ใหญ่ที่เน้น mod API, ย้ายของเสริมใน UI เป็น built-in plugin, `/code-review` อ่าน `REVIEW.md`, และเปลี่ยนพฤติกรรม SDK/CLI (ส่วนที่เหลือของ release เป็น bug fix / UI polish / VS Code)
+
+---
+
 ## [1.117.0] — 2026-11-25
 
 ### Compatibility
@@ -2630,6 +2652,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.118.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.117.0...v1.118.0
 [1.117.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.116.0...v1.117.0
 [1.116.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.115.0...v1.116.0
 [1.115.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.114.0...v1.115.0

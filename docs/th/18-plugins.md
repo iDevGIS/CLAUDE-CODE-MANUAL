@@ -276,6 +276,13 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **`optionalDependencies` ใน plugin manifest** — plugin ที่ติดตั้งมาพร้อมกับ plugin ที่ระบุมันไว้ แต่ปิดหรือถอนการติดตั้งแยกเองได้ · notice ตอน plugin auto-update จะบอกชื่อ plugin ที่เพิ่งติดตั้งในฐานะ dependency แยกจาก plugin ที่อัปเดต
 - **การเปลี่ยนแปลงที่กำลังจะมา: marketplace แบบ managed auto-update เป็นค่าเริ่มต้น** — ใน release ในอนาคต (ตั้งแต่ 30 พฤศจิกายน 2026 เป็นต้นไป) plugin marketplace ใน managed `extraKnownMarketplaces` จะ auto-update โดย default · ตั้ง `"autoUpdate": false` ที่ entry นั้นเพื่อไม่เข้าร่วม ดู [[06-configuration]]
 
+### 🆕 ใหม่ใน v2.1.333
+
+- **`claude plugin validate` แสดงข้อมูลมากขึ้น** — มีรายการ `Runs` ของคำสั่งและ server ที่ไฟล์ของ plugin หรือ marketplace เองระบุไว้ · `--json` เพิ่มชื่อที่ mod register (พร้อมเครื่องหมายบน call ที่อาจ register ชื่ออื่น) · และแสดง mod ที่ hook `ui.key` อาจกิน Enter ในช่อง prompt
+- **ของใหม่ใน `/plugin`** — แท็บ Built-in แสดง built-in plugin แยกตามกลุ่ม (และตัวที่ setting ขององค์กรล็อกเปิดหรือปิดไว้), แถว `Used by` แสดง mod ที่เรียก noun ที่ mod อื่นให้ไว้ และคำเตือนที่บอกชื่อโฟลเดอร์เมื่อ skill folder ของ plugin สองตัวได้ชื่อเดียวกัน ดู [[03-slash-commands]]
+- **API ใหม่สำหรับ mod (ไฮไลต์)** — `$.session.load` พร้อม event `session.load` ที่ veto ได้สำหรับ `/resume`, `/clear`, `/branch` และ `/rewind` · event `session.state` (busy, waiting, idle) · event `ui.key` · `$.ui.render` · `$.model.stream` และ `schema`/`thinking` บน `$.model.complete` · `$.http.stream` · `$.fs.remove`, `$.fs.rename`, `$.fs.copy` และ compare-and-set (`ifVersion`) บน `$.fs` และ `$.store` · `lasts: "transcript"` บน `$.state.set` · trait ของ tool บน `$.tool.register` · `dispose()` บนค่าที่ register call คืนมา · `$.session.waitUntil` (รอได้สูงสุด 30 วินาทีตอนจบใน `-p` และ SDK) · `wait: false` และ `consent` บน `$.prompt.submit` · render site `Ask` และ `Placeholder` · `promptCache` ใน `$.session.usage()` · mod ส่ง record ไป OpenTelemetry ได้ในชื่อ `claude_code.plugin_event` ดู [[06-configuration]]
+- **พฤติกรรม mod ที่เปลี่ยน** — output ของ `/compact` ไปถึง `session.append` ผ่าน door `compaction` แล้ว ซึ่งทำให้ mod ที่ match มันบน door `command` พัง · `next.origin` บน `$` call ของ mod เพิ่ม `pluginId` (และ `isOfficial`) ทำให้ test ของ mod ที่เทียบ origin แบบตรงตัวต้องใส่ field ใหม่ · `session.end` ถูกเรียกเมื่อ Claude Code restart ตัวเอง และด้วย reason `unload` เมื่อ plugin ของ mod ถูกปิดหรือถอนการติดตั้ง
+
 ---
 
 ---

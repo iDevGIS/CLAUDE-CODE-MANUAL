@@ -333,6 +333,11 @@ related:
 ### 🆕 ใหม่ใน v2.1.330
 - **scheduled task แบบวนซ้ำและ `/loop` รันได้นานสุด 30 วัน** (เดิม 7 วัน) ตราบที่ session ยังเปิดอยู่ และบอกเมื่อหมดอายุ · task ที่สร้างก่อน release นี้ยังจบที่ 7 วันเหมือนเดิม ดู [[20-scheduled-tasks]]
 
+### 🆕 ใหม่ใน v2.1.333
+- **`/code-review` ทำตาม `REVIEW.md`** — review แบบ local จะทำตาม `REVIEW.md` ที่ root บน default branch ของ repository
+- **แท็บ Built-in ใน `/plugin`** — แสดง built-in plugin แยกตามกลุ่มด้วยชื่อที่อ่านง่าย และบอกตัวที่ setting ขององค์กรล็อกเปิดหรือปิดไว้ · มีสวิตช์ "Example prompts" สำหรับปิดตัวอย่าง "Try …" ดู [[18-plugins]]
+- **ของเสริมย้ายไปเป็น built-in plugin** — `/stickers`, `/radio`, spinner tip และคำที่มากับตัวโปรแกรม, example prompt, progress bar ของ terminal และเครื่องหมาย busy บน title ของแท็บ ต้องให้ built-in plugin ของมันทำงานอยู่ และปิดได้ใน `/plugin` · tip จาก `spinnerTipsOverride` และ `spinnerVerbs` ยังแสดงเหมือนเดิม · คำสั่งที่ built-in plugin ของมันปิดอยู่หรือไม่ได้รันจะบอกชื่อ plugin ตามที่ `/plugin` แสดง
+
 ---
 
 ---

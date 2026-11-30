@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.332         │
+│ Welcome to Claude Code v2.1.333         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -732,6 +732,11 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 
 - **API connectivity section in `claude doctor`** — reports whether the API can be reached, with the HTTP status or the error, or says why it wasn't tested.
 
+### New in v2.1.333
+
+- **`--allowedTools` / `--tools` take the list as one value** — some lists given as several values now stop the launch; write the list in one value, such as `--allowedTools "Read,Edit,Write"`.
+- **SDK sessions end background work when the host is gone** — background commands, monitors and wakeups end once the host has gone and no subagent runs; `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out, and stream-json output adds `keep_alive` lines. See [[23-environment-variables]].
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1103,7 +1108,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.332
+- run: npm install -g @anthropic-ai/claude-code@2.1.333
 ```
 
 ---

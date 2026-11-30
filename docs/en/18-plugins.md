@@ -276,6 +276,13 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **`optionalDependencies` in plugin manifests** — plugins that install with the plugin listing them, but can be disabled or uninstalled on their own. The plugin auto-update notice names plugins it newly installs as dependencies, separately from updated ones.
 - **Coming change: managed marketplaces auto-update by default** — in a future release, on or after November 30, 2026, plugin marketplaces in managed `extraKnownMarketplaces` will auto-update by default; set `"autoUpdate": false` on an entry to opt it out. See [[06-configuration]].
 
+### New in v2.1.333
+
+- **`claude plugin validate` shows more** — a `Runs` list of the commands and servers a plugin's or marketplace's own files name; `--json` adds the names a mod registers (marking calls that may register other names); it also lists mods whose `ui.key` hook may take Enter in the prompt box.
+- **`/plugin` additions** — a Built-in tab listing built-in plugins by group (and the ones your organization's settings lock on or off), a `Used by` row listing the mods that call a noun a mod provides, and a warning naming the folders when two plugin skill folders get the same name. See [[03-slash-commands]].
+- **Mod API additions (highlights)** — `$.session.load` plus a vetoable `session.load` event for `/resume`, `/clear`, `/branch` and `/rewind`; a `session.state` event (busy, waiting, idle); the `ui.key` event; `$.ui.render`; `$.model.stream`, and `schema`/`thinking` on `$.model.complete`; `$.http.stream`; `$.fs.remove`, `$.fs.rename`, `$.fs.copy` and compare-and-set (`ifVersion`) on `$.fs` and `$.store`; `lasts: "transcript"` on `$.state.set`; tool traits on `$.tool.register`; `dispose()` on register calls; `$.session.waitUntil` (up to 30 seconds at exit in `-p` and SDK runs); `wait: false` and `consent` on `$.prompt.submit`; `Ask` and `Placeholder` render sites; `promptCache` in `$.session.usage()`. Mods can also send records to OpenTelemetry as `claude_code.plugin_event` — see [[06-configuration]].
+- **Mod behavior changes** — `/compact` output now reaches `session.append` by door `compaction`, which breaks mods matching it on door `command`; `next.origin` on a mod's own `$` calls adds `pluginId` (and `isOfficial`), so mod tests comparing that origin exactly need the new fields; `session.end` fires when Claude Code restarts itself and, with reason `unload`, when the mod's plugin is turned off or uninstalled.
+
 ---
 
 ---

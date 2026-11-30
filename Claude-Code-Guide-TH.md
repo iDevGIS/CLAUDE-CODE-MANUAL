@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.332         │
+│ Welcome to Claude Code v2.1.333         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -836,6 +836,11 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (uni
 
 - **ส่วน API connectivity ใน `claude doctor`** — บอกว่าเชื่อมต่อ API ได้หรือไม่ พร้อม HTTP status หรือ error หรือบอกเหตุผลที่ไม่ได้ทดสอบ
 
+### 🆕 ใหม่ใน v2.1.333
+
+- **`--allowedTools` / `--tools` รับรายการเป็นค่าเดียว** — รายการบางแบบที่ส่งเป็นหลายค่าจะหยุดการเปิดใช้งานแล้ว · ให้เขียนรายการในค่าเดียว เช่น `--allowedTools "Read,Edit,Write"`
+- **SDK session ปิดงาน background เมื่อ host หายไป** — background command, monitor และ wakeup จะจบเมื่อ host หายไปแล้วและไม่มี subagent รันอยู่ · ตั้ง `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` เพื่อไม่ใช้พฤติกรรมนี้ และ output แบบ stream-json จะมีบรรทัด `keep_alive` เพิ่ม
+
 ---
 
 ### 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1167,7 +1172,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.332
+- run: npm install -g @anthropic-ai/claude-code@2.1.333
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1520,6 +1525,11 @@ claude -p "..."              # ถามเร็ว ๆ
 
 ### 🆕 ใหม่ใน v2.1.330
 - **scheduled task แบบวนซ้ำและ `/loop` รันได้นานสุด 30 วัน** (เดิม 7 วัน) ตราบที่ session ยังเปิดอยู่ และบอกเมื่อหมดอายุ · task ที่สร้างก่อน release นี้ยังจบที่ 7 วันเหมือนเดิม
+
+### 🆕 ใหม่ใน v2.1.333
+- **`/code-review` ทำตาม `REVIEW.md`** — review แบบ local จะทำตาม `REVIEW.md` ที่ root บน default branch ของ repository
+- **แท็บ Built-in ใน `/plugin`** — แสดง built-in plugin แยกตามกลุ่มด้วยชื่อที่อ่านง่าย และบอกตัวที่ setting ขององค์กรล็อกเปิดหรือปิดไว้ · มีสวิตช์ "Example prompts" สำหรับปิดตัวอย่าง "Try …"
+- **ของเสริมย้ายไปเป็น built-in plugin** — `/stickers`, `/radio`, spinner tip และคำที่มากับตัวโปรแกรม, example prompt, progress bar ของ terminal และเครื่องหมาย busy บน title ของแท็บ ต้องให้ built-in plugin ของมันทำงานอยู่ และปิดได้ใน `/plugin` · tip จาก `spinnerTipsOverride` และ `spinnerVerbs` ยังแสดงเหมือนเดิม · คำสั่งที่ built-in plugin ของมันปิดอยู่หรือไม่ได้รันจะบอกชื่อ plugin ตามที่ `/plugin` แสดง
 
 ---
 
@@ -2473,6 +2483,11 @@ Skill(commit)                    # Skill เฉพาะ
 - **`--model default` / การเลือก Default จะ step down** ไปโมเดลที่เก่ากว่าเมื่อโมเดลนั้นใช้ไม่ได้ แทนที่จะหยุดพร้อม error · ใน auto mode จะลงไปเฉพาะโมเดลที่ auto mode รับเท่านั้น
 - **OpenTelemetry** — event ใหม่ `assistant_response` สำหรับข้อความที่ Claude ส่งผ่าน SendUserMessage หรือ message tool ของ Cowork เมื่อเปิด response logging · `tool_input` ของข้อความนั้นแสดงแค่ความยาว เว้นแต่ตั้ง `OTEL_LOG_ASSISTANT_RESPONSES=1` · session ใน Code tab ของ desktop ใช้ `service.name` default เป็น `claude-code-desktop` (อัปเดต filter ที่อิง `claude-code` หรือตั้ง `OTEL_SERVICE_NAME` เพื่อคงชื่อเดิม)
 - **`awsCredentialExport` timeout หลัง 10 นาที** แทนที่จะรอไม่มีที่สิ้นสุด
+
+### 🆕 ใหม่ใน v2.1.333
+
+- **OpenTelemetry** — mod ใดก็ได้ส่ง record ของตัวเองไปยัง collector ได้ในชื่อ `claude_code.plugin_event` · Code Mode ใช้ได้แล้วใน session ที่เปิด OpenTelemetry tracing และทุก tool call ที่โค้ดของมันเรียกจะมี span ของตัวเอง
+- **Compaction ไม่แนบไฟล์กลับเข้ามาอีก** — ไฟล์ที่อัปโหลด, ไฟล์ที่ดาวน์โหลด และผลลัพธ์ tool ที่บันทึกไว้ จะไม่ถูกแนบกลับหลัง compaction · Claude จะอ่านใหม่เองเมื่อจำเป็น
 
 ---
 
@@ -4520,6 +4535,13 @@ claude --plugin-dir ./my-plugin
 - **`optionalDependencies` ใน plugin manifest** — plugin ที่ติดตั้งมาพร้อมกับ plugin ที่ระบุมันไว้ แต่ปิดหรือถอนการติดตั้งแยกเองได้ · notice ตอน plugin auto-update จะบอกชื่อ plugin ที่เพิ่งติดตั้งในฐานะ dependency แยกจาก plugin ที่อัปเดต
 - **การเปลี่ยนแปลงที่กำลังจะมา: marketplace แบบ managed auto-update เป็นค่าเริ่มต้น** — ใน release ในอนาคต (ตั้งแต่ 30 พฤศจิกายน 2026 เป็นต้นไป) plugin marketplace ใน managed `extraKnownMarketplaces` จะ auto-update โดย default · ตั้ง `"autoUpdate": false` ที่ entry นั้นเพื่อไม่เข้าร่วม
 
+### 🆕 ใหม่ใน v2.1.333
+
+- **`claude plugin validate` แสดงข้อมูลมากขึ้น** — มีรายการ `Runs` ของคำสั่งและ server ที่ไฟล์ของ plugin หรือ marketplace เองระบุไว้ · `--json` เพิ่มชื่อที่ mod register (พร้อมเครื่องหมายบน call ที่อาจ register ชื่ออื่น) · และแสดง mod ที่ hook `ui.key` อาจกิน Enter ในช่อง prompt
+- **ของใหม่ใน `/plugin`** — แท็บ Built-in แสดง built-in plugin แยกตามกลุ่ม (และตัวที่ setting ขององค์กรล็อกเปิดหรือปิดไว้), แถว `Used by` แสดง mod ที่เรียก noun ที่ mod อื่นให้ไว้ และคำเตือนที่บอกชื่อโฟลเดอร์เมื่อ skill folder ของ plugin สองตัวได้ชื่อเดียวกัน
+- **API ใหม่สำหรับ mod (ไฮไลต์)** — `$.session.load` พร้อม event `session.load` ที่ veto ได้สำหรับ `/resume`, `/clear`, `/branch` และ `/rewind` · event `session.state` (busy, waiting, idle) · event `ui.key` · `$.ui.render` · `$.model.stream` และ `schema`/`thinking` บน `$.model.complete` · `$.http.stream` · `$.fs.remove`, `$.fs.rename`, `$.fs.copy` และ compare-and-set (`ifVersion`) บน `$.fs` และ `$.store` · `lasts: "transcript"` บน `$.state.set` · trait ของ tool บน `$.tool.register` · `dispose()` บนค่าที่ register call คืนมา · `$.session.waitUntil` (รอได้สูงสุด 30 วินาทีตอนจบใน `-p` และ SDK) · `wait: false` และ `consent` บน `$.prompt.submit` · render site `Ask` และ `Placeholder` · `promptCache` ใน `$.session.usage()`
+- **พฤติกรรม mod ที่เปลี่ยน** — output ของ `/compact` ไปถึง `session.append` ผ่าน door `compaction` แล้ว ซึ่งทำให้ mod ที่ match มันบน door `command` พัง · `next.origin` บน `$` call ของ mod เพิ่ม `pluginId` (และ `isOfficial`) ทำให้ test ของ mod ที่เทียบ origin แบบตรงตัวต้องใส่ field ใหม่ · `session.end` ถูกเรียกเมื่อ Claude Code restart ตัวเอง และด้วย reason `unload` เมื่อ plugin ของ mod ถูกปิดหรือถอนการติดตั้ง
+
 ---
 
 ## 19. Session Management
@@ -4990,6 +5012,8 @@ your-project/
 | `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | ขอ response ของโมเดลแบบไม่บีบอัด สำหรับใช้หลัง proxy ที่ตัด response แบบบีบอัดทิ้ง · ยังไม่แนะนำสำหรับ self-hosted runner หรือ Remote Control *(v2.1.331)* |
 | `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` | ตั้ง `1` บน Claude apps gateway ที่ใช้ `oidc.use_proxy: true` — request ตอน sign-in จะส่ง hostname ของ IdP แบบ `https` ให้ proxy แม้ตั้ง `NO_PROXY` ไว้ *(v2.1.331)* |
 | `VERTEX_REGION_CLAUDE_5_5_SONNET` | region ที่ `sonnet` และ background request บน Google Cloud's Agent Platform อ่าน · ถ้าตั้งไว้แค่ตัวแปร `4_5` จะไปที่ `CLOUD_ML_REGION` หรือ `us-east5` *(v2.1.332)* |
+| `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` | ตั้ง `1` เพื่อหยุด PowerShell parser ที่ช้าก่อนที่ตัว retry จะเริ่ม ไม่ให้สองตัวรันพร้อมกัน *(v2.1.333)* |
+| `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | ปรับจำนวนครั้งติดกันที่ hook `asyncRewake` ซึ่ง exit ด้วย code 2 ซ้ำ ๆ จะปลุก Claude ได้ก่อนหยุดปลุก (default 8) *(v2.1.333)* |
 
 > `env` ใน `.claude/settings.json` ระดับ project ตั้ง `CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_TMPDIR` หรือ `TMPDIR`/`TMP`/`TEMP` ไม่ได้แล้ว — ให้ตั้งใน shell, user settings หรือ managed settings แทน *(v2.1.251)*
 
@@ -6321,7 +6345,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.332`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.333`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

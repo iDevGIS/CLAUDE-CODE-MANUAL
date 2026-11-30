@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.332         │
+│ Welcome to Claude Code v2.1.333         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.332
+- run: npm install -g @anthropic-ai/claude-code@2.1.333
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1181,6 +1181,11 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 ### New in v2.1.331
 
 - **API connectivity section in `claude doctor`** — reports whether the API can be reached, with the HTTP status or the error, or says why it wasn't tested.
+
+### New in v2.1.333
+
+- **`--allowedTools` / `--tools` take the list as one value** — some lists given as several values now stop the launch; write the list in one value, such as `--allowedTools "Read,Edit,Write"`.
+- **SDK sessions end background work when the host is gone** — background commands, monitors and wakeups end once the host has gone and no subagent runs; `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out, and stream-json output adds `keep_alive` lines.
 
 ---
 
@@ -1526,6 +1531,11 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 
 ### New in v2.1.330
 - **Recurring scheduled tasks and `/loop` run up to 30 days** instead of 7 while their session keeps running, and say when they end; tasks made before this release still end at 7 days.
+
+### New in v2.1.333
+- **`/code-review` follows `REVIEW.md`** — local reviews now follow the root `REVIEW.md` on your repository's default branch.
+- **Built-in tab in `/plugin`** — lists built-in plugins by group with plain names and shows the ones your organization's settings lock on or off; an "Example prompts" switch turns the "Try …" examples off.
+- **Extras moved into built-in plugins** — `/stickers`, `/radio`, shipped spinner tips and words, example prompts, the terminal progress bar and the tab title's busy mark now need their built-in plugins running and can be turned off in `/plugin`; `spinnerTipsOverride` tips and `spinnerVerbs` still show. A command whose built-in plugin is off or not running names the plugin as `/plugin` lists it.
 
 ---
 
@@ -2479,6 +2489,11 @@ Skill(commit)                    # Specific skill
 - **`--model default` / a Default pick steps down** to an older model when that model isn't available, instead of stopping with an error; in auto mode, only to a model auto mode accepts.
 - **OpenTelemetry** — new `assistant_response` event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on; `tool_input` for that text shows only its length unless `OTEL_LOG_ASSISTANT_RESPONSES=1`; desktop Code tab sessions default `service.name` to `claude-code-desktop` (update filters keyed on `claude-code`, or set `OTEL_SERVICE_NAME` to keep the old name).
 - **`awsCredentialExport` times out after 10 minutes** instead of waiting forever.
+
+### New in v2.1.333
+
+- **OpenTelemetry** — any mod can send its own records to your collector as `claude_code.plugin_event`; Code Mode is now available in sessions with OpenTelemetry tracing on, and each tool call its code makes gets its own spans.
+- **Compaction no longer re-attaches files** — uploaded files, downloads and saved tool results are not re-attached after compaction; Claude reads them again when it needs them.
 
 ---
 
@@ -4531,6 +4546,13 @@ claude --plugin-dir ./my-plugin
 - **`optionalDependencies` in plugin manifests** — plugins that install with the plugin listing them, but can be disabled or uninstalled on their own. The plugin auto-update notice names plugins it newly installs as dependencies, separately from updated ones.
 - **Coming change: managed marketplaces auto-update by default** — in a future release, on or after November 30, 2026, plugin marketplaces in managed `extraKnownMarketplaces` will auto-update by default; set `"autoUpdate": false` on an entry to opt it out.
 
+### New in v2.1.333
+
+- **`claude plugin validate` shows more** — a `Runs` list of the commands and servers a plugin's or marketplace's own files name; `--json` adds the names a mod registers (marking calls that may register other names); it also lists mods whose `ui.key` hook may take Enter in the prompt box.
+- **`/plugin` additions** — a Built-in tab listing built-in plugins by group (and the ones your organization's settings lock on or off), a `Used by` row listing the mods that call a noun a mod provides, and a warning naming the folders when two plugin skill folders get the same name.
+- **Mod API additions (highlights)** — `$.session.load` plus a vetoable `session.load` event for `/resume`, `/clear`, `/branch` and `/rewind`; a `session.state` event (busy, waiting, idle); the `ui.key` event; `$.ui.render`; `$.model.stream`, and `schema`/`thinking` on `$.model.complete`; `$.http.stream`; `$.fs.remove`, `$.fs.rename`, `$.fs.copy` and compare-and-set (`ifVersion`) on `$.fs` and `$.store`; `lasts: "transcript"` on `$.state.set`; tool traits on `$.tool.register`; `dispose()` on register calls; `$.session.waitUntil` (up to 30 seconds at exit in `-p` and SDK runs); `wait: false` and `consent` on `$.prompt.submit`; `Ask` and `Placeholder` render sites; `promptCache` in `$.session.usage()`.
+- **Mod behavior changes** — `/compact` output now reaches `session.append` by door `compaction`, which breaks mods matching it on door `command`; `next.origin` on a mod's own `$` calls adds `pluginId` (and `isOfficial`), so mod tests comparing that origin exactly need the new fields; `session.end` fires when Claude Code restarts itself and, with reason `unload`, when the mod's plugin is turned off or uninstalled.
+
 ---
 
 ## 19. Session Management
@@ -5001,6 +5023,8 @@ your-project/
 | `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | Asks for uncompressed model responses, for use behind a proxy that cuts compressed ones off; not advised yet for self-hosted runners or Remote Control. *(v2.1.331)* |
 | `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` | Set `1` on a Claude apps gateway with `oidc.use_proxy: true`: sign-in requests hand the proxy an `https` IdP's hostname even with `NO_PROXY` set. *(v2.1.331)* |
 | `VERTEX_REGION_CLAUDE_5_5_SONNET` | Region that `sonnet` and background requests on Google Cloud's Agent Platform read; with only the `4_5` variable set they go to `CLOUD_ML_REGION` or `us-east5`. *(v2.1.332)* |
+| `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` | Set `1` to stop a slow PowerShell parser before its retry starts, so the two don't run together. *(v2.1.333)* |
+| `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | Changes how many times in a row an `asyncRewake` hook that keeps exiting with code 2 may wake Claude before wakes stop (default 8). *(v2.1.333)* |
 
 > Project-level `.claude/settings.json` `env` can no longer set `CLAUDE_CONFIG_DIR`, `CLAUDE_CODE_TMPDIR`, or `TMPDIR`/`TMP`/`TEMP` — set them in your shell, user, or managed settings instead. *(v2.1.251)*
 
@@ -6335,7 +6359,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.332`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.333`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

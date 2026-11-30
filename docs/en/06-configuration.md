@@ -474,6 +474,11 @@ Set the `model` key to any of these (newest → cheapest):
 - **OpenTelemetry** — new `assistant_response` event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on; `tool_input` for that text shows only its length unless `OTEL_LOG_ASSISTANT_RESPONSES=1`; desktop Code tab sessions default `service.name` to `claude-code-desktop` (update filters keyed on `claude-code`, or set `OTEL_SERVICE_NAME` to keep the old name).
 - **`awsCredentialExport` times out after 10 minutes** instead of waiting forever.
 
+### New in v2.1.333
+
+- **OpenTelemetry** — any mod can send its own records to your collector as `claude_code.plugin_event`; Code Mode is now available in sessions with OpenTelemetry tracing on, and each tool call its code makes gets its own spans. See [[18-plugins]].
+- **Compaction no longer re-attaches files** — uploaded files, downloads and saved tool results are not re-attached after compaction; Claude reads them again when it needs them.
+
 ---
 
 ---

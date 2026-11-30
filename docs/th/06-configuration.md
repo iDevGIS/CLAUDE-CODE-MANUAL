@@ -474,6 +474,11 @@ related:
 - **OpenTelemetry** — event ใหม่ `assistant_response` สำหรับข้อความที่ Claude ส่งผ่าน SendUserMessage หรือ message tool ของ Cowork เมื่อเปิด response logging · `tool_input` ของข้อความนั้นแสดงแค่ความยาว เว้นแต่ตั้ง `OTEL_LOG_ASSISTANT_RESPONSES=1` · session ใน Code tab ของ desktop ใช้ `service.name` default เป็น `claude-code-desktop` (อัปเดต filter ที่อิง `claude-code` หรือตั้ง `OTEL_SERVICE_NAME` เพื่อคงชื่อเดิม)
 - **`awsCredentialExport` timeout หลัง 10 นาที** แทนที่จะรอไม่มีที่สิ้นสุด
 
+### 🆕 ใหม่ใน v2.1.333
+
+- **OpenTelemetry** — mod ใดก็ได้ส่ง record ของตัวเองไปยัง collector ได้ในชื่อ `claude_code.plugin_event` · Code Mode ใช้ได้แล้วใน session ที่เปิด OpenTelemetry tracing และทุก tool call ที่โค้ดของมันเรียกจะมี span ของตัวเอง ดู [[18-plugins]]
+- **Compaction ไม่แนบไฟล์กลับเข้ามาอีก** — ไฟล์ที่อัปโหลด, ไฟล์ที่ดาวน์โหลด และผลลัพธ์ tool ที่บันทึกไว้ จะไม่ถูกแนบกลับหลัง compaction · Claude จะอ่านใหม่เองเมื่อจำเป็น
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

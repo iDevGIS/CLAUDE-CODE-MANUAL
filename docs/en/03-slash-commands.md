@@ -332,6 +332,11 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 ### New in v2.1.330
 - **Recurring scheduled tasks and `/loop` run up to 30 days** instead of 7 while their session keeps running, and say when they end; tasks made before this release still end at 7 days. See [[20-scheduled-tasks]].
 
+### New in v2.1.333
+- **`/code-review` follows `REVIEW.md`** — local reviews now follow the root `REVIEW.md` on your repository's default branch.
+- **Built-in tab in `/plugin`** — lists built-in plugins by group with plain names and shows the ones your organization's settings lock on or off; an "Example prompts" switch turns the "Try …" examples off. See [[18-plugins]].
+- **Extras moved into built-in plugins** — `/stickers`, `/radio`, shipped spinner tips and words, example prompts, the terminal progress bar and the tab title's busy mark now need their built-in plugins running and can be turned off in `/plugin`; `spinnerTipsOverride` tips and `spinnerVerbs` still show. A command whose built-in plugin is off or not running names the plugin as `/plugin` lists it.
+
 ---
 
 ---

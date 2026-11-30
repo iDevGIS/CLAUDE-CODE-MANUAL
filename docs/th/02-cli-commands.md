@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.332         │
+│ Welcome to Claude Code v2.1.333         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -732,6 +732,11 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 
 - **ส่วน API connectivity ใน `claude doctor`** — บอกว่าเชื่อมต่อ API ได้หรือไม่ พร้อม HTTP status หรือ error หรือบอกเหตุผลที่ไม่ได้ทดสอบ
 
+### 🆕 ใหม่ใน v2.1.333
+
+- **`--allowedTools` / `--tools` รับรายการเป็นค่าเดียว** — รายการบางแบบที่ส่งเป็นหลายค่าจะหยุดการเปิดใช้งานแล้ว · ให้เขียนรายการในค่าเดียว เช่น `--allowedTools "Read,Edit,Write"`
+- **SDK session ปิดงาน background เมื่อ host หายไป** — background command, monitor และ wakeup จะจบเมื่อ host หายไปแล้วและไม่มี subagent รันอยู่ · ตั้ง `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` เพื่อไม่ใช้พฤติกรรมนี้ และ output แบบ stream-json จะมีบรรทัด `keep_alive` เพิ่ม ดู [[23-environment-variables]]
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1103,7 +1108,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.332
+- run: npm install -g @anthropic-ai/claude-code@2.1.333
 ```
 
 ---
