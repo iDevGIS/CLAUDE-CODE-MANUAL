@@ -283,6 +283,10 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **Mod API additions (highlights)** — `$.session.load` plus a vetoable `session.load` event for `/resume`, `/clear`, `/branch` and `/rewind`; a `session.state` event (busy, waiting, idle); the `ui.key` event; `$.ui.render`; `$.model.stream`, and `schema`/`thinking` on `$.model.complete`; `$.http.stream`; `$.fs.remove`, `$.fs.rename`, `$.fs.copy` and compare-and-set (`ifVersion`) on `$.fs` and `$.store`; `lasts: "transcript"` on `$.state.set`; tool traits on `$.tool.register`; `dispose()` on register calls; `$.session.waitUntil` (up to 30 seconds at exit in `-p` and SDK runs); `wait: false` and `consent` on `$.prompt.submit`; `Ask` and `Placeholder` render sites; `promptCache` in `$.session.usage()`. Mods can also send records to OpenTelemetry as `claude_code.plugin_event` — see [[06-configuration]].
 - **Mod behavior changes** — `/compact` output now reaches `session.append` by door `compaction`, which breaks mods matching it on door `command`; `next.origin` on a mod's own `$` calls adds `pluginId` (and `isOfficial`), so mod tests comparing that origin exactly need the new fields; `session.end` fires when Claude Code restarts itself and, with reason `unload`, when the mod's plugin is turned off or uninstalled.
 
+### New in v2.1.334
+
+- **Full-terminal mod panes** — `placement: "full"` lets a mod's pane fill the terminal in fullscreen mode until you press Esc, and `Client` `autoFocus` makes its `Client` take keys from the start.
+
 ---
 
 ---

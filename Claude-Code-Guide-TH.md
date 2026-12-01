@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.333         │
+│ Welcome to Claude Code v2.1.334         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -841,6 +841,12 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (uni
 - **`--allowedTools` / `--tools` รับรายการเป็นค่าเดียว** — รายการบางแบบที่ส่งเป็นหลายค่าจะหยุดการเปิดใช้งานแล้ว · ให้เขียนรายการในค่าเดียว เช่น `--allowedTools "Read,Edit,Write"`
 - **SDK session ปิดงาน background เมื่อ host หายไป** — background command, monitor และ wakeup จะจบเมื่อ host หายไปแล้วและไม่มี subagent รันอยู่ · ตั้ง `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` เพื่อไม่ใช้พฤติกรรมนี้ และ output แบบ stream-json จะมีบรรทัด `keep_alive` เพิ่ม
 
+### 🆕 ใหม่ใน v2.1.334
+
+- **`claude --desktop` และ `/desktop` บน Windows Arm** — ใช้ได้แล้วบนเครื่อง Arm ที่รัน Windows
+- **dynamic boundary ของ `--system-prompt` บน provider อื่นเพิ่มขึ้น** — บน Bedrock, Agent Platform, Foundry, gateway หรือเมื่อปิด experimental beta ข้อความเหนือบรรทัด `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` จะได้ cache breakpoint ของตัวเอง
+- **`claude gateway --config <file> --check config`** — ตรวจไฟล์ config ของ gateway โดยไม่ต้องสตาร์ต · และตอนสตาร์ตจะรายงาน managed policy ที่ผิดก่อนเชื่อมต่อ Postgres
+
 ---
 
 ### 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1172,7 +1178,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.333
+- run: npm install -g @anthropic-ai/claude-code@2.1.334
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1530,6 +1536,12 @@ claude -p "..."              # ถามเร็ว ๆ
 - **`/code-review` ทำตาม `REVIEW.md`** — review แบบ local จะทำตาม `REVIEW.md` ที่ root บน default branch ของ repository
 - **แท็บ Built-in ใน `/plugin`** — แสดง built-in plugin แยกตามกลุ่มด้วยชื่อที่อ่านง่าย และบอกตัวที่ setting ขององค์กรล็อกเปิดหรือปิดไว้ · มีสวิตช์ "Example prompts" สำหรับปิดตัวอย่าง "Try …"
 - **ของเสริมย้ายไปเป็น built-in plugin** — `/stickers`, `/radio`, spinner tip และคำที่มากับตัวโปรแกรม, example prompt, progress bar ของ terminal และเครื่องหมาย busy บน title ของแท็บ ต้องให้ built-in plugin ของมันทำงานอยู่ และปิดได้ใน `/plugin` · tip จาก `spinnerTipsOverride` และ `spinnerVerbs` ยังแสดงเหมือนเดิม · คำสั่งที่ built-in plugin ของมันปิดอยู่หรือไม่ได้รันจะบอกชื่อ plugin ตามที่ `/plugin` แสดง
+
+### 🆕 ใหม่ใน v2.1.334
+- **ช่องค้นหาใน `/model`** — เมื่อรายการมีมากกว่า 25 model พิมพ์เพื่อค้นจากชื่อและ ID ของ model ได้ · กด ↓ เพื่อใช้ปุ่ม `s` และปุ่มตัวเลข
+- **แถว Auto-compact window ใน `/config`** — ดูและเปลี่ยนขนาดที่ `/autocompact` ตั้งไว้ได้
+- **auto-compact ค่าเริ่มต้นราว 400K บน model 1M** — ค่า auto ราย model ตอนนี้อยู่ราว 400K บน model 1M-context ปัจจุบันส่วนใหญ่ รวมถึงตอนรัน `-p` และ SDK (กำลังทยอยเปิด · เปิดแล้วสำหรับ third-party provider หรือเมื่อปิด telemetry)
+- **`/code-review` ทำตาม `REVIEW.md` ระดับโฟลเดอร์** — review แบบ local จะทำตามไฟล์ `REVIEW.md` ในโฟลเดอร์ที่อยู่เหนือการเปลี่ยนแปลงที่ commit แล้วด้วย
 
 ---
 
@@ -2489,6 +2501,10 @@ Skill(commit)                    # Skill เฉพาะ
 - **OpenTelemetry** — mod ใดก็ได้ส่ง record ของตัวเองไปยัง collector ได้ในชื่อ `claude_code.plugin_event` · Code Mode ใช้ได้แล้วใน session ที่เปิด OpenTelemetry tracing และทุก tool call ที่โค้ดของมันเรียกจะมี span ของตัวเอง
 - **Compaction ไม่แนบไฟล์กลับเข้ามาอีก** — ไฟล์ที่อัปโหลด, ไฟล์ที่ดาวน์โหลด และผลลัพธ์ tool ที่บันทึกไว้ จะไม่ถูกแนบกลับหลัง compaction · Claude จะอ่านใหม่เองเมื่อจำเป็น
 
+### 🆕 ใหม่ใน v2.1.334
+
+- **key ใหม่ใน `modelPricing`** — `cacheWrite5m`, `cacheWrite1h` และ `longPrompt` (สำหรับ Haiku 5.5) · block `pricing.overrides` ของ gateway รับ `cache_write_5m`, `cache_write_1h` และ `long_prompt` · key เดิมยังใช้ได้
+
 ---
 
 ## 7. CLAUDE.md - คำสั่งถาวรสำหรับโปรเจกต์
@@ -3258,6 +3274,10 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 ### 🆕 ใหม่ใน v2.1.332
 
 - **hook event `PreSkillShellCommand`** — ปฏิเสธ inline shell command ของ skill หรือ command ได้ตั้งแต่ตอนโหลด · บน 2.1.331 หรือเก่ากว่า ไฟล์ settings ที่ระบุ event นี้จะเปิด dialog ตอนเริ่ม
+
+### 🆕 ใหม่ใน v2.1.334
+
+- **managed hook `PostToolUse` แจ้งเมื่อ rewrite ใช้ไม่ได้** — เมื่อ tool ใช้ผล rewrite ไม่ได้ Claude จะได้ error ที่บอกเรื่องนี้ · ให้คืนค่าในรูปแบบ output ของ tool นั้นเองเพื่อให้ rewrite ยังมีผล
 
 ---
 
@@ -4541,6 +4561,10 @@ claude --plugin-dir ./my-plugin
 - **ของใหม่ใน `/plugin`** — แท็บ Built-in แสดง built-in plugin แยกตามกลุ่ม (และตัวที่ setting ขององค์กรล็อกเปิดหรือปิดไว้), แถว `Used by` แสดง mod ที่เรียก noun ที่ mod อื่นให้ไว้ และคำเตือนที่บอกชื่อโฟลเดอร์เมื่อ skill folder ของ plugin สองตัวได้ชื่อเดียวกัน
 - **API ใหม่สำหรับ mod (ไฮไลต์)** — `$.session.load` พร้อม event `session.load` ที่ veto ได้สำหรับ `/resume`, `/clear`, `/branch` และ `/rewind` · event `session.state` (busy, waiting, idle) · event `ui.key` · `$.ui.render` · `$.model.stream` และ `schema`/`thinking` บน `$.model.complete` · `$.http.stream` · `$.fs.remove`, `$.fs.rename`, `$.fs.copy` และ compare-and-set (`ifVersion`) บน `$.fs` และ `$.store` · `lasts: "transcript"` บน `$.state.set` · trait ของ tool บน `$.tool.register` · `dispose()` บนค่าที่ register call คืนมา · `$.session.waitUntil` (รอได้สูงสุด 30 วินาทีตอนจบใน `-p` และ SDK) · `wait: false` และ `consent` บน `$.prompt.submit` · render site `Ask` และ `Placeholder` · `promptCache` ใน `$.session.usage()`
 - **พฤติกรรม mod ที่เปลี่ยน** — output ของ `/compact` ไปถึง `session.append` ผ่าน door `compaction` แล้ว ซึ่งทำให้ mod ที่ match มันบน door `command` พัง · `next.origin` บน `$` call ของ mod เพิ่ม `pluginId` (และ `isOfficial`) ทำให้ test ของ mod ที่เทียบ origin แบบตรงตัวต้องใส่ field ใหม่ · `session.end` ถูกเรียกเมื่อ Claude Code restart ตัวเอง และด้วย reason `unload` เมื่อ plugin ของ mod ถูกปิดหรือถอนการติดตั้ง
+
+### 🆕 ใหม่ใน v2.1.334
+
+- **pane ของ mod แบบเต็ม terminal** — `placement: "full"` ทำให้ pane ของ mod เต็ม terminal ในโหมด fullscreen จนกว่าจะกด Esc และ `autoFocus` ของ `Client` ทำให้ `Client` รับปุ่มกดได้ตั้งแต่แรก
 
 ---
 
@@ -6345,7 +6369,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.333`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.334`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

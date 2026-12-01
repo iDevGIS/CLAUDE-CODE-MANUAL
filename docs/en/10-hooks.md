@@ -283,6 +283,10 @@ Event handlers that run shell commands automatically when events happen in Claud
 
 - **`PreSkillShellCommand` hook event** — can refuse a skill or command's inline shell commands as it loads. On 2.1.331 and older, a settings file naming it opens a dialog at start. See [[11-skills]].
 
+### New in v2.1.334
+
+- **Managed `PostToolUse` rewrites report failures** — when a tool can't use a rewrite, Claude gets an error that says so; return the tool's own output shape to keep the rewrite.
+
 ---
 
 ---

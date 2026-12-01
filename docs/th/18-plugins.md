@@ -283,6 +283,10 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **API ใหม่สำหรับ mod (ไฮไลต์)** — `$.session.load` พร้อม event `session.load` ที่ veto ได้สำหรับ `/resume`, `/clear`, `/branch` และ `/rewind` · event `session.state` (busy, waiting, idle) · event `ui.key` · `$.ui.render` · `$.model.stream` และ `schema`/`thinking` บน `$.model.complete` · `$.http.stream` · `$.fs.remove`, `$.fs.rename`, `$.fs.copy` และ compare-and-set (`ifVersion`) บน `$.fs` และ `$.store` · `lasts: "transcript"` บน `$.state.set` · trait ของ tool บน `$.tool.register` · `dispose()` บนค่าที่ register call คืนมา · `$.session.waitUntil` (รอได้สูงสุด 30 วินาทีตอนจบใน `-p` และ SDK) · `wait: false` และ `consent` บน `$.prompt.submit` · render site `Ask` และ `Placeholder` · `promptCache` ใน `$.session.usage()` · mod ส่ง record ไป OpenTelemetry ได้ในชื่อ `claude_code.plugin_event` ดู [[06-configuration]]
 - **พฤติกรรม mod ที่เปลี่ยน** — output ของ `/compact` ไปถึง `session.append` ผ่าน door `compaction` แล้ว ซึ่งทำให้ mod ที่ match มันบน door `command` พัง · `next.origin` บน `$` call ของ mod เพิ่ม `pluginId` (และ `isOfficial`) ทำให้ test ของ mod ที่เทียบ origin แบบตรงตัวต้องใส่ field ใหม่ · `session.end` ถูกเรียกเมื่อ Claude Code restart ตัวเอง และด้วย reason `unload` เมื่อ plugin ของ mod ถูกปิดหรือถอนการติดตั้ง
 
+### 🆕 ใหม่ใน v2.1.334
+
+- **pane ของ mod แบบเต็ม terminal** — `placement: "full"` ทำให้ pane ของ mod เต็ม terminal ในโหมด fullscreen จนกว่าจะกด Esc และ `autoFocus` ของ `Client` ทำให้ `Client` รับปุ่มกดได้ตั้งแต่แรก
+
 ---
 
 ---

@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.333         │
+│ Welcome to Claude Code v2.1.334         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -737,6 +737,12 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 - **`--allowedTools` / `--tools` take the list as one value** — some lists given as several values now stop the launch; write the list in one value, such as `--allowedTools "Read,Edit,Write"`.
 - **SDK sessions end background work when the host is gone** — background commands, monitors and wakeups end once the host has gone and no subagent runs; `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out, and stream-json output adds `keep_alive` lines. See [[23-environment-variables]].
 
+### New in v2.1.334
+
+- **`claude --desktop` and `/desktop` on Windows Arm** — now available on Arm computers running Windows.
+- **`--system-prompt` dynamic boundary on more providers** — on Bedrock, Agent Platform, Foundry, gateways or with experimental betas off, the text above a `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` line gets its own cache breakpoint.
+- **`claude gateway --config <file> --check config`** — checks a gateway config file without starting it; a start now reports a bad managed policy before it connects to Postgres.
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1108,7 +1114,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.333
+- run: npm install -g @anthropic-ai/claude-code@2.1.334
 ```
 
 ---

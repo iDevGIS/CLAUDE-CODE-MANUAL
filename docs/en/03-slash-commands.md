@@ -337,6 +337,12 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **Built-in tab in `/plugin`** — lists built-in plugins by group with plain names and shows the ones your organization's settings lock on or off; an "Example prompts" switch turns the "Try …" examples off. See [[18-plugins]].
 - **Extras moved into built-in plugins** — `/stickers`, `/radio`, shipped spinner tips and words, example prompts, the terminal progress bar and the tab title's busy mark now need their built-in plugins running and can be turned off in `/plugin`; `spinnerTipsOverride` tips and `spinnerVerbs` still show. A command whose built-in plugin is off or not running names the plugin as `/plugin` lists it.
 
+### New in v2.1.334
+- **Search box in `/model`** — when the list has more than 25 models, typing matches model names and IDs; press ↓ to use `s` and the number keys.
+- **Auto-compact window row in `/config`** — see and change the size that `/autocompact` sets.
+- **Auto-compact defaults near 400K on 1M models** — the per-model auto setting is now near 400K on most current 1M-context models, in `-p` and SDK runs too (rolling out; on now with third-party providers or telemetry off). See [[14-context-management]].
+- **`/code-review` follows folder-level `REVIEW.md`** — local reviews also follow `REVIEW.md` files in folders above a committed change.
+
 ---
 
 ---

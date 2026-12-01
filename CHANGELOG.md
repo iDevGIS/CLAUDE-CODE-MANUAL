@@ -25,6 +25,27 @@
 
 ---
 
+## [1.119.0] — 2026-12-02
+
+### Compatibility
+- **Claude Code:** `v2.1.334+`
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.334": `claude --desktop` / `/desktop` บน Windows Arm · `--system-prompt` dynamic boundary ได้ cache breakpoint ของตัวเองบน Bedrock, Agent Platform, Foundry, gateway หรือเมื่อปิด experimental beta · `claude gateway --config <file> --check config` ตรวจ config โดยไม่สตาร์ต
+- **ch.03 Slash Commands** — section "New in v2.1.334": ช่องค้นหาใน `/model` (เกิน 25 model) · แถว Auto-compact window ใน `/config` · auto-compact ค่าเริ่มต้นราว 400K บน model 1M (กำลังทยอยเปิด) · `/code-review` ทำตาม `REVIEW.md` ระดับโฟลเดอร์
+- **ch.06 Configuration** — section "New in v2.1.334": key ใหม่ `cacheWrite5m`, `cacheWrite1h`, `longPrompt` (Haiku 5.5) ใน `modelPricing` และ `cache_write_5m`, `cache_write_1h`, `long_prompt` ใน gateway `pricing.overrides`
+- **ch.10 Hooks** — section "New in v2.1.334": managed `PostToolUse` rewrite ที่ tool ใช้ไม่ได้จะส่ง error ให้ Claude
+- **ch.18 Plugins** — section "New in v2.1.334": mod pane `placement: "full"` + `Client` `autoFocus`
+- README / README.EN — แถว What's-new (v2.1.334)
+
+### Changed
+- Version strings `2.1.333` → `2.1.334` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.334` — เพิ่มการค้นหาใน `/model`, ปรับ auto-compact, ขยาย `/code-review` และ `modelPricing` (ส่วนที่เหลือของ release เป็น bug fix / UI polish / VS Code / web / Claude Tag)
+
+---
+
 ## [1.118.0] — 2026-12-01
 
 ### Compatibility
@@ -2652,6 +2673,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.119.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.118.0...v1.119.0
 [1.118.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.117.0...v1.118.0
 [1.117.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.116.0...v1.117.0
 [1.116.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.115.0...v1.116.0

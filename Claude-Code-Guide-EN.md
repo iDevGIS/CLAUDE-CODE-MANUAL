@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.333         │
+│ Welcome to Claude Code v2.1.334         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.333
+- run: npm install -g @anthropic-ai/claude-code@2.1.334
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1186,6 +1186,12 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 - **`--allowedTools` / `--tools` take the list as one value** — some lists given as several values now stop the launch; write the list in one value, such as `--allowedTools "Read,Edit,Write"`.
 - **SDK sessions end background work when the host is gone** — background commands, monitors and wakeups end once the host has gone and no subagent runs; `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` opts out, and stream-json output adds `keep_alive` lines.
+
+### New in v2.1.334
+
+- **`claude --desktop` and `/desktop` on Windows Arm** — now available on Arm computers running Windows.
+- **`--system-prompt` dynamic boundary on more providers** — on Bedrock, Agent Platform, Foundry, gateways or with experimental betas off, the text above a `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` line gets its own cache breakpoint.
+- **`claude gateway --config <file> --check config`** — checks a gateway config file without starting it; a start now reports a bad managed policy before it connects to Postgres.
 
 ---
 
@@ -1536,6 +1542,12 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **`/code-review` follows `REVIEW.md`** — local reviews now follow the root `REVIEW.md` on your repository's default branch.
 - **Built-in tab in `/plugin`** — lists built-in plugins by group with plain names and shows the ones your organization's settings lock on or off; an "Example prompts" switch turns the "Try …" examples off.
 - **Extras moved into built-in plugins** — `/stickers`, `/radio`, shipped spinner tips and words, example prompts, the terminal progress bar and the tab title's busy mark now need their built-in plugins running and can be turned off in `/plugin`; `spinnerTipsOverride` tips and `spinnerVerbs` still show. A command whose built-in plugin is off or not running names the plugin as `/plugin` lists it.
+
+### New in v2.1.334
+- **Search box in `/model`** — when the list has more than 25 models, typing matches model names and IDs; press ↓ to use `s` and the number keys.
+- **Auto-compact window row in `/config`** — see and change the size that `/autocompact` sets.
+- **Auto-compact defaults near 400K on 1M models** — the per-model auto setting is now near 400K on most current 1M-context models, in `-p` and SDK runs too (rolling out; on now with third-party providers or telemetry off).
+- **`/code-review` follows folder-level `REVIEW.md`** — local reviews also follow `REVIEW.md` files in folders above a committed change.
 
 ---
 
@@ -2495,6 +2507,10 @@ Skill(commit)                    # Specific skill
 - **OpenTelemetry** — any mod can send its own records to your collector as `claude_code.plugin_event`; Code Mode is now available in sessions with OpenTelemetry tracing on, and each tool call its code makes gets its own spans.
 - **Compaction no longer re-attaches files** — uploaded files, downloads and saved tool results are not re-attached after compaction; Claude reads them again when it needs them.
 
+### New in v2.1.334
+
+- **New `modelPricing` keys** — `cacheWrite5m`, `cacheWrite1h` and, for Haiku 5.5, `longPrompt`; the gateway `pricing.overrides` block takes `cache_write_5m`, `cache_write_1h` and `long_prompt`. Old keys still work.
+
 ---
 
 ## 7. CLAUDE.md - Persistent Project Instructions
@@ -3202,6 +3218,10 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 ### New in v2.1.332
 
 - **`PreSkillShellCommand` hook event** — can refuse a skill or command's inline shell commands as it loads. On 2.1.331 and older, a settings file naming it opens a dialog at start.
+
+### New in v2.1.334
+
+- **Managed `PostToolUse` rewrites report failures** — when a tool can't use a rewrite, Claude gets an error that says so; return the tool's own output shape to keep the rewrite.
 
 ### Configuring Hooks
 
@@ -4552,6 +4572,10 @@ claude --plugin-dir ./my-plugin
 - **`/plugin` additions** — a Built-in tab listing built-in plugins by group (and the ones your organization's settings lock on or off), a `Used by` row listing the mods that call a noun a mod provides, and a warning naming the folders when two plugin skill folders get the same name.
 - **Mod API additions (highlights)** — `$.session.load` plus a vetoable `session.load` event for `/resume`, `/clear`, `/branch` and `/rewind`; a `session.state` event (busy, waiting, idle); the `ui.key` event; `$.ui.render`; `$.model.stream`, and `schema`/`thinking` on `$.model.complete`; `$.http.stream`; `$.fs.remove`, `$.fs.rename`, `$.fs.copy` and compare-and-set (`ifVersion`) on `$.fs` and `$.store`; `lasts: "transcript"` on `$.state.set`; tool traits on `$.tool.register`; `dispose()` on register calls; `$.session.waitUntil` (up to 30 seconds at exit in `-p` and SDK runs); `wait: false` and `consent` on `$.prompt.submit`; `Ask` and `Placeholder` render sites; `promptCache` in `$.session.usage()`.
 - **Mod behavior changes** — `/compact` output now reaches `session.append` by door `compaction`, which breaks mods matching it on door `command`; `next.origin` on a mod's own `$` calls adds `pluginId` (and `isOfficial`), so mod tests comparing that origin exactly need the new fields; `session.end` fires when Claude Code restarts itself and, with reason `unload`, when the mod's plugin is turned off or uninstalled.
+
+### New in v2.1.334
+
+- **Full-terminal mod panes** — `placement: "full"` lets a mod's pane fill the terminal in fullscreen mode until you press Esc, and `Client` `autoFocus` makes its `Client` take keys from the start.
 
 ---
 
@@ -6359,7 +6383,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.333`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.334`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

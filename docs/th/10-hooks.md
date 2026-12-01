@@ -287,6 +287,10 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **hook event `PreSkillShellCommand`** — ปฏิเสธ inline shell command ของ skill หรือ command ได้ตั้งแต่ตอนโหลด · บน 2.1.331 หรือเก่ากว่า ไฟล์ settings ที่ระบุ event นี้จะเปิด dialog ตอนเริ่ม ดู [[11-skills]]
 
+#### 🆕 ใหม่ใน v2.1.334
+
+- **managed hook `PostToolUse` แจ้งเมื่อ rewrite ใช้ไม่ได้** — เมื่อ tool ใช้ผล rewrite ไม่ได้ Claude จะได้ error ที่บอกเรื่องนี้ · ให้คืนค่าในรูปแบบ output ของ tool นั้นเองเพื่อให้ rewrite ยังมีผล
+
 ---
 
 ---

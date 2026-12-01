@@ -479,6 +479,10 @@ related:
 - **OpenTelemetry** — mod ใดก็ได้ส่ง record ของตัวเองไปยัง collector ได้ในชื่อ `claude_code.plugin_event` · Code Mode ใช้ได้แล้วใน session ที่เปิด OpenTelemetry tracing และทุก tool call ที่โค้ดของมันเรียกจะมี span ของตัวเอง ดู [[18-plugins]]
 - **Compaction ไม่แนบไฟล์กลับเข้ามาอีก** — ไฟล์ที่อัปโหลด, ไฟล์ที่ดาวน์โหลด และผลลัพธ์ tool ที่บันทึกไว้ จะไม่ถูกแนบกลับหลัง compaction · Claude จะอ่านใหม่เองเมื่อจำเป็น
 
+### 🆕 ใหม่ใน v2.1.334
+
+- **key ใหม่ใน `modelPricing`** — `cacheWrite5m`, `cacheWrite1h` และ `longPrompt` (สำหรับ Haiku 5.5) · block `pricing.overrides` ของ gateway รับ `cache_write_5m`, `cache_write_1h` และ `long_prompt` · key เดิมยังใช้ได้ ดู [[31-cost-management]]
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

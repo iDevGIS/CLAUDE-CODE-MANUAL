@@ -338,6 +338,12 @@ related:
 - **แท็บ Built-in ใน `/plugin`** — แสดง built-in plugin แยกตามกลุ่มด้วยชื่อที่อ่านง่าย และบอกตัวที่ setting ขององค์กรล็อกเปิดหรือปิดไว้ · มีสวิตช์ "Example prompts" สำหรับปิดตัวอย่าง "Try …" ดู [[18-plugins]]
 - **ของเสริมย้ายไปเป็น built-in plugin** — `/stickers`, `/radio`, spinner tip และคำที่มากับตัวโปรแกรม, example prompt, progress bar ของ terminal และเครื่องหมาย busy บน title ของแท็บ ต้องให้ built-in plugin ของมันทำงานอยู่ และปิดได้ใน `/plugin` · tip จาก `spinnerTipsOverride` และ `spinnerVerbs` ยังแสดงเหมือนเดิม · คำสั่งที่ built-in plugin ของมันปิดอยู่หรือไม่ได้รันจะบอกชื่อ plugin ตามที่ `/plugin` แสดง
 
+### 🆕 ใหม่ใน v2.1.334
+- **ช่องค้นหาใน `/model`** — เมื่อรายการมีมากกว่า 25 model พิมพ์เพื่อค้นจากชื่อและ ID ของ model ได้ · กด ↓ เพื่อใช้ปุ่ม `s` และปุ่มตัวเลข
+- **แถว Auto-compact window ใน `/config`** — ดูและเปลี่ยนขนาดที่ `/autocompact` ตั้งไว้ได้
+- **auto-compact ค่าเริ่มต้นราว 400K บน model 1M** — ค่า auto ราย model ตอนนี้อยู่ราว 400K บน model 1M-context ปัจจุบันส่วนใหญ่ รวมถึงตอนรัน `-p` และ SDK (กำลังทยอยเปิด · เปิดแล้วสำหรับ third-party provider หรือเมื่อปิด telemetry) ดู [[14-context-management]]
+- **`/code-review` ทำตาม `REVIEW.md` ระดับโฟลเดอร์** — review แบบ local จะทำตามไฟล์ `REVIEW.md` ในโฟลเดอร์ที่อยู่เหนือการเปลี่ยนแปลงที่ commit แล้วด้วย
+
 ---
 
 ---

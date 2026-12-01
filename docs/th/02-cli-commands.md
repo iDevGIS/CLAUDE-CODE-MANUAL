@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.333         │
+│ Welcome to Claude Code v2.1.334         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -737,6 +737,12 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 - **`--allowedTools` / `--tools` รับรายการเป็นค่าเดียว** — รายการบางแบบที่ส่งเป็นหลายค่าจะหยุดการเปิดใช้งานแล้ว · ให้เขียนรายการในค่าเดียว เช่น `--allowedTools "Read,Edit,Write"`
 - **SDK session ปิดงาน background เมื่อ host หายไป** — background command, monitor และ wakeup จะจบเมื่อ host หายไปแล้วและไม่มี subagent รันอยู่ · ตั้ง `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` เพื่อไม่ใช้พฤติกรรมนี้ และ output แบบ stream-json จะมีบรรทัด `keep_alive` เพิ่ม ดู [[23-environment-variables]]
 
+### 🆕 ใหม่ใน v2.1.334
+
+- **`claude --desktop` และ `/desktop` บน Windows Arm** — ใช้ได้แล้วบนเครื่อง Arm ที่รัน Windows
+- **dynamic boundary ของ `--system-prompt` บน provider อื่นเพิ่มขึ้น** — บน Bedrock, Agent Platform, Foundry, gateway หรือเมื่อปิด experimental beta ข้อความเหนือบรรทัด `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` จะได้ cache breakpoint ของตัวเอง
+- **`claude gateway --config <file> --check config`** — ตรวจไฟล์ config ของ gateway โดยไม่ต้องสตาร์ต · และตอนสตาร์ตจะรายงาน managed policy ที่ผิดก่อนเชื่อมต่อ Postgres
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1108,7 +1114,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.333
+- run: npm install -g @anthropic-ai/claude-code@2.1.334
 ```
 
 ---
