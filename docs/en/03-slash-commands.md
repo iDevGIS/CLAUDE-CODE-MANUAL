@@ -351,6 +351,12 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **`/mcp enable` / `/mcp disable` with no server name** — now open the MCP screen in the terminal; type `all` to change every server. See [[09-mcp-servers]].
 - **Click to view files** — in fullscreen outside VS Code, in a git repository and a window 110 columns or wider, click a file path in a reply or tool row to see the file beside the chat, at the line named.
 
+### New in v2.1.336
+- **Search in `/help`** — the command lists in `/help` can now be searched; search fields are one line instead of a box.
+- **`/status` rows for Enterprise Admin Console organizations** — the AWS profile the organization chose, and how its sign-in relates to your own `ANTHROPIC_BASE_URL`.
+- **`/model` leaves out retired models** — except the one in use.
+- **Amazon Bedrock proxy sign-in from `/login`** — identity provider sign-in in Enterprise Admin Console organizations, once an admin has registered the `/gateway-sign-in/callback` address.
+
 ---
 
 ---

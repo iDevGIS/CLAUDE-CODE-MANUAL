@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.335         │
+│ Welcome to Claude Code v2.1.336         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -852,6 +852,10 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (uni
 - **`claude --desktop` และ `/desktop` บน Linux** — ใช้ได้แล้วบน Linux desktop
 - **`claude mcp add --web`** — เพิ่ม remote MCP server เป็น claude.ai connector ได้จาก terminal (เฉพาะ plan แบบเสียเงิน)
 
+### 🆕 ใหม่ใน v2.1.336
+
+- **ตอบ No ที่ trust prompt ของ `--add-dir` ตอนเริ่ม** — ส่วนใหญ่จะเริ่ม session โดยไม่มีโฟลเดอร์นั้นแทนการออกจากโปรแกรม · กด Esc ยังออกเหมือนเดิม
+
 ---
 
 ### 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1183,7 +1187,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.335
+- run: npm install -g @anthropic-ai/claude-code@2.1.336
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1555,6 +1559,12 @@ claude -p "..."              # ถามเร็ว ๆ
 - **sign in gateway ผ่าน `/login`** — ทำการ sign in เข้า gateway ขององค์กรผ่าน identity provider ให้เสร็จได้ แม้อยู่บน SSH หรือ Linux ที่ไม่มี display
 - **`/mcp enable` / `/mcp disable` แบบไม่ระบุชื่อ server** — ตอนนี้จะเปิดหน้าจอ MCP ใน terminal · พิมพ์ `all` เพื่อเปลี่ยนทุก server
 - **คลิกเพื่อดูไฟล์** — ในโหมด fullscreen นอก VS Code, ใน git repository และหน้าต่างกว้างตั้งแต่ 110 คอลัมน์ คลิก path ของไฟล์ในคำตอบหรือแถวของ tool เพื่อเปิดดูไฟล์ข้าง ๆ แชต ตรงบรรทัดที่ระบุ
+
+### 🆕 ใหม่ใน v2.1.336
+- **ค้นหาใน `/help`** — รายการคำสั่งใน `/help` ค้นหาได้แล้ว · ช่องค้นหาเปลี่ยนเป็นบรรทัดเดียวแทนกล่อง
+- **แถวใหม่ใน `/status` สำหรับองค์กรที่จัดการผ่าน Enterprise Admin Console** — AWS profile ที่องค์กรเลือก และความสัมพันธ์ระหว่างการ sign in ขององค์กรกับ `ANTHROPIC_BASE_URL` ของเราเอง
+- **`/model` ไม่แสดง model ที่ปลดระวางแล้ว** — ยกเว้นตัวที่กำลังใช้อยู่
+- **sign in ผ่าน `/login` สำหรับ Amazon Bedrock proxy** — sign in ผ่าน identity provider ในองค์กร Enterprise Admin Console เมื่อ admin ลงทะเบียน address `/gateway-sign-in/callback` แล้ว
 
 ---
 
@@ -2064,6 +2074,10 @@ Skill(commit)                    # Skill เฉพาะ
 - **การอนุมัติ computer use มีวันหมดอายุ** — หมดเมื่อไม่ได้ใช้ computer use 2 ชั่วโมง (30 นาทีสำหรับ clipboard และ system shortcut) และหมดเสมอเมื่อครบ 24 ชั่วโมงหลังอนุมัติ
 - **การเปิด computer use ใน `/mcp` บน macOS จะถามก่อน** — มี dialog แสดงคำเตือน · คนที่เปิดใช้อยู่แล้วจะไม่ถูกถาม
 
+### 🆕 ใหม่ใน v2.1.336
+- **auto mode ตรวจคำสั่ง Bash และ PowerShell มากขึ้น**
+- **ตอบ permission prompt ของ agent teammate แบบ in-process ได้จาก Remote Control**
+
 ---
 
 ## 6. การตั้งค่า (Configuration)
@@ -2526,6 +2540,13 @@ Skill(commit)                    # Skill เฉพาะ
 
 - **managed setting `disableWindowsBashCommandSplit` (Windows)** — บน Pro และ Max ตั้งเป็น `true` เพื่อเก็บคำสั่ง Bash ไว้เป็น argument เดียวสำหรับ tool ที่ match command line · คำสั่งยาว ๆ อาจล้มเหลว (v2.1.319 ขึ้นไป)
 - **dialog อนุมัติ managed settings** — ไม่แสดงแล้วเมื่อองค์กรแค่เปิดใช้ plugin
+
+### 🆕 ใหม่ใน v2.1.336
+
+- **managed setting `allowedAdminConsoleOrgUUIDs`** — ใช้ settings ขององค์กร Enterprise Admin Console หลัง sign in และต่างจาก `forceLoginOrgUUID` ตรงที่ยังใช้ API key และ token ได้
+- **settings จาก Enterprise Admin Console รองรับ hook และ status line** — รวมถึง hook ที่บันทึกไว้ใน console แล้ว · การเชื่อมต่อ Amazon Bedrock, Mantle, Agent Platform ของ Google Cloud และ Microsoft Foundry ที่นั่นรับ base URL ได้
+- **fix ของ Bash บน Windows ครอบคลุม plan มากขึ้น** — fix เรื่องคำสั่งยาว, path hint และ working folder จาก 2.1.335 ใช้กับ Team, Enterprise และ API key ด้วยแล้ว · `disableWindowsBashCommandSplit` ใช้ปิดการแยกคำสั่ง
+- **`used_percentage` / `remaining_percentage` ของ status line** — นับเทียบกับหน้าต่าง auto-compact เหมือน `/context` แล้ว · ถ้าต้องการเทียบทั้งหน้าต่างให้ใช้ `total_input_tokens / context_window_size`
 
 ---
 
@@ -4607,6 +4628,11 @@ claude --plugin-dir ./my-plugin
 - **`claude plugin list --json` เพิ่ม `requiredByOrganization`** — สำหรับ plugin ที่องค์กรกำหนดให้ต้องมี
 - **plugin ที่ fetch ตอนเริ่มครั้งแรกแบบ headless** (`-p`, Agent SDK) อาจยังไม่โหลดจนกว่าจะเริ่มครั้งถัดไปหรือ SDK reload
 
+### 🆕 ใหม่ใน v2.1.336
+
+- **Mod API: `$.process.open` และ `view.isScrolledBack`** — ถือ child process ที่รันยาว ๆ ไว้ได้ และบอกได้ว่า transcript แบบ fullscreen ถูกเลื่อนออกจากด้านล่างอยู่หรือไม่
+- **`claude plugin validate` เตือนเมื่อ plugin มีไฟล์ในโฟลเดอร์ `bin/`** — claude.ai ปฏิเสธ plugin แบบนี้ · `--strict` จะ fail กับ plugin แบบนี้แล้ว
+
 ---
 
 ## 19. Session Management
@@ -5052,6 +5078,9 @@ your-project/
 | `CLAUDE_CODE_DISABLE_ADVISOR_TOOL` | ตั้ง `1` เพื่อปิด advisor รวมถึง `/advisor` บน Claude Platform on AWS *(v2.1.300)* |
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` | ให้โหมด retry แบบ unattended (`CLAUDE_CODE_RETRY_WATCHDOG`) จบ request ที่ชน usage limit ซึ่งจะ reset อีกนานเกินไป แทนที่จะนั่งรอ *(v2.1.301)* |
 | `CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS` | ให้โหมด retry แบบ unattended (`CLAUDE_CODE_RETRY_WATCHDOG`) สังเกตเห็นเมื่อ usage limit ถูกปลดก่อนถึงเวลา reset *(v2.1.305)* |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | ให้โหมด retry แบบ unattended (`CLAUDE_CODE_RETRY_WATCHDOG`) จบการรอของ subagent เมื่อชน usage limit บางประเภท แทนที่จะหลับรอจนกว่าจะ reset *(v2.1.336)* |
+| `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` | ขยายเวลาจำกัด default ของ shell command ที่รันเบื้องหลังใน Agent SDK และ cloud session โดยไม่แตะ timeout ของคำสั่ง foreground *(v2.1.336)* |
+| `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | เวลาที่ WebFetch รอเมื่อเว็บไม่ส่งข้อมูลมาก่อนยอมแพ้ (default 30 วินาที; `0` = ปิด) *(v2.1.336)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |
@@ -6410,7 +6439,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.335`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.336`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

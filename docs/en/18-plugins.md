@@ -295,6 +295,11 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **`claude plugin list --json` adds `requiredByOrganization`** — for plugins your organization requires.
 - **Plugins fetched during a headless first start** (`-p`, Agent SDK) may not load until a later start or an SDK reload. See [[16-headless-mode]].
 
+### New in v2.1.336
+
+- **Mod API: `$.process.open` and `view.isScrolledBack`** — hold a long-lived child process, and tell when the fullscreen transcript is scrolled away from the bottom.
+- **`claude plugin validate` warns about files in a plugin's `bin/` folder** — claude.ai refuses such plugins; `--strict` now fails on them.
+
 ---
 
 ---

@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.335         │
+│ Welcome to Claude Code v2.1.336         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.335
+- run: npm install -g @anthropic-ai/claude-code@2.1.336
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1197,6 +1197,10 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 - **`claude --desktop` and `/desktop` on Linux** — now available on Linux desktops.
 - **`claude mcp add --web`** — adds a remote MCP server as a claude.ai connector from your terminal, on paid plans.
+
+### New in v2.1.336
+
+- **Answering No at the startup `--add-dir` trust prompt** — now starts the session without that directory in most cases instead of exiting; Esc still exits.
 
 ---
 
@@ -1561,6 +1565,12 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **Gateway sign-in from `/login`** — finish signing in to your organization's gateway through its identity provider, over SSH or on Linux with no display.
 - **`/mcp enable` / `/mcp disable` with no server name** — now open the MCP screen in the terminal; type `all` to change every server.
 - **Click to view files** — in fullscreen outside VS Code, in a git repository and a window 110 columns or wider, click a file path in a reply or tool row to see the file beside the chat, at the line named.
+
+### New in v2.1.336
+- **Search in `/help`** — the command lists in `/help` can now be searched; search fields are one line instead of a box.
+- **`/status` rows for Enterprise Admin Console organizations** — the AWS profile the organization chose, and how its sign-in relates to your own `ANTHROPIC_BASE_URL`.
+- **`/model` leaves out retired models** — except the one in use.
+- **Amazon Bedrock proxy sign-in from `/login`** — identity provider sign-in in Enterprise Admin Console organizations, once an admin has registered the `/gateway-sign-in/callback` address.
 
 ---
 
@@ -2070,6 +2080,10 @@ Skill(commit)                    # Specific skill
 - **Computer use approvals expire** — they end after 2 hours without computer use (30 minutes for the clipboard and system shortcuts), and always 24 hours after you approve.
 - **Turning on computer use in `/mcp` on macOS asks first** — a dialog shows its warnings; people who already have it on aren't asked.
 
+### New in v2.1.336
+- **Auto mode reviews more Bash and PowerShell commands.**
+- **Answer an in-process agent teammate's permission prompt from Remote Control.**
+
 ---
 
 ## 6. Configuration
@@ -2532,6 +2546,13 @@ Skill(commit)                    # Specific skill
 
 - **`disableWindowsBashCommandSplit` managed setting (Windows)** — on Pro and Max, `true` keeps Bash commands in one argument for tools matching command lines; long ones may fail (v2.1.319 or later).
 - **Managed settings approval dialog** — no longer shows when an organization only enables a plugin.
+
+### New in v2.1.336
+
+- **`allowedAdminConsoleOrgUUIDs` managed setting** — applies an Enterprise Admin Console organization's settings after sign-in and, unlike `forceLoginOrgUUID`, still allows API keys and tokens.
+- **Enterprise Admin Console settings add hooks and a status line** — including hooks already saved in the console; Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections there accept a base URL.
+- **Windows Bash fixes on more plans** — 2.1.335's long-command, path-hint and working-folder Bash fixes now also apply on Team, Enterprise and API keys; `disableWindowsBashCommandSplit` turns off the command split.
+- **Status line `used_percentage` / `remaining_percentage`** — now count against the auto-compact window, like `/context`; for the full window, use `total_input_tokens / context_window_size`.
 
 ---
 
@@ -4618,6 +4639,11 @@ claude --plugin-dir ./my-plugin
 - **`claude plugin list --json` adds `requiredByOrganization`** — for plugins your organization requires.
 - **Plugins fetched during a headless first start** (`-p`, Agent SDK) may not load until a later start or an SDK reload.
 
+### New in v2.1.336
+
+- **Mod API: `$.process.open` and `view.isScrolledBack`** — hold a long-lived child process, and tell when the fullscreen transcript is scrolled away from the bottom.
+- **`claude plugin validate` warns about files in a plugin's `bin/` folder** — claude.ai refuses such plugins; `--strict` now fails on them.
+
 ---
 
 ## 19. Session Management
@@ -5063,6 +5089,9 @@ your-project/
 | `CLAUDE_CODE_DISABLE_ADVISOR_TOOL` | Set `1` to turn off the advisor, including `/advisor` on Claude Platform on AWS. *(v2.1.300)* |
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` | Makes unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) end a request at a usage limit that resets too far away instead of waiting. *(v2.1.301)* |
 | `CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS` | Lets unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) notice a usage limit that was lifted before its reset. *(v2.1.305)* |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | Lets unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) end a subagent's wait at some usage limits instead of sleeping until they reset. *(v2.1.336)* |
+| `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` | Lengthens the default time limit of background shell commands in Agent SDK and cloud sessions, leaving foreground timeouts alone. *(v2.1.336)* |
+| `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | How long WebFetch waits with no data from a site before giving up (default 30 seconds; `0` turns it off). *(v2.1.336)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |
@@ -6424,7 +6453,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.335`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.336`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

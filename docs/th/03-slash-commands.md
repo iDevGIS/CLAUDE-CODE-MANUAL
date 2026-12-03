@@ -352,6 +352,12 @@ related:
 - **`/mcp enable` / `/mcp disable` แบบไม่ระบุชื่อ server** — ตอนนี้จะเปิดหน้าจอ MCP ใน terminal · พิมพ์ `all` เพื่อเปลี่ยนทุก server ดู [[09-mcp-servers]]
 - **คลิกเพื่อดูไฟล์** — ในโหมด fullscreen นอก VS Code, ใน git repository และหน้าต่างกว้างตั้งแต่ 110 คอลัมน์ คลิก path ของไฟล์ในคำตอบหรือแถวของ tool เพื่อเปิดดูไฟล์ข้าง ๆ แชต ตรงบรรทัดที่ระบุ
 
+### 🆕 ใหม่ใน v2.1.336
+- **ค้นหาใน `/help`** — รายการคำสั่งใน `/help` ค้นหาได้แล้ว · ช่องค้นหาเปลี่ยนเป็นบรรทัดเดียวแทนกล่อง
+- **แถวใหม่ใน `/status` สำหรับองค์กรที่จัดการผ่าน Enterprise Admin Console** — AWS profile ที่องค์กรเลือก และความสัมพันธ์ระหว่างการ sign in ขององค์กรกับ `ANTHROPIC_BASE_URL` ของเราเอง
+- **`/model` ไม่แสดง model ที่ปลดระวางแล้ว** — ยกเว้นตัวที่กำลังใช้อยู่
+- **sign in ผ่าน `/login` สำหรับ Amazon Bedrock proxy** — sign in ผ่าน identity provider ในองค์กร Enterprise Admin Console เมื่อ admin ลงทะเบียน address `/gateway-sign-in/callback` แล้ว
+
 ---
 
 ---

@@ -488,6 +488,13 @@ related:
 - **managed setting `disableWindowsBashCommandSplit` (Windows)** — บน Pro และ Max ตั้งเป็น `true` เพื่อเก็บคำสั่ง Bash ไว้เป็น argument เดียวสำหรับ tool ที่ match command line · คำสั่งยาว ๆ อาจล้มเหลว (v2.1.319 ขึ้นไป)
 - **dialog อนุมัติ managed settings** — ไม่แสดงแล้วเมื่อองค์กรแค่เปิดใช้ plugin
 
+### 🆕 ใหม่ใน v2.1.336
+
+- **managed setting `allowedAdminConsoleOrgUUIDs`** — ใช้ settings ขององค์กร Enterprise Admin Console หลัง sign in และต่างจาก `forceLoginOrgUUID` ตรงที่ยังใช้ API key และ token ได้
+- **settings จาก Enterprise Admin Console รองรับ hook และ status line** — รวมถึง hook ที่บันทึกไว้ใน console แล้ว · การเชื่อมต่อ Amazon Bedrock, Mantle, Agent Platform ของ Google Cloud และ Microsoft Foundry ที่นั่นรับ base URL ได้
+- **fix ของ Bash บน Windows ครอบคลุม plan มากขึ้น** — fix เรื่องคำสั่งยาว, path hint และ working folder จาก 2.1.335 ใช้กับ Team, Enterprise และ API key ด้วยแล้ว · `disableWindowsBashCommandSplit` ใช้ปิดการแยกคำสั่ง
+- **`used_percentage` / `remaining_percentage` ของ status line** — นับเทียบกับหน้าต่าง auto-compact เหมือน `/context` แล้ว · ถ้าต้องการเทียบทั้งหน้าต่างให้ใช้ `total_input_tokens / context_window_size`
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

@@ -11,8 +11,8 @@
 
 [![Made with Claude Code](https://img.shields.io/badge/Made_with-Claude_Code-7B61FF?style=for-the-badge)](https://docs.claude.com/claude-code)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.335-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
-[![Manual](https://img.shields.io/badge/Manual-v1.120.0-22C55E?style=flat-square)](./CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.336-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
+[![Manual](https://img.shields.io/badge/Manual-v1.121.0-22C55E?style=flat-square)](./CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-TH_%2B_EN-3B82F6?style=flat-square)](./README.EN.md)
 [![Obsidian Ready](https://img.shields.io/badge/Obsidian-Ready-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](./docs/th/README.md)
 [![Last commit](https://img.shields.io/github/last-commit/iDevGIS/CLAUDE-CODE-MANUAL?style=flat-square&color=orange)](https://github.com/iDevGIS/CLAUDE-CODE-MANUAL/commits)
@@ -33,7 +33,7 @@
 
 ---
 
-## 🆕 มีอะไรใหม่ — sync ตาม Claude Code `v2.1.335`
+## 🆕 มีอะไรใหม่ — sync ตาม Claude Code `v2.1.336`
 
 > คู่มืออัปเดตตรงเวอร์ชันล่าสุด ครอบคลุมของใหม่เหล่านี้แล้ว 👇
 
@@ -189,8 +189,9 @@
 | 🧩 **Mod API ชุดใหญ่ + built-in plugin** | `/code-review` ทำตาม `REVIEW.md` · แท็บ Built-in ใน `/plugin` และ `/stickers`/`/radio`/spinner tip ย้ายเป็น built-in plugin · `claude plugin validate` มีรายการ `Runs` · mod API ใหม่ (`$.session.load`, `ui.key`, `$.model.stream`, compare-and-set) · OTel `claude_code.plugin_event` · หยุด agent ตัวเดียวใน workflow · `--allowedTools`/`--tools` รับรายการเป็นค่าเดียว · `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` (v2.1.333) |
 | 🔍 **ค้นหาใน `/model` + auto-compact ~400K** | ช่องค้นหาใน `/model` เมื่อมีเกิน 25 model · แถว Auto-compact window ใน `/config` · auto-compact ค่าเริ่มต้นราว 400K บน model 1M · `/code-review` ทำตาม `REVIEW.md` ระดับโฟลเดอร์ · `--desktop` บน Windows Arm · `claude gateway --check config` · key ใหม่ใน `modelPricing` · mod pane `placement: "full"` (v2.1.334) |
 | 🌐 **`claude mcp add --web` + hook `Interrupt`** | เพิ่ม remote MCP server เป็น claude.ai connector จาก terminal · Tab completion สำหรับ argument ของ `/model`, `/effort`, `/mcp` ฯลฯ · `/access` · `/claude-api harness-audit` · คลิก path เพื่อดูไฟล์ · `/desktop` บน Linux · hook event `Interrupt` · การอนุมัติ computer use หมดอายุ · managed setting `disableWindowsBashCommandSplit` · mod `on()` ใน `session.start` (v2.1.335) |
+| 🏢 **`allowedAdminConsoleOrgUUIDs` + ค้นหาใน `/help`** | managed setting ใหม่ใช้ settings องค์กร Enterprise Admin Console แต่ยังใช้ API key ได้ · hook และ status line จาก Admin Console · ค้นหาใน `/help` · แถวใหม่ใน `/status` · `/model` ซ่อน model ที่ปลดระวาง · mod `$.process.open` · `claude plugin validate` เตือนไฟล์ใน `bin/` · `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` · `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (v2.1.336) |
 
-> 📋 ดูครบทุกเวอร์ชันใน [`CHANGELOG.md`](./CHANGELOG.md) — คู่มืออ้างอิง Claude Code `v2.1.335` (manual `v1.120.0`)
+> 📋 ดูครบทุกเวอร์ชันใน [`CHANGELOG.md`](./CHANGELOG.md) — คู่มืออ้างอิง Claude Code `v2.1.336` (manual `v1.121.0`)
 
 ---
 
@@ -213,7 +214,7 @@
 <td width="33%" align="center" valign="top">
 
 ### 🔄 อัปเดตสด
-ตรงกับ Claude Code **v2.1.335** + โมเดล Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5
+ตรงกับ Claude Code **v2.1.336** + โมเดล Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5
 
 </td>
 </tr>
@@ -273,7 +274,7 @@ Repo นี้เป็น **คู่มือภาษาไทยและอ
 
 เนื้อหารวมทั้งหมด **5,000+ บรรทัด** แบ่งเป็น **26 หัวข้อหลัก + 15 atomic notes พิเศษ** (ชุดมือใหม่ 4 บท, Deep Dives 3 บท, Tutorial 3 ตอน, Cookbook 40+ recipes, Cost Management, Security, Use Cases, Tool Comparisons) พร้อมตัวอย่าง CLI, config, และ flow การทำงานจริง
 
-> **Claude Code Version:** `2.1.335`
+> **Claude Code Version:** `2.1.336`
 > _เนื้อหาในคู่มืออ้างอิงจาก Claude Code เวอร์ชันนี้ — feature/flag/command บางส่วนอาจเปลี่ยนใน version ใหม่กว่า_
 
 📕 **อ่านคู่มือเต็ม:**

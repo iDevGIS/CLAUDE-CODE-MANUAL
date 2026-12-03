@@ -25,6 +25,28 @@
 
 ---
 
+## [1.121.0] — 2026-12-04
+
+### Compatibility
+- **Claude Code:** `v2.1.336+`
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.336": ตอบ No ที่ trust prompt ของ `--add-dir` ตอนเริ่ม → เริ่ม session โดยไม่มีโฟลเดอร์นั้น (Esc ยังออก)
+- **ch.03 Slash Commands** — section "New in v2.1.336": ค้นหาใน `/help` (ช่องค้นหาเป็นบรรทัดเดียว) · แถวใหม่ใน `/status` สำหรับองค์กร Enterprise Admin Console (AWS profile, ความสัมพันธ์กับ `ANTHROPIC_BASE_URL`) · `/model` ไม่แสดง model ที่ปลดระวาง · sign in Amazon Bedrock proxy ผ่าน `/login`
+- **ch.05 Permissions** — section "New in v2.1.336": auto mode ตรวจคำสั่ง Bash/PowerShell มากขึ้น · ตอบ permission prompt ของ in-process teammate จาก Remote Control
+- **ch.06 Configuration** — section "New in v2.1.336": managed setting `allowedAdminConsoleOrgUUIDs` · hook และ status line จาก Enterprise Admin Console + base URL สำหรับ Bedrock/Mantle/Agent Platform/Foundry · fix Bash บน Windows ของ 2.1.335 ครอบคลุม Team/Enterprise/API key · `used_percentage`/`remaining_percentage` ของ status line นับเทียบหน้าต่าง auto-compact
+- **ch.18 Plugins** — section "New in v2.1.336": mod API `$.process.open` และ `view.isScrolledBack` · `claude plugin validate` เตือนไฟล์ใน `bin/` (`--strict` fail)
+- **ch.23 Environment Variables** — 3 แถวใหม่: `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`, `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`, `CLAUDE_CODE_WEBFETCH_SILENCE_MS`
+- README / README.EN — แถว What's-new (v2.1.336)
+
+### Changed
+- Version strings `2.1.335` → `2.1.336` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.336` — managed setting `allowedAdminConsoleOrgUUIDs`, hook/status line จาก Enterprise Admin Console, ค้นหาใน `/help`, mod `$.process.open` และ env var ใหม่ 3 ตัว (ส่วนที่เหลือของ release เป็น bug fix / UI polish / VS Code)
+
+---
+
 ## [1.120.0] — 2026-12-03
 
 ### Compatibility
@@ -2696,6 +2718,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.121.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.120.0...v1.121.0
 [1.120.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.119.0...v1.120.0
 [1.119.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.118.0...v1.119.0
 [1.118.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.117.0...v1.118.0

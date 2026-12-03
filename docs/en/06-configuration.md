@@ -488,6 +488,13 @@ Set the `model` key to any of these (newest → cheapest):
 - **`disableWindowsBashCommandSplit` managed setting (Windows)** — on Pro and Max, `true` keeps Bash commands in one argument for tools matching command lines; long ones may fail (v2.1.319 or later).
 - **Managed settings approval dialog** — no longer shows when an organization only enables a plugin.
 
+### New in v2.1.336
+
+- **`allowedAdminConsoleOrgUUIDs` managed setting** — applies an Enterprise Admin Console organization's settings after sign-in and, unlike `forceLoginOrgUUID`, still allows API keys and tokens.
+- **Enterprise Admin Console settings add hooks and a status line** — including hooks already saved in the console; Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections there accept a base URL.
+- **Windows Bash fixes on more plans** — 2.1.335's long-command, path-hint and working-folder Bash fixes now also apply on Team, Enterprise and API keys; `disableWindowsBashCommandSplit` turns off the command split.
+- **Status line `used_percentage` / `remaining_percentage`** — now count against the auto-compact window, like `/context`; for the full window, use `total_input_tokens / context_window_size`.
+
 ---
 
 ---

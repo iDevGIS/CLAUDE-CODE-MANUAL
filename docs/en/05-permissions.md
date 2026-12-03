@@ -364,6 +364,10 @@ Skill(commit)                    # Specific skill
 - **Computer use approvals expire** — they end after 2 hours without computer use (30 minutes for the clipboard and system shortcuts), and always 24 hours after you approve.
 - **Turning on computer use in `/mcp` on macOS asks first** — a dialog shows its warnings; people who already have it on aren't asked.
 
+### New in v2.1.336
+- **Auto mode reviews more Bash and PowerShell commands.**
+- **Answer an in-process agent teammate's permission prompt from Remote Control.**
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

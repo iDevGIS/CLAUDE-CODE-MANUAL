@@ -393,6 +393,10 @@ Skill(commit)                    # Skill เฉพาะ
 - **การอนุมัติ computer use มีวันหมดอายุ** — หมดเมื่อไม่ได้ใช้ computer use 2 ชั่วโมง (30 นาทีสำหรับ clipboard และ system shortcut) และหมดเสมอเมื่อครบ 24 ชั่วโมงหลังอนุมัติ
 - **การเปิด computer use ใน `/mcp` บน macOS จะถามก่อน** — มี dialog แสดงคำเตือน · คนที่เปิดใช้อยู่แล้วจะไม่ถูกถาม
 
+### 🆕 ใหม่ใน v2.1.336
+- **auto mode ตรวจคำสั่ง Bash และ PowerShell มากขึ้น**
+- **ตอบ permission prompt ของ agent teammate แบบ in-process ได้จาก Remote Control**
+
 ---
 
 ---

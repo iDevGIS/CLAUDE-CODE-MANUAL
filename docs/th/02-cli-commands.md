@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.335         │
+│ Welcome to Claude Code v2.1.336         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -748,6 +748,10 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 - **`claude --desktop` และ `/desktop` บน Linux** — ใช้ได้แล้วบน Linux desktop
 - **`claude mcp add --web`** — เพิ่ม remote MCP server เป็น claude.ai connector ได้จาก terminal (เฉพาะ plan แบบเสียเงิน) ดู [[09-mcp-servers]]
 
+### 🆕 ใหม่ใน v2.1.336
+
+- **ตอบ No ที่ trust prompt ของ `--add-dir` ตอนเริ่ม** — ส่วนใหญ่จะเริ่ม session โดยไม่มีโฟลเดอร์นั้นแทนการออกจากโปรแกรม · กด Esc ยังออกเหมือนเดิม
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1119,7 +1123,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.335
+- run: npm install -g @anthropic-ai/claude-code@2.1.336
 ```
 
 ---

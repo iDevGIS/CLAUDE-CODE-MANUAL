@@ -295,6 +295,11 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **`claude plugin list --json` เพิ่ม `requiredByOrganization`** — สำหรับ plugin ที่องค์กรกำหนดให้ต้องมี
 - **plugin ที่ fetch ตอนเริ่มครั้งแรกแบบ headless** (`-p`, Agent SDK) อาจยังไม่โหลดจนกว่าจะเริ่มครั้งถัดไปหรือ SDK reload ดู [[16-headless-mode]]
 
+### 🆕 ใหม่ใน v2.1.336
+
+- **Mod API: `$.process.open` และ `view.isScrolledBack`** — ถือ child process ที่รันยาว ๆ ไว้ได้ และบอกได้ว่า transcript แบบ fullscreen ถูกเลื่อนออกจากด้านล่างอยู่หรือไม่
+- **`claude plugin validate` เตือนเมื่อ plugin มีไฟล์ในโฟลเดอร์ `bin/`** — claude.ai ปฏิเสธ plugin แบบนี้ · `--strict` จะ fail กับ plugin แบบนี้แล้ว
+
 ---
 
 ---

@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.335         │
+│ Welcome to Claude Code v2.1.336         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -748,6 +748,10 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 - **`claude --desktop` and `/desktop` on Linux** — now available on Linux desktops.
 - **`claude mcp add --web`** — adds a remote MCP server as a claude.ai connector from your terminal, on paid plans. See [[09-mcp-servers]].
 
+### New in v2.1.336
+
+- **Answering No at the startup `--add-dir` trust prompt** — now starts the session without that directory in most cases instead of exiting; Esc still exits.
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1119,7 +1123,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.335
+- run: npm install -g @anthropic-ai/claude-code@2.1.336
 ```
 
 ---
