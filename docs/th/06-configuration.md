@@ -483,6 +483,11 @@ related:
 
 - **key ใหม่ใน `modelPricing`** — `cacheWrite5m`, `cacheWrite1h` และ `longPrompt` (สำหรับ Haiku 5.5) · block `pricing.overrides` ของ gateway รับ `cache_write_5m`, `cache_write_1h` และ `long_prompt` · key เดิมยังใช้ได้ ดู [[31-cost-management]]
 
+### 🆕 ใหม่ใน v2.1.335
+
+- **managed setting `disableWindowsBashCommandSplit` (Windows)** — บน Pro และ Max ตั้งเป็น `true` เพื่อเก็บคำสั่ง Bash ไว้เป็น argument เดียวสำหรับ tool ที่ match command line · คำสั่งยาว ๆ อาจล้มเหลว (v2.1.319 ขึ้นไป)
+- **dialog อนุมัติ managed settings** — ไม่แสดงแล้วเมื่อองค์กรแค่เปิดใช้ plugin
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

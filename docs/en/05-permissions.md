@@ -360,6 +360,10 @@ Skill(commit)                    # Specific skill
 - **`/permissions` refuses a rule that would be skipped at the next start** — such as `rm -rf` with no tool name — and shows the reason.
 - **Sonnet 5 / 5.5 sessions on Bedrock Mantle, Agent Platform and Foundry start in auto mode** — terminal and VS Code sessions moved to Sonnet 5 or 5.5 there start in auto mode if no mode is set; set `disableAutoMode` to `"disable"` to stop it.
 
+### New in v2.1.335
+- **Computer use approvals expire** — they end after 2 hours without computer use (30 minutes for the clipboard and system shortcuts), and always 24 hours after you approve.
+- **Turning on computer use in `/mcp` on macOS asks first** — a dialog shows its warnings; people who already have it on aren't asked.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

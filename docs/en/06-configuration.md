@@ -483,6 +483,11 @@ Set the `model` key to any of these (newest → cheapest):
 
 - **New `modelPricing` keys** — `cacheWrite5m`, `cacheWrite1h` and, for Haiku 5.5, `longPrompt`; the gateway `pricing.overrides` block takes `cache_write_5m`, `cache_write_1h` and `long_prompt`. Old keys still work. See [[31-cost-management]].
 
+### New in v2.1.335
+
+- **`disableWindowsBashCommandSplit` managed setting (Windows)** — on Pro and Max, `true` keeps Bash commands in one argument for tools matching command lines; long ones may fail (v2.1.319 or later).
+- **Managed settings approval dialog** — no longer shows when an organization only enables a plugin.
+
 ---
 
 ---

@@ -389,6 +389,10 @@ Skill(commit)                    # Skill เฉพาะ
 - **`/permissions` ปฏิเสธ rule ที่จะถูกข้ามตอนเริ่มครั้งถัดไป** — เช่น `rm -rf` ที่ไม่มีชื่อ tool — และแสดงเหตุผล
 - **session Sonnet 5 / 5.5 บน Bedrock Mantle, Agent Platform และ Foundry เริ่มใน auto mode** — session ใน terminal และ VS Code ที่ถูกย้ายไป Sonnet 5 หรือ 5.5 บน provider เหล่านี้จะเริ่มใน auto mode ถ้ายังไม่ได้ตั้ง mode · ตั้ง `disableAutoMode` เป็น `"disable"` เพื่อหยุด
 
+### 🆕 ใหม่ใน v2.1.335
+- **การอนุมัติ computer use มีวันหมดอายุ** — หมดเมื่อไม่ได้ใช้ computer use 2 ชั่วโมง (30 นาทีสำหรับ clipboard และ system shortcut) และหมดเสมอเมื่อครบ 24 ชั่วโมงหลังอนุมัติ
+- **การเปิด computer use ใน `/mcp` บน macOS จะถามก่อน** — มี dialog แสดงคำเตือน · คนที่เปิดใช้อยู่แล้วจะไม่ถูกถาม
+
 ---
 
 ---

@@ -291,6 +291,11 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **managed hook `PostToolUse` แจ้งเมื่อ rewrite ใช้ไม่ได้** — เมื่อ tool ใช้ผล rewrite ไม่ได้ Claude จะได้ error ที่บอกเรื่องนี้ · ให้คืนค่าในรูปแบบ output ของ tool นั้นเองเพื่อให้ rewrite ยังมีผล
 
+#### 🆕 ใหม่ใน v2.1.335
+
+- **hook event `Interrupt`** — ถูกเรียกเมื่อ turn ถูกขัดจังหวะ และบอกว่าใครหยุด: คน, session อื่น หรือระบบ
+- **ภาพหน้า PDF จาก Read** — hook และ script ควรอ่านภาพเหล่านี้ระหว่างที่ call และ hook `PostToolUse` ที่มันรออยู่กำลังทำงาน ไม่ใช่ทีหลัง
+
 ---
 
 ---

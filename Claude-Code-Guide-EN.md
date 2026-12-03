@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.334         │
+│ Welcome to Claude Code v2.1.335         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.334
+- run: npm install -g @anthropic-ai/claude-code@2.1.335
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1192,6 +1192,11 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 - **`claude --desktop` and `/desktop` on Windows Arm** — now available on Arm computers running Windows.
 - **`--system-prompt` dynamic boundary on more providers** — on Bedrock, Agent Platform, Foundry, gateways or with experimental betas off, the text above a `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` line gets its own cache breakpoint.
 - **`claude gateway --config <file> --check config`** — checks a gateway config file without starting it; a start now reports a bad managed policy before it connects to Postgres.
+
+### New in v2.1.335
+
+- **`claude --desktop` and `/desktop` on Linux** — now available on Linux desktops.
+- **`claude mcp add --web`** — adds a remote MCP server as a claude.ai connector from your terminal, on paid plans.
 
 ---
 
@@ -1548,6 +1553,14 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **Auto-compact window row in `/config`** — see and change the size that `/autocompact` sets.
 - **Auto-compact defaults near 400K on 1M models** — the per-model auto setting is now near 400K on most current 1M-context models, in `-p` and SDK runs too (rolling out; on now with third-party providers or telemetry off).
 - **`/code-review` follows folder-level `REVIEW.md`** — local reviews also follow `REVIEW.md` files in folders above a committed change.
+
+### New in v2.1.335
+- **Tab completion for command arguments** — for `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color`; in these and the `/plugin` and `/config` menus, Enter runs what you typed unless you arrow to a row.
+- **`/access`** — view the verification programs your claude.ai account is in, such as the Cyber Verification Program.
+- **`/claude-api harness-audit`** — finds agent harness code written for older models (loop limits, sub-agents, context management, injected reminders, session-start code) and proposes fixes as a diff.
+- **Gateway sign-in from `/login`** — finish signing in to your organization's gateway through its identity provider, over SSH or on Linux with no display.
+- **`/mcp enable` / `/mcp disable` with no server name** — now open the MCP screen in the terminal; type `all` to change every server.
+- **Click to view files** — in fullscreen outside VS Code, in a git repository and a window 110 columns or wider, click a file path in a reply or tool row to see the file beside the chat, at the line named.
 
 ---
 
@@ -2053,6 +2066,10 @@ Skill(commit)                    # Specific skill
 - **`/permissions` refuses a rule that would be skipped at the next start** — such as `rm -rf` with no tool name — and shows the reason.
 - **Sonnet 5 / 5.5 sessions on Bedrock Mantle, Agent Platform and Foundry start in auto mode** — terminal and VS Code sessions moved to Sonnet 5 or 5.5 there start in auto mode if no mode is set; set `disableAutoMode` to `"disable"` to stop it.
 
+### New in v2.1.335
+- **Computer use approvals expire** — they end after 2 hours without computer use (30 minutes for the clipboard and system shortcuts), and always 24 hours after you approve.
+- **Turning on computer use in `/mcp` on macOS asks first** — a dialog shows its warnings; people who already have it on aren't asked.
+
 ---
 
 ## 6. Configuration
@@ -2510,6 +2527,11 @@ Skill(commit)                    # Specific skill
 ### New in v2.1.334
 
 - **New `modelPricing` keys** — `cacheWrite5m`, `cacheWrite1h` and, for Haiku 5.5, `longPrompt`; the gateway `pricing.overrides` block takes `cache_write_5m`, `cache_write_1h` and `long_prompt`. Old keys still work.
+
+### New in v2.1.335
+
+- **`disableWindowsBashCommandSplit` managed setting (Windows)** — on Pro and Max, `true` keeps Bash commands in one argument for tools matching command lines; long ones may fail (v2.1.319 or later).
+- **Managed settings approval dialog** — no longer shows when an organization only enables a plugin.
 
 ---
 
@@ -3010,6 +3032,12 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 
 - **Skills from MCP servers (beta)** — they show as `server:skill` in the `/` menu; other skills keep their names.
 
+### New in v2.1.335
+
+- **`claude mcp add --web`** — adds a remote MCP server as a claude.ai connector from your terminal, on paid plans.
+- **`/mcp enable` and `/mcp disable` with no server name** — open the MCP screen in the terminal; type `all` to change every server.
+- **"Allow local MCP servers" off now stops local servers** — in an organization managed in Anthropic's Enterprise Admin Console, local MCP servers stop when that option is off, unless an admin's allowlist names them.
+
 ---
 
 ## 10. Hooks (Event Handler System)
@@ -3222,6 +3250,11 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 ### New in v2.1.334
 
 - **Managed `PostToolUse` rewrites report failures** — when a tool can't use a rewrite, Claude gets an error that says so; return the tool's own output shape to keep the rewrite.
+
+### New in v2.1.335
+
+- **`Interrupt` hook event** — fires when a turn is interrupted and says whether a person, another session or the system stopped it.
+- **Read's PDF page images** — hooks and scripts should read them while the call and the `PostToolUse` hooks it waits for run, not later.
 
 ### Configuring Hooks
 
@@ -4576,6 +4609,14 @@ claude --plugin-dir ./my-plugin
 ### New in v2.1.334
 
 - **Full-terminal mod panes** — `placement: "full"` lets a mod's pane fill the terminal in fullscreen mode until you press Esc, and `Client` `autoFocus` makes its `Client` take keys from the start.
+
+### New in v2.1.335
+
+- **Cloud sessions load plugins and mods from a repository's `.claude/skills`** — a hook that reaches out of its plugin's folder with `../` fails there and can block shell commands.
+- **Mods can call `on()` inside their `session.start` hook** — so hooks can be registered based on a fetch or MCP call.
+- **`session.stop` mod event adds `source` and `via`** — saying who sent the Stop and how it arrived.
+- **`claude plugin list --json` adds `requiredByOrganization`** — for plugins your organization requires.
+- **Plugins fetched during a headless first start** (`-p`, Agent SDK) may not load until a later start or an SDK reload.
 
 ---
 
@@ -6383,7 +6424,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.334`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.335`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

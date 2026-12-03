@@ -287,6 +287,14 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 
 - **Full-terminal mod panes** — `placement: "full"` lets a mod's pane fill the terminal in fullscreen mode until you press Esc, and `Client` `autoFocus` makes its `Client` take keys from the start.
 
+### New in v2.1.335
+
+- **Cloud sessions load plugins and mods from a repository's `.claude/skills`** — a hook that reaches out of its plugin's folder with `../` fails there and can block shell commands.
+- **Mods can call `on()` inside their `session.start` hook** — so hooks can be registered based on a fetch or MCP call.
+- **`session.stop` mod event adds `source` and `via`** — saying who sent the Stop and how it arrived.
+- **`claude plugin list --json` adds `requiredByOrganization`** — for plugins your organization requires.
+- **Plugins fetched during a headless first start** (`-p`, Agent SDK) may not load until a later start or an SDK reload. See [[16-headless-mode]].
+
 ---
 
 ---

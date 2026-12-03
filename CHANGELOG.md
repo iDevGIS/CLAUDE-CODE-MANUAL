@@ -25,6 +25,29 @@
 
 ---
 
+## [1.120.0] — 2026-12-03
+
+### Compatibility
+- **Claude Code:** `v2.1.335+`
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.335": `claude --desktop` / `/desktop` บน Linux · `claude mcp add --web` เพิ่ม remote MCP server เป็น claude.ai connector (plan แบบเสียเงิน)
+- **ch.03 Slash Commands** — section "New in v2.1.335": Tab completion สำหรับ argument ของ `/model`, `/effort`, `/mcp`, `/advisor`, `/tui`, `/color` (Enter รันสิ่งที่พิมพ์ รวมถึงเมนู `/plugin`/`/config`) · `/access` · `/claude-api harness-audit` · sign in gateway ผ่าน identity provider จาก `/login` (SSH / Linux ไม่มี display) · `/mcp enable`/`disable` ไม่ระบุชื่อเปิดหน้าจอ MCP · คลิก path เพื่อดูไฟล์ข้างแชต
+- **ch.05 Permissions** — section "New in v2.1.335": การอนุมัติ computer use หมดอายุ (2 ชม. ไม่ใช้ / 30 นาทีสำหรับ clipboard-system shortcut / 24 ชม. เสมอ) · เปิด computer use ใน `/mcp` บน macOS ต้องผ่าน dialog
+- **ch.06 Configuration** — section "New in v2.1.335": managed setting `disableWindowsBashCommandSplit` (Windows, Pro/Max) · dialog อนุมัติ managed settings ไม่แสดงเมื่อองค์กรแค่เปิด plugin
+- **ch.09 MCP** — section "New in v2.1.335": `claude mcp add --web` · `/mcp enable`/`disable` ไม่ระบุชื่อ + `all` · ปิด "Allow local MCP servers" ใน Enterprise Admin Console หยุด local MCP server (ยกเว้น allowlist)
+- **ch.10 Hooks** — section "New in v2.1.335": hook event `Interrupt` · ภาพหน้า PDF จาก Read ต้องอ่านระหว่าง call / `PostToolUse` hook
+- **ch.18 Plugins** — section "New in v2.1.335": cloud session โหลด plugin/mod จาก `.claude/skills` · mod `on()` ใน `session.start` · `session.stop` มี `source`/`via` · `requiredByOrganization` ใน `claude plugin list --json` · plugin ที่ fetch ตอน headless first start อาจโหลดครั้งถัดไป
+- README / README.EN — แถว What's-new (v2.1.335)
+
+### Changed
+- Version strings `2.1.334` → `2.1.335` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.335` — เพิ่ม `claude mcp add --web`, Tab completion, hook `Interrupt`, `/access`, `harness-audit` และปรับการอนุมัติ computer use (ส่วนที่เหลือของ release เป็น bug fix / UI polish / VS Code)
+
+---
+
 ## [1.119.0] — 2026-12-02
 
 ### Compatibility
@@ -2673,6 +2696,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.120.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.119.0...v1.120.0
 [1.119.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.118.0...v1.119.0
 [1.118.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.117.0...v1.118.0
 [1.117.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.116.0...v1.117.0

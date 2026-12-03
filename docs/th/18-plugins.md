@@ -287,6 +287,14 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 
 - **pane ของ mod แบบเต็ม terminal** — `placement: "full"` ทำให้ pane ของ mod เต็ม terminal ในโหมด fullscreen จนกว่าจะกด Esc และ `autoFocus` ของ `Client` ทำให้ `Client` รับปุ่มกดได้ตั้งแต่แรก
 
+### 🆕 ใหม่ใน v2.1.335
+
+- **cloud session โหลด plugin และ mod จาก `.claude/skills` ของ repository** — hook ที่อ้างออกนอกโฟลเดอร์ plugin ของตัวเองด้วย `../` จะล้มเหลวที่นั่น และอาจบล็อก shell command ได้
+- **mod เรียก `on()` ภายใน hook `session.start` ได้** — จึงลงทะเบียน hook ตามผลของ fetch หรือ MCP call ได้
+- **mod event `session.stop` เพิ่ม `source` และ `via`** — บอกว่าใครส่ง Stop และส่งมาทางไหน
+- **`claude plugin list --json` เพิ่ม `requiredByOrganization`** — สำหรับ plugin ที่องค์กรกำหนดให้ต้องมี
+- **plugin ที่ fetch ตอนเริ่มครั้งแรกแบบ headless** (`-p`, Agent SDK) อาจยังไม่โหลดจนกว่าจะเริ่มครั้งถัดไปหรือ SDK reload ดู [[16-headless-mode]]
+
 ---
 
 ---

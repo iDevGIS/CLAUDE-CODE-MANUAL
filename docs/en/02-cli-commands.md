@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.334         │
+│ Welcome to Claude Code v2.1.335         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -743,6 +743,11 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 - **`--system-prompt` dynamic boundary on more providers** — on Bedrock, Agent Platform, Foundry, gateways or with experimental betas off, the text above a `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` line gets its own cache breakpoint.
 - **`claude gateway --config <file> --check config`** — checks a gateway config file without starting it; a start now reports a bad managed policy before it connects to Postgres.
 
+### New in v2.1.335
+
+- **`claude --desktop` and `/desktop` on Linux** — now available on Linux desktops.
+- **`claude mcp add --web`** — adds a remote MCP server as a claude.ai connector from your terminal, on paid plans. See [[09-mcp-servers]].
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1114,7 +1119,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.334
+- run: npm install -g @anthropic-ai/claude-code@2.1.335
 ```
 
 ---

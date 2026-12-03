@@ -344,6 +344,14 @@ related:
 - **auto-compact ค่าเริ่มต้นราว 400K บน model 1M** — ค่า auto ราย model ตอนนี้อยู่ราว 400K บน model 1M-context ปัจจุบันส่วนใหญ่ รวมถึงตอนรัน `-p` และ SDK (กำลังทยอยเปิด · เปิดแล้วสำหรับ third-party provider หรือเมื่อปิด telemetry) ดู [[14-context-management]]
 - **`/code-review` ทำตาม `REVIEW.md` ระดับโฟลเดอร์** — review แบบ local จะทำตามไฟล์ `REVIEW.md` ในโฟลเดอร์ที่อยู่เหนือการเปลี่ยนแปลงที่ commit แล้วด้วย
 
+### 🆕 ใหม่ใน v2.1.335
+- **Tab completion สำหรับ argument ของคำสั่ง** — ใช้กับ `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` และ `/color` · ในคำสั่งเหล่านี้และในเมนู `/plugin` กับ `/config` กด Enter จะรันสิ่งที่พิมพ์ไว้ เว้นแต่จะกดลูกศรเลือกแถว
+- **`/access`** — ดู verification program ที่บัญชี claude.ai ของเราอยู่ เช่น Cyber Verification Program
+- **`/claude-api harness-audit`** — หาโค้ด agent harness ที่เขียนไว้สำหรับ model รุ่นเก่า (loop limit, sub-agent, context management, reminder ที่ฉีดเข้าไป, โค้ดตอนเริ่ม session) แล้วเสนอวิธีแก้เป็น diff
+- **sign in gateway ผ่าน `/login`** — ทำการ sign in เข้า gateway ขององค์กรผ่าน identity provider ให้เสร็จได้ แม้อยู่บน SSH หรือ Linux ที่ไม่มี display
+- **`/mcp enable` / `/mcp disable` แบบไม่ระบุชื่อ server** — ตอนนี้จะเปิดหน้าจอ MCP ใน terminal · พิมพ์ `all` เพื่อเปลี่ยนทุก server ดู [[09-mcp-servers]]
+- **คลิกเพื่อดูไฟล์** — ในโหมด fullscreen นอก VS Code, ใน git repository และหน้าต่างกว้างตั้งแต่ 110 คอลัมน์ คลิก path ของไฟล์ในคำตอบหรือแถวของ tool เพื่อเปิดดูไฟล์ข้าง ๆ แชต ตรงบรรทัดที่ระบุ
+
 ---
 
 ---

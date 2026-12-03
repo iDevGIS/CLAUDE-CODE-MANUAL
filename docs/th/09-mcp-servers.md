@@ -284,6 +284,12 @@ claude --mcp-config ./mcp.json
 
 - **skill จาก MCP server (beta)** — แสดงเป็น `server:skill` ในเมนู `/` · skill อื่นยังใช้ชื่อเดิม ดู [[11-skills]]
 
+### 🆕 ใหม่ใน v2.1.335
+
+- **`claude mcp add --web`** — เพิ่ม remote MCP server เป็น claude.ai connector ได้จาก terminal (เฉพาะ plan แบบเสียเงิน)
+- **`/mcp enable` และ `/mcp disable` แบบไม่ระบุชื่อ server** — เปิดหน้าจอ MCP ใน terminal · พิมพ์ `all` เพื่อเปลี่ยนทุก server
+- **ปิด "Allow local MCP servers" แล้ว local server จะหยุดจริง** — ในองค์กรที่จัดการผ่าน Enterprise Admin Console ของ Anthropic ถ้าปิดตัวเลือกนี้ local MCP server จะถูกหยุด เว้นแต่ admin ใส่ชื่อไว้ใน allowlist
+
 ---
 
 ---

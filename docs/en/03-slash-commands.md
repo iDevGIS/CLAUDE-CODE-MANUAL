@@ -343,6 +343,14 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **Auto-compact defaults near 400K on 1M models** — the per-model auto setting is now near 400K on most current 1M-context models, in `-p` and SDK runs too (rolling out; on now with third-party providers or telemetry off). See [[14-context-management]].
 - **`/code-review` follows folder-level `REVIEW.md`** — local reviews also follow `REVIEW.md` files in folders above a committed change.
 
+### New in v2.1.335
+- **Tab completion for command arguments** — for `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color`; in these and the `/plugin` and `/config` menus, Enter runs what you typed unless you arrow to a row.
+- **`/access`** — view the verification programs your claude.ai account is in, such as the Cyber Verification Program.
+- **`/claude-api harness-audit`** — finds agent harness code written for older models (loop limits, sub-agents, context management, injected reminders, session-start code) and proposes fixes as a diff.
+- **Gateway sign-in from `/login`** — finish signing in to your organization's gateway through its identity provider, over SSH or on Linux with no display.
+- **`/mcp enable` / `/mcp disable` with no server name** — now open the MCP screen in the terminal; type `all` to change every server. See [[09-mcp-servers]].
+- **Click to view files** — in fullscreen outside VS Code, in a git repository and a window 110 columns or wider, click a file path in a reply or tool row to see the file beside the chat, at the line named.
+
 ---
 
 ---

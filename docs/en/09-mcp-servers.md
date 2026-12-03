@@ -284,6 +284,12 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 
 - **Skills from MCP servers (beta)** — they show as `server:skill` in the `/` menu; other skills keep their names. See [[11-skills]].
 
+### New in v2.1.335
+
+- **`claude mcp add --web`** — adds a remote MCP server as a claude.ai connector from your terminal, on paid plans.
+- **`/mcp enable` and `/mcp disable` with no server name** — open the MCP screen in the terminal; type `all` to change every server.
+- **"Allow local MCP servers" off now stops local servers** — in an organization managed in Anthropic's Enterprise Admin Console, local MCP servers stop when that option is off, unless an admin's allowlist names them.
+
 ---
 
 ---

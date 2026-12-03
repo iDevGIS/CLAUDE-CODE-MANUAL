@@ -287,6 +287,11 @@ Event handlers that run shell commands automatically when events happen in Claud
 
 - **Managed `PostToolUse` rewrites report failures** — when a tool can't use a rewrite, Claude gets an error that says so; return the tool's own output shape to keep the rewrite.
 
+### New in v2.1.335
+
+- **`Interrupt` hook event** — fires when a turn is interrupted and says whether a person, another session or the system stopped it.
+- **Read's PDF page images** — hooks and scripts should read them while the call and the `PostToolUse` hooks it waits for run, not later.
+
 ---
 
 ---

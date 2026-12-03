@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.334         │
+│ Welcome to Claude Code v2.1.335         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -847,6 +847,11 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (uni
 - **dynamic boundary ของ `--system-prompt` บน provider อื่นเพิ่มขึ้น** — บน Bedrock, Agent Platform, Foundry, gateway หรือเมื่อปิด experimental beta ข้อความเหนือบรรทัด `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` จะได้ cache breakpoint ของตัวเอง
 - **`claude gateway --config <file> --check config`** — ตรวจไฟล์ config ของ gateway โดยไม่ต้องสตาร์ต · และตอนสตาร์ตจะรายงาน managed policy ที่ผิดก่อนเชื่อมต่อ Postgres
 
+### 🆕 ใหม่ใน v2.1.335
+
+- **`claude --desktop` และ `/desktop` บน Linux** — ใช้ได้แล้วบน Linux desktop
+- **`claude mcp add --web`** — เพิ่ม remote MCP server เป็น claude.ai connector ได้จาก terminal (เฉพาะ plan แบบเสียเงิน)
+
 ---
 
 ### 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1178,7 +1183,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.334
+- run: npm install -g @anthropic-ai/claude-code@2.1.335
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1542,6 +1547,14 @@ claude -p "..."              # ถามเร็ว ๆ
 - **แถว Auto-compact window ใน `/config`** — ดูและเปลี่ยนขนาดที่ `/autocompact` ตั้งไว้ได้
 - **auto-compact ค่าเริ่มต้นราว 400K บน model 1M** — ค่า auto ราย model ตอนนี้อยู่ราว 400K บน model 1M-context ปัจจุบันส่วนใหญ่ รวมถึงตอนรัน `-p` และ SDK (กำลังทยอยเปิด · เปิดแล้วสำหรับ third-party provider หรือเมื่อปิด telemetry)
 - **`/code-review` ทำตาม `REVIEW.md` ระดับโฟลเดอร์** — review แบบ local จะทำตามไฟล์ `REVIEW.md` ในโฟลเดอร์ที่อยู่เหนือการเปลี่ยนแปลงที่ commit แล้วด้วย
+
+### 🆕 ใหม่ใน v2.1.335
+- **Tab completion สำหรับ argument ของคำสั่ง** — ใช้กับ `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` และ `/color` · ในคำสั่งเหล่านี้และในเมนู `/plugin` กับ `/config` กด Enter จะรันสิ่งที่พิมพ์ไว้ เว้นแต่จะกดลูกศรเลือกแถว
+- **`/access`** — ดู verification program ที่บัญชี claude.ai ของเราอยู่ เช่น Cyber Verification Program
+- **`/claude-api harness-audit`** — หาโค้ด agent harness ที่เขียนไว้สำหรับ model รุ่นเก่า (loop limit, sub-agent, context management, reminder ที่ฉีดเข้าไป, โค้ดตอนเริ่ม session) แล้วเสนอวิธีแก้เป็น diff
+- **sign in gateway ผ่าน `/login`** — ทำการ sign in เข้า gateway ขององค์กรผ่าน identity provider ให้เสร็จได้ แม้อยู่บน SSH หรือ Linux ที่ไม่มี display
+- **`/mcp enable` / `/mcp disable` แบบไม่ระบุชื่อ server** — ตอนนี้จะเปิดหน้าจอ MCP ใน terminal · พิมพ์ `all` เพื่อเปลี่ยนทุก server
+- **คลิกเพื่อดูไฟล์** — ในโหมด fullscreen นอก VS Code, ใน git repository และหน้าต่างกว้างตั้งแต่ 110 คอลัมน์ คลิก path ของไฟล์ในคำตอบหรือแถวของ tool เพื่อเปิดดูไฟล์ข้าง ๆ แชต ตรงบรรทัดที่ระบุ
 
 ---
 
@@ -2047,6 +2060,10 @@ Skill(commit)                    # Skill เฉพาะ
 - **`/permissions` ปฏิเสธ rule ที่จะถูกข้ามตอนเริ่มครั้งถัดไป** — เช่น `rm -rf` ที่ไม่มีชื่อ tool — และแสดงเหตุผล
 - **session Sonnet 5 / 5.5 บน Bedrock Mantle, Agent Platform และ Foundry เริ่มใน auto mode** — session ใน terminal และ VS Code ที่ถูกย้ายไป Sonnet 5 หรือ 5.5 บน provider เหล่านี้จะเริ่มใน auto mode ถ้ายังไม่ได้ตั้ง mode · ตั้ง `disableAutoMode` เป็น `"disable"` เพื่อหยุด
 
+### 🆕 ใหม่ใน v2.1.335
+- **การอนุมัติ computer use มีวันหมดอายุ** — หมดเมื่อไม่ได้ใช้ computer use 2 ชั่วโมง (30 นาทีสำหรับ clipboard และ system shortcut) และหมดเสมอเมื่อครบ 24 ชั่วโมงหลังอนุมัติ
+- **การเปิด computer use ใน `/mcp` บน macOS จะถามก่อน** — มี dialog แสดงคำเตือน · คนที่เปิดใช้อยู่แล้วจะไม่ถูกถาม
+
 ---
 
 ## 6. การตั้งค่า (Configuration)
@@ -2504,6 +2521,11 @@ Skill(commit)                    # Skill เฉพาะ
 ### 🆕 ใหม่ใน v2.1.334
 
 - **key ใหม่ใน `modelPricing`** — `cacheWrite5m`, `cacheWrite1h` และ `longPrompt` (สำหรับ Haiku 5.5) · block `pricing.overrides` ของ gateway รับ `cache_write_5m`, `cache_write_1h` และ `long_prompt` · key เดิมยังใช้ได้
+
+### 🆕 ใหม่ใน v2.1.335
+
+- **managed setting `disableWindowsBashCommandSplit` (Windows)** — บน Pro และ Max ตั้งเป็น `true` เพื่อเก็บคำสั่ง Bash ไว้เป็น argument เดียวสำหรับ tool ที่ match command line · คำสั่งยาว ๆ อาจล้มเหลว (v2.1.319 ขึ้นไป)
+- **dialog อนุมัติ managed settings** — ไม่แสดงแล้วเมื่อองค์กรแค่เปิดใช้ plugin
 
 ---
 
@@ -3003,6 +3025,12 @@ claude --mcp-config ./mcp.json
 
 - **skill จาก MCP server (beta)** — แสดงเป็น `server:skill` ในเมนู `/` · skill อื่นยังใช้ชื่อเดิม
 
+### 🆕 ใหม่ใน v2.1.335
+
+- **`claude mcp add --web`** — เพิ่ม remote MCP server เป็น claude.ai connector ได้จาก terminal (เฉพาะ plan แบบเสียเงิน)
+- **`/mcp enable` และ `/mcp disable` แบบไม่ระบุชื่อ server** — เปิดหน้าจอ MCP ใน terminal · พิมพ์ `all` เพื่อเปลี่ยนทุก server
+- **ปิด "Allow local MCP servers" แล้ว local server จะหยุดจริง** — ในองค์กรที่จัดการผ่าน Enterprise Admin Console ของ Anthropic ถ้าปิดตัวเลือกนี้ local MCP server จะถูกหยุด เว้นแต่ admin ใส่ชื่อไว้ใน allowlist
+
 ---
 
 ## 10. Hooks (ระบบ Event Handler)
@@ -3278,6 +3306,11 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 ### 🆕 ใหม่ใน v2.1.334
 
 - **managed hook `PostToolUse` แจ้งเมื่อ rewrite ใช้ไม่ได้** — เมื่อ tool ใช้ผล rewrite ไม่ได้ Claude จะได้ error ที่บอกเรื่องนี้ · ให้คืนค่าในรูปแบบ output ของ tool นั้นเองเพื่อให้ rewrite ยังมีผล
+
+### 🆕 ใหม่ใน v2.1.335
+
+- **hook event `Interrupt`** — ถูกเรียกเมื่อ turn ถูกขัดจังหวะ และบอกว่าใครหยุด: คน, session อื่น หรือระบบ
+- **ภาพหน้า PDF จาก Read** — hook และ script ควรอ่านภาพเหล่านี้ระหว่างที่ call และ hook `PostToolUse` ที่มันรออยู่กำลังทำงาน ไม่ใช่ทีหลัง
 
 ---
 
@@ -4565,6 +4598,14 @@ claude --plugin-dir ./my-plugin
 ### 🆕 ใหม่ใน v2.1.334
 
 - **pane ของ mod แบบเต็ม terminal** — `placement: "full"` ทำให้ pane ของ mod เต็ม terminal ในโหมด fullscreen จนกว่าจะกด Esc และ `autoFocus` ของ `Client` ทำให้ `Client` รับปุ่มกดได้ตั้งแต่แรก
+
+### 🆕 ใหม่ใน v2.1.335
+
+- **cloud session โหลด plugin และ mod จาก `.claude/skills` ของ repository** — hook ที่อ้างออกนอกโฟลเดอร์ plugin ของตัวเองด้วย `../` จะล้มเหลวที่นั่น และอาจบล็อก shell command ได้
+- **mod เรียก `on()` ภายใน hook `session.start` ได้** — จึงลงทะเบียน hook ตามผลของ fetch หรือ MCP call ได้
+- **mod event `session.stop` เพิ่ม `source` และ `via`** — บอกว่าใครส่ง Stop และส่งมาทางไหน
+- **`claude plugin list --json` เพิ่ม `requiredByOrganization`** — สำหรับ plugin ที่องค์กรกำหนดให้ต้องมี
+- **plugin ที่ fetch ตอนเริ่มครั้งแรกแบบ headless** (`-p`, Agent SDK) อาจยังไม่โหลดจนกว่าจะเริ่มครั้งถัดไปหรือ SDK reload
 
 ---
 
@@ -6369,7 +6410,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.334`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.335`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

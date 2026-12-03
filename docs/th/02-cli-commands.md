@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.334         │
+│ Welcome to Claude Code v2.1.335         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -743,6 +743,11 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 - **dynamic boundary ของ `--system-prompt` บน provider อื่นเพิ่มขึ้น** — บน Bedrock, Agent Platform, Foundry, gateway หรือเมื่อปิด experimental beta ข้อความเหนือบรรทัด `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` จะได้ cache breakpoint ของตัวเอง
 - **`claude gateway --config <file> --check config`** — ตรวจไฟล์ config ของ gateway โดยไม่ต้องสตาร์ต · และตอนสตาร์ตจะรายงาน managed policy ที่ผิดก่อนเชื่อมต่อ Postgres
 
+### 🆕 ใหม่ใน v2.1.335
+
+- **`claude --desktop` และ `/desktop` บน Linux** — ใช้ได้แล้วบน Linux desktop
+- **`claude mcp add --web`** — เพิ่ม remote MCP server เป็น claude.ai connector ได้จาก terminal (เฉพาะ plan แบบเสียเงิน) ดู [[09-mcp-servers]]
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1114,7 +1119,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.334
+- run: npm install -g @anthropic-ai/claude-code@2.1.335
 ```
 
 ---
