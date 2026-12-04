@@ -300,6 +300,13 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **Mod API: `$.process.open` and `view.isScrolledBack`** — hold a long-lived child process, and tell when the fullscreen transcript is scrolled away from the bottom.
 - **`claude plugin validate` warns about files in a plugin's `bin/` folder** — claude.ai refuses such plugins; `--strict` now fails on them.
 
+### New in v2.1.337
+
+- **`/plugin install <git address>`** — in the terminal, type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away.
+- **Mod API highlights** — `overflowY="scroll"` for a pane, unbound chords in `ui.key`, a spinner for a running `Progress`, clickable file paths in a mod's Markdown, and picture cards (a `Button` can hold `Box` and `Image` elements as one control).
+- **Plugins installed elsewhere load without `/reload-plugins`** — an open session picks up plugins installed by `claude plugin install` in another terminal or by a SessionStart hook.
+- **Blocked plugins refuse options** — `claude plugin configure`, `claude plugin install --config` and `/plugin install` refuse options for a plugin your organization blocks.
+
 ---
 
 ---

@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.336         │
+│ Welcome to Claude Code v2.1.337         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.336
+- run: npm install -g @anthropic-ai/claude-code@2.1.337
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -2084,6 +2084,10 @@ Skill(commit)                    # Specific skill
 - **Auto mode reviews more Bash and PowerShell commands.**
 - **Answer an in-process agent teammate's permission prompt from Remote Control.**
 
+### New in v2.1.337
+- **Headless runs fail when auto mode can't check an action** — `claude -p` and SDK runs end with `is_error: true` and exit 1; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out.
+- **Enterprise Admin Console sign-in keeps the computer's managed allow rules and default mode** — and its status line and MCP server list, unless the console has its own.
+
 ---
 
 ## 6. Configuration
@@ -3059,6 +3063,10 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **`/mcp enable` and `/mcp disable` with no server name** — open the MCP screen in the terminal; type `all` to change every server.
 - **"Allow local MCP servers" off now stops local servers** — in an organization managed in Anthropic's Enterprise Admin Console, local MCP servers stop when that option is off, unless an admin's allowlist names them.
 
+### New in v2.1.337
+
+- **`allowedMcpServers` no longer blocks Claude Code's own Artifacts server** — `deniedMcpServers` and your organization's Artifacts setting still do.
+
 ---
 
 ## 10. Hooks (Event Handler System)
@@ -3276,6 +3284,10 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 
 - **`Interrupt` hook event** — fires when a turn is interrupted and says whether a person, another session or the system stopped it.
 - **Read's PDF page images** — hooks and scripts should read them while the call and the `PostToolUse` hooks it waits for run, not later.
+
+### New in v2.1.337
+
+- **`built_in` in the MCP server details hooks receive** — Claude Desktop sets it on its own servers, some of which run commands or control the computer.
 
 ### Configuring Hooks
 
@@ -3579,6 +3591,10 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 - **Skills from MCP servers (beta)** — they show as `server:skill` in the `/` menu; other skills keep their names.
 - **`PreSkillShellCommand` hook** — can refuse a skill or command's inline shell commands as it loads.
 - **`computer-use` is a reserved skill name** on Macs with computer use on — your own skill or command of that name stops loading, and a start-up notice says to rename it.
+
+### New in v2.1.337
+
+- **"Run in background" for a running skill** — in Desktop, cloud and Remote Control sessions (not on third-party providers); `background: false` in the skill's frontmatter keeps it in the conversation.
 
 ---
 
@@ -4644,6 +4660,13 @@ claude --plugin-dir ./my-plugin
 - **Mod API: `$.process.open` and `view.isScrolledBack`** — hold a long-lived child process, and tell when the fullscreen transcript is scrolled away from the bottom.
 - **`claude plugin validate` warns about files in a plugin's `bin/` folder** — claude.ai refuses such plugins; `--strict` now fails on them.
 
+### New in v2.1.337
+
+- **`/plugin install <git address>`** — in the terminal, type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away.
+- **Mod API highlights** — `overflowY="scroll"` for a pane, unbound chords in `ui.key`, a spinner for a running `Progress`, clickable file paths in a mod's Markdown, and picture cards (a `Button` can hold `Box` and `Image` elements as one control).
+- **Plugins installed elsewhere load without `/reload-plugins`** — an open session picks up plugins installed by `claude plugin install` in another terminal or by a SessionStart hook.
+- **Blocked plugins refuse options** — `claude plugin configure`, `claude plugin install --config` and `/plugin install` refuse options for a plugin your organization blocks.
+
 ---
 
 ## 19. Session Management
@@ -5092,6 +5115,8 @@ your-project/
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | Lets unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) end a subagent's wait at some usage limits instead of sleeping until they reset. *(v2.1.336)* |
 | `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` | Lengthens the default time limit of background shell commands in Agent SDK and cloud sessions, leaving foreground timeouts alone. *(v2.1.336)* |
 | `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | How long WebFetch waits with no data from a site before giving up (default 30 seconds; `0` turns it off). *(v2.1.336)* |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | Set to `1` so `claude -p` and SDK runs don't end with `is_error: true` and exit 1 when auto mode could not check an action. *(v2.1.337)* |
+| `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | Stops Claude Code from setting terminal titles; with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set, each title takes a model request. *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |
@@ -6453,7 +6478,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.336`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.337`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

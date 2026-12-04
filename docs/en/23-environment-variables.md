@@ -119,6 +119,8 @@ related:
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | Lets unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) end a subagent's wait at some usage limits instead of sleeping until they reset. *(v2.1.336)* |
 | `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` | Lengthens the default time limit of background shell commands in Agent SDK and cloud sessions, leaving foreground timeouts alone. *(v2.1.336)* |
 | `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | How long WebFetch waits with no data from a site before giving up (default 30 seconds; `0` turns it off). *(v2.1.336)* |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | Set to `1` so `claude -p` and SDK runs don't end with `is_error: true` and exit 1 when auto mode could not check an action. *(v2.1.337)* |
+| `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | Stops Claude Code from setting terminal titles; with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set, each title takes a model request. *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). See [[02-cli-commands]]. *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |

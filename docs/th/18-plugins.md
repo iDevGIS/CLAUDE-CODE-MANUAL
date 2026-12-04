@@ -300,6 +300,13 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **Mod API: `$.process.open` และ `view.isScrolledBack`** — ถือ child process ที่รันยาว ๆ ไว้ได้ และบอกได้ว่า transcript แบบ fullscreen ถูกเลื่อนออกจากด้านล่างอยู่หรือไม่
 - **`claude plugin validate` เตือนเมื่อ plugin มีไฟล์ในโฟลเดอร์ `bin/`** — claude.ai ปฏิเสธ plugin แบบนี้ · `--strict` จะ fail กับ plugin แบบนี้แล้ว
 
+### 🆕 ใหม่ใน v2.1.337
+
+- **`/plugin install <git address>`** — ใน terminal พิมพ์หรือวาง address แบบ `git@`, `https://` หรือ `owner/repo` เพื่อติดตั้ง plugin แล้วใช้ได้ทันที
+- **ไฮไลต์ Mod API** — `overflowY="scroll"` สำหรับ pane, chord ที่ยังไม่ผูกใน `ui.key`, spinner สำหรับ `Progress` ที่กำลังรัน, file path ที่คลิกได้ใน Markdown ของ mod และ picture card (`Button` ใส่ `Box` และ `Image` รวมเป็น control เดียวได้)
+- **plugin ที่ติดตั้งจากที่อื่นโหลดได้โดยไม่ต้อง `/reload-plugins`** — session ที่เปิดอยู่รับ plugin ที่ติดตั้งด้วย `claude plugin install` จาก terminal อื่น หรือจาก SessionStart hook ได้เลย
+- **plugin ที่องค์กรบล็อกจะไม่รับ option** — `claude plugin configure`, `claude plugin install --config` และ `/plugin install` ปฏิเสธ option ของ plugin ที่องค์กรบล็อกไว้
+
 ---
 
 ---

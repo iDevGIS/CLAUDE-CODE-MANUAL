@@ -292,6 +292,10 @@ Event handlers that run shell commands automatically when events happen in Claud
 - **`Interrupt` hook event** — fires when a turn is interrupted and says whether a person, another session or the system stopped it.
 - **Read's PDF page images** — hooks and scripts should read them while the call and the `PostToolUse` hooks it waits for run, not later.
 
+### New in v2.1.337
+
+- **`built_in` in the MCP server details hooks receive** — Claude Desktop sets it on its own servers, some of which run commands or control the computer.
+
 ---
 
 ---

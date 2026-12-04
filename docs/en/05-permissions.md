@@ -368,6 +368,10 @@ Skill(commit)                    # Specific skill
 - **Auto mode reviews more Bash and PowerShell commands.**
 - **Answer an in-process agent teammate's permission prompt from Remote Control.**
 
+### New in v2.1.337
+- **Headless runs fail when auto mode can't check an action** — `claude -p` and SDK runs end with `is_error: true` and exit 1; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out.
+- **Enterprise Admin Console sign-in keeps the computer's managed allow rules and default mode** — and its status line and MCP server list, unless the console has its own.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

@@ -252,6 +252,10 @@ my-skill/
 - **hook `PreSkillShellCommand`** — ปฏิเสธ inline shell command ของ skill หรือ command ได้ตั้งแต่ตอนโหลด ดู [[10-hooks]]
 - **`computer-use` เป็นชื่อ skill สงวน** บน Mac ที่เปิด computer use — skill หรือ command ของเราที่ใช้ชื่อนี้จะไม่ถูกโหลด และมี notice ตอนเริ่มบอกให้เปลี่ยนชื่อ
 
+### 🆕 ใหม่ใน v2.1.337
+
+- **"Run in background" สำหรับ skill ที่กำลังรัน** — ใน session ของ Desktop, cloud และ Remote Control (ยกเว้นบน third-party provider) · ใส่ `background: false` ใน frontmatter ของ skill เพื่อให้มันอยู่ในบทสนทนาต่อ
+
 ---
 
 ---

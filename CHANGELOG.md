@@ -25,6 +25,28 @@
 
 ---
 
+## [1.122.0] — 2026-12-05
+
+### Compatibility
+- **Claude Code:** `v2.1.337+`
+
+### Added
+- **ch.05 Permissions** — section "New in v2.1.337": `claude -p` และ SDK run จบด้วย `is_error: true` + exit 1 เมื่อ auto mode ตรวจ action ไม่ได้ (opt out ด้วย `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`) · sign-in Enterprise Admin Console คง managed allow rule และ default mode ของเครื่อง
+- **ch.09 MCP** — section "New in v2.1.337": `allowedMcpServers` ไม่บล็อก Artifacts server ของ Claude Code เอง (`deniedMcpServers` และการตั้งค่า Artifacts ขององค์กรยังบล็อกได้)
+- **ch.10 Hooks** — section "New in v2.1.337": field `built_in` ในรายละเอียด MCP server ที่ hook ได้รับ
+- **ch.11 Skills** — section "New in v2.1.337": "Run in background" สำหรับ skill ที่กำลังรัน (Desktop/cloud/Remote Control) · frontmatter `background: false`
+- **ch.18 Plugins** — section "New in v2.1.337": `/plugin install <git address>` · ไฮไลต์ mod API (`overflowY="scroll"`, unbound chord ใน `ui.key`, spinner ของ `Progress`, file path คลิกได้ใน Markdown, picture card) · plugin ที่ติดตั้งจากที่อื่นโหลดได้โดยไม่ต้อง `/reload-plugins` · plugin ที่องค์กรบล็อกไม่รับ option
+- **ch.23 Environment Variables** — 2 แถวใหม่: `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR`, `CLAUDE_CODE_DISABLE_TERMINAL_TITLE`
+- README / README.EN — แถว What's-new (v2.1.337)
+
+### Changed
+- Version strings `2.1.336` → `2.1.337` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.337` — `/plugin install` จาก git address, "Run in background" ของ skill, `built_in` ใน hook, headless run fail เมื่อ auto mode ตรวจไม่ได้ และ env var ใหม่ 2 ตัว (ส่วนที่เหลือของ release เป็น bug fix / UI polish / VS Code)
+
+---
+
 ## [1.121.0] — 2026-12-04
 
 ### Compatibility
@@ -2718,6 +2740,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.122.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.121.0...v1.122.0
 [1.121.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.120.0...v1.121.0
 [1.120.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.119.0...v1.120.0
 [1.119.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.118.0...v1.119.0

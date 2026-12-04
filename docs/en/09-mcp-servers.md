@@ -290,6 +290,10 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **`/mcp enable` and `/mcp disable` with no server name** — open the MCP screen in the terminal; type `all` to change every server.
 - **"Allow local MCP servers" off now stops local servers** — in an organization managed in Anthropic's Enterprise Admin Console, local MCP servers stop when that option is off, unless an admin's allowlist names them.
 
+### New in v2.1.337
+
+- **`allowedMcpServers` no longer blocks Claude Code's own Artifacts server** — `deniedMcpServers` and your organization's Artifacts setting still do.
+
 ---
 
 ---

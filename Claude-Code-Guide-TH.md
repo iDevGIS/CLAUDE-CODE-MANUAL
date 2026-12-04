@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.336         │
+│ Welcome to Claude Code v2.1.337         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -1187,7 +1187,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.336
+- run: npm install -g @anthropic-ai/claude-code@2.1.337
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -2077,6 +2077,10 @@ Skill(commit)                    # Skill เฉพาะ
 ### 🆕 ใหม่ใน v2.1.336
 - **auto mode ตรวจคำสั่ง Bash และ PowerShell มากขึ้น**
 - **ตอบ permission prompt ของ agent teammate แบบ in-process ได้จาก Remote Control**
+
+### 🆕 ใหม่ใน v2.1.337
+- **รันแบบ headless จะ fail เมื่อ auto mode ตรวจ action ไม่ได้** — `claude -p` และ SDK run จะจบด้วย `is_error: true` และ exit 1 · ตั้ง `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` เพื่อปิดพฤติกรรมนี้
+- **sign-in เข้าองค์กร Enterprise Admin Console ยังคง managed allow rule และ default mode ของเครื่องไว้** — รวมถึง status line และรายชื่อ MCP server ด้วย เว้นแต่ console จะมีของตัวเอง
 
 ---
 
@@ -3052,6 +3056,10 @@ claude --mcp-config ./mcp.json
 - **`/mcp enable` และ `/mcp disable` แบบไม่ระบุชื่อ server** — เปิดหน้าจอ MCP ใน terminal · พิมพ์ `all` เพื่อเปลี่ยนทุก server
 - **ปิด "Allow local MCP servers" แล้ว local server จะหยุดจริง** — ในองค์กรที่จัดการผ่าน Enterprise Admin Console ของ Anthropic ถ้าปิดตัวเลือกนี้ local MCP server จะถูกหยุด เว้นแต่ admin ใส่ชื่อไว้ใน allowlist
 
+### 🆕 ใหม่ใน v2.1.337
+
+- **`allowedMcpServers` ไม่บล็อก Artifacts server ของ Claude Code เองอีกต่อไป** — แต่ `deniedMcpServers` และการตั้งค่า Artifacts ขององค์กรยังบล็อกได้
+
 ---
 
 ## 10. Hooks (ระบบ Event Handler)
@@ -3333,6 +3341,10 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 - **hook event `Interrupt`** — ถูกเรียกเมื่อ turn ถูกขัดจังหวะ และบอกว่าใครหยุด: คน, session อื่น หรือระบบ
 - **ภาพหน้า PDF จาก Read** — hook และ script ควรอ่านภาพเหล่านี้ระหว่างที่ call และ hook `PostToolUse` ที่มันรออยู่กำลังทำงาน ไม่ใช่ทีหลัง
 
+### 🆕 ใหม่ใน v2.1.337
+
+- **field `built_in` ในรายละเอียด MCP server ที่ hook ได้รับ** — Claude Desktop ใส่ไว้กับ server ของตัวเอง ซึ่งบางตัวรันคำสั่งหรือควบคุมคอมพิวเตอร์ได้
+
 ---
 
 ## 11. Skills (คำสั่งที่สร้างเอง)
@@ -3572,6 +3584,10 @@ my-skill/
 - **skill จาก MCP server (beta)** — แสดงเป็น `server:skill` ในเมนู `/` · skill อื่นยังใช้ชื่อเดิม
 - **hook `PreSkillShellCommand`** — ปฏิเสธ inline shell command ของ skill หรือ command ได้ตั้งแต่ตอนโหลด
 - **`computer-use` เป็นชื่อ skill สงวน** บน Mac ที่เปิด computer use — skill หรือ command ของเราที่ใช้ชื่อนี้จะไม่ถูกโหลด และมี notice ตอนเริ่มบอกให้เปลี่ยนชื่อ
+
+### 🆕 ใหม่ใน v2.1.337
+
+- **"Run in background" สำหรับ skill ที่กำลังรัน** — ใน session ของ Desktop, cloud และ Remote Control (ยกเว้นบน third-party provider) · ใส่ `background: false` ใน frontmatter ของ skill เพื่อให้มันอยู่ในบทสนทนาต่อ
 
 ---
 
@@ -4633,6 +4649,13 @@ claude --plugin-dir ./my-plugin
 - **Mod API: `$.process.open` และ `view.isScrolledBack`** — ถือ child process ที่รันยาว ๆ ไว้ได้ และบอกได้ว่า transcript แบบ fullscreen ถูกเลื่อนออกจากด้านล่างอยู่หรือไม่
 - **`claude plugin validate` เตือนเมื่อ plugin มีไฟล์ในโฟลเดอร์ `bin/`** — claude.ai ปฏิเสธ plugin แบบนี้ · `--strict` จะ fail กับ plugin แบบนี้แล้ว
 
+### 🆕 ใหม่ใน v2.1.337
+
+- **`/plugin install <git address>`** — ใน terminal พิมพ์หรือวาง address แบบ `git@`, `https://` หรือ `owner/repo` เพื่อติดตั้ง plugin แล้วใช้ได้ทันที
+- **ไฮไลต์ Mod API** — `overflowY="scroll"` สำหรับ pane, chord ที่ยังไม่ผูกใน `ui.key`, spinner สำหรับ `Progress` ที่กำลังรัน, file path ที่คลิกได้ใน Markdown ของ mod และ picture card (`Button` ใส่ `Box` และ `Image` รวมเป็น control เดียวได้)
+- **plugin ที่ติดตั้งจากที่อื่นโหลดได้โดยไม่ต้อง `/reload-plugins`** — session ที่เปิดอยู่รับ plugin ที่ติดตั้งด้วย `claude plugin install` จาก terminal อื่น หรือจาก SessionStart hook ได้เลย
+- **plugin ที่องค์กรบล็อกจะไม่รับ option** — `claude plugin configure`, `claude plugin install --config` และ `/plugin install` ปฏิเสธ option ของ plugin ที่องค์กรบล็อกไว้
+
 ---
 
 ## 19. Session Management
@@ -5081,6 +5104,8 @@ your-project/
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | ให้โหมด retry แบบ unattended (`CLAUDE_CODE_RETRY_WATCHDOG`) จบการรอของ subagent เมื่อชน usage limit บางประเภท แทนที่จะหลับรอจนกว่าจะ reset *(v2.1.336)* |
 | `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` | ขยายเวลาจำกัด default ของ shell command ที่รันเบื้องหลังใน Agent SDK และ cloud session โดยไม่แตะ timeout ของคำสั่ง foreground *(v2.1.336)* |
 | `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | เวลาที่ WebFetch รอเมื่อเว็บไม่ส่งข้อมูลมาก่อนยอมแพ้ (default 30 วินาที; `0` = ปิด) *(v2.1.336)* |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | ตั้งเป็น `1` เพื่อไม่ให้ `claude -p` และ SDK run จบด้วย `is_error: true` และ exit 1 เมื่อ auto mode ตรวจ action ไม่ได้ *(v2.1.337)* |
+| `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | หยุดไม่ให้ Claude Code ตั้งชื่อ terminal title · เมื่อตั้ง `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` ไว้ title แต่ละครั้งจะใช้ model request *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |
@@ -6439,7 +6464,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.336`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.337`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

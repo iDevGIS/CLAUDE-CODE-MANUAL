@@ -397,6 +397,10 @@ Skill(commit)                    # Skill เฉพาะ
 - **auto mode ตรวจคำสั่ง Bash และ PowerShell มากขึ้น**
 - **ตอบ permission prompt ของ agent teammate แบบ in-process ได้จาก Remote Control**
 
+### 🆕 ใหม่ใน v2.1.337
+- **รันแบบ headless จะ fail เมื่อ auto mode ตรวจ action ไม่ได้** — `claude -p` และ SDK run จะจบด้วย `is_error: true` และ exit 1 · ตั้ง `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` เพื่อปิดพฤติกรรมนี้
+- **sign-in เข้าองค์กร Enterprise Admin Console ยังคง managed allow rule และ default mode ของเครื่องไว้** — รวมถึง status line และรายชื่อ MCP server ด้วย เว้นแต่ console จะมีของตัวเอง
+
 ---
 
 ---
