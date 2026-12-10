@@ -401,6 +401,23 @@ Skill(commit)                    # Skill เฉพาะ
 - **รันแบบ headless จะ fail เมื่อ auto mode ตรวจ action ไม่ได้** — `claude -p` และ SDK run จะจบด้วย `is_error: true` และ exit 1 · ตั้ง `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` เพื่อปิดพฤติกรรมนี้
 - **sign-in เข้าองค์กร Enterprise Admin Console ยังคง managed allow rule และ default mode ของเครื่องไว้** — รวมถึง status line และรายชื่อ MCP server ด้วย เว้นแต่ console จะมีของตัวเอง
 
+### 🆕 ใหม่ใน v2.1.339
+
+- **auto mode ถามแทนการปฏิเสธเมื่อ safety check รันไม่ได้** — ทั้งเรื่อง action และ host ใหม่ที่คำสั่งใน sandbox พยายามเข้าถึง
+- **ถอดออก: คำถามครั้งเดียวของ auto mode ก่อนอ่านนอก working directory ครั้งแรก** — `permissions.blockReadsOutsideWorkingDirectories` ยังบล็อกการอ่านแบบนั้นได้
+- **permission prompt รอถ้ามีข้อความที่ยังไม่ส่ง** — ส่ง ล้าง หรือ stash (Ctrl+S) ก่อนจึงจะตอบได้
+
+### 🆕 ใหม่ใน v2.1.340
+
+- **โหมด accept edits ถามก่อนทุก `mv`** — การรันแบบ headless, background และ scheduled ในโหมดนี้ต้องมี allow rule เช่น `Bash(mv *)`
+- **auto mode บล็อก action ของ browser และ simulator จาก MCP server ที่ safety check ตั้งธงไว้** — เช่นการคลิกของ Playwright แม้จะมี rule อนุญาตไว้ก็ตาม
+
+### 🆕 ใหม่ใน v2.1.341
+
+- **คำสั่งใน sandbox ไม่อ่าน login ที่บันทึกไว้ของ SSH, cloud และอื่น ๆ ตาม default อีกต่อไป** — อนุญาตทีละตัวด้วย `sandbox.filesystem.allowRead` หรือทั้งหมดด้วย `sandbox.credentials.preset` เป็น `"none"`
+- **auto mode บอกให้ Claude หยุดเฉพาะโปรแกรมที่ตัวเองเริ่ม** — เว้นแต่คุณจะสั่งให้หยุดตัวอื่น
+- **Windows: Bash ถามก่อนเขียน ย้าย หรือลบ shortcut (`.lnk`) และไฟล์ระบบ**
+
 ---
 
 ---

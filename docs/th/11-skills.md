@@ -256,6 +256,10 @@ my-skill/
 
 - **"Run in background" สำหรับ skill ที่กำลังรัน** — ใน session ของ Desktop, cloud และ Remote Control (ยกเว้นบน third-party provider) · ใส่ `background: false` ใน frontmatter ของ skill เพื่อให้มันอยู่ในบทสนทนาต่อ
 
+### 🆕 ใหม่ใน v2.1.340
+
+- **frontmatter เกิน 64 KB จะไม่ถูกโหลด** — skill, command และ agent จาก project หรือ plugin ที่ frontmatter เกิน 64 KB จะไม่โหลด · `/status` บอกชื่อไฟล์
+
 ---
 
 ---

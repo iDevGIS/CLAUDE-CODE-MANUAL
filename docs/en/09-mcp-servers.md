@@ -294,6 +294,11 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 
 - **`allowedMcpServers` no longer blocks Claude Code's own Artifacts server** — `deniedMcpServers` and your organization's Artifacts setting still do.
 
+### New in v2.1.341
+
+- **`--callback-port` for MCP sign-in** — MCP sign-in now picks its local port differently; if your provider accepts only one port, set it with `--callback-port`.
+- **claude.ai connectors that your organization limits ask before every use** — for tools without a setting of their own.
+
 ---
 
 ---

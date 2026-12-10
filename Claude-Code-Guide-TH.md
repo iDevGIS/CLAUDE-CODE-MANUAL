@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.337         │
+│ Welcome to Claude Code v2.1.341         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -856,6 +856,15 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (uni
 
 - **ตอบ No ที่ trust prompt ของ `--add-dir` ตอนเริ่ม** — ส่วนใหญ่จะเริ่ม session โดยไม่มีโฟลเดอร์นั้นแทนการออกจากโปรแกรม · กด Esc ยังออกเหมือนเดิม
 
+### 🆕 ใหม่ใน v2.1.339
+
+- **prompt เมื่อสลับบัญชี** — ก่อนบทสนทนาจะทำต่อบนบัญชีหรือองค์กรที่ต่างจากตอนเริ่ม terminal จะถามว่าจะออก เปลี่ยน login หรือทำต่อในสำเนา · dialog "This session belongs to another account" มีตัวเลือก "don't ask again" และ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` ใช้ปิด dialog นี้
+
+### 🆕 ใหม่ใน v2.1.341
+
+- **`--allow-account-switch`** — `claude -p` จะหยุดก่อนทำ session ของบัญชีหรือ API key อื่นต่อ (ทยอยเปิดใช้) · ใส่ `--allow-account-switch` หรือ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` เพื่อให้ทำต่อได้
+- **`--callback-port` สำหรับ MCP sign-in** — MCP sign-in เลือก local port ด้วยวิธีใหม่ · ถ้า provider รับ port เดียว ให้กำหนดด้วย `--callback-port`
+
 ---
 
 ### 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1187,7 +1196,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.337
+- run: npm install -g @anthropic-ai/claude-code@2.1.341
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -2082,6 +2091,23 @@ Skill(commit)                    # Skill เฉพาะ
 - **รันแบบ headless จะ fail เมื่อ auto mode ตรวจ action ไม่ได้** — `claude -p` และ SDK run จะจบด้วย `is_error: true` และ exit 1 · ตั้ง `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` เพื่อปิดพฤติกรรมนี้
 - **sign-in เข้าองค์กร Enterprise Admin Console ยังคง managed allow rule และ default mode ของเครื่องไว้** — รวมถึง status line และรายชื่อ MCP server ด้วย เว้นแต่ console จะมีของตัวเอง
 
+### 🆕 ใหม่ใน v2.1.339
+
+- **auto mode ถามแทนการปฏิเสธเมื่อ safety check รันไม่ได้** — ทั้งเรื่อง action และ host ใหม่ที่คำสั่งใน sandbox พยายามเข้าถึง
+- **ถอดออก: คำถามครั้งเดียวของ auto mode ก่อนอ่านนอก working directory ครั้งแรก** — `permissions.blockReadsOutsideWorkingDirectories` ยังบล็อกการอ่านแบบนั้นได้
+- **permission prompt รอถ้ามีข้อความที่ยังไม่ส่ง** — ส่ง ล้าง หรือ stash (Ctrl+S) ก่อนจึงจะตอบได้
+
+### 🆕 ใหม่ใน v2.1.340
+
+- **โหมด accept edits ถามก่อนทุก `mv`** — การรันแบบ headless, background และ scheduled ในโหมดนี้ต้องมี allow rule เช่น `Bash(mv *)`
+- **auto mode บล็อก action ของ browser และ simulator จาก MCP server ที่ safety check ตั้งธงไว้** — เช่นการคลิกของ Playwright แม้จะมี rule อนุญาตไว้ก็ตาม
+
+### 🆕 ใหม่ใน v2.1.341
+
+- **คำสั่งใน sandbox ไม่อ่าน login ที่บันทึกไว้ของ SSH, cloud และอื่น ๆ ตาม default อีกต่อไป** — อนุญาตทีละตัวด้วย `sandbox.filesystem.allowRead` หรือทั้งหมดด้วย `sandbox.credentials.preset` เป็น `"none"`
+- **auto mode บอกให้ Claude หยุดเฉพาะโปรแกรมที่ตัวเองเริ่ม** — เว้นแต่คุณจะสั่งให้หยุดตัวอื่น
+- **Windows: Bash ถามก่อนเขียน ย้าย หรือลบ shortcut (`.lnk`) และไฟล์ระบบ**
+
 ---
 
 ## 6. การตั้งค่า (Configuration)
@@ -2551,6 +2577,21 @@ Skill(commit)                    # Skill เฉพาะ
 - **settings จาก Enterprise Admin Console รองรับ hook และ status line** — รวมถึง hook ที่บันทึกไว้ใน console แล้ว · การเชื่อมต่อ Amazon Bedrock, Mantle, Agent Platform ของ Google Cloud และ Microsoft Foundry ที่นั่นรับ base URL ได้
 - **fix ของ Bash บน Windows ครอบคลุม plan มากขึ้น** — fix เรื่องคำสั่งยาว, path hint และ working folder จาก 2.1.335 ใช้กับ Team, Enterprise และ API key ด้วยแล้ว · `disableWindowsBashCommandSplit` ใช้ปิดการแยกคำสั่ง
 - **`used_percentage` / `remaining_percentage` ของ status line** — นับเทียบกับหน้าต่าง auto-compact เหมือน `/context` แล้ว · ถ้าต้องการเทียบทั้งหน้าต่างให้ใช้ `total_input_tokens / context_window_size`
+
+### 🆕 ใหม่ใน v2.1.339
+
+- **Haiku 5.5 ใน `/model` บน Bedrock, Vertex และ Foundry**
+- **Remote Control ถามใน terminal ก่อนเปิดเป็น default** — admin ยังเปิดได้ด้วย `remoteControlAtStartup` ใน MDM หรือ `managed-settings.json` · ถ้าต้องการ Remote Control คืนในที่ที่ตอนนี้ปิดอยู่ ให้ลบ `disableRemoteControl: true` ออกจากไฟล์ settings
+
+### 🆕 ใหม่ใน v2.1.340
+
+- **managed setting `lockedEffortLevel`** — ให้ admin ล็อก effort level ขององค์กร
+- **Google sign-in ใน `/login` สำหรับ Vertex AI** — สำหรับองค์กรที่จัดการใน Enterprise Admin Console · ใช้แทน gcloud credential ของตัวเอง
+
+### 🆕 ใหม่ใน v2.1.341
+
+- **setting `customHeadersHelper`** — คำสั่งที่เพิ่ม HTTP header ให้ model request สำหรับ gateway ที่ต้องใช้ token อายุสั้น
+- **ปิด auto mode ใน managed settings มีผลกับ session ที่รันอยู่ด้วย** — ไม่นานหลังจาก session นั้นเข้า auto mode ครั้งถัดไป
 
 ---
 
@@ -3060,6 +3101,11 @@ claude --mcp-config ./mcp.json
 
 - **`allowedMcpServers` ไม่บล็อก Artifacts server ของ Claude Code เองอีกต่อไป** — แต่ `deniedMcpServers` และการตั้งค่า Artifacts ขององค์กรยังบล็อกได้
 
+### 🆕 ใหม่ใน v2.1.341
+
+- **`--callback-port` สำหรับ MCP sign-in** — MCP sign-in เลือก local port ด้วยวิธีใหม่ · ถ้า provider รับ port เดียว ให้กำหนดด้วย `--callback-port`
+- **claude.ai connector ที่องค์กรจำกัดไว้จะถามก่อนใช้ทุกครั้ง** — สำหรับ tool ที่ไม่มี setting ของตัวเอง
+
 ---
 
 ## 10. Hooks (ระบบ Event Handler)
@@ -3345,6 +3391,18 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **field `built_in` ในรายละเอียด MCP server ที่ hook ได้รับ** — Claude Desktop ใส่ไว้กับ server ของตัวเอง ซึ่งบางตัวรันคำสั่งหรือควบคุมคอมพิวเตอร์ได้
 
+### 🆕 ใหม่ใน v2.1.339
+
+- **HTTP hook หลัง proxy บริษัทเมื่อเปิด Bash sandbox** — ใส่ host ของแต่ละ hook ใน `sandbox.network.allowedDomains`
+
+### 🆕 ใหม่ใน v2.1.340
+
+- **Windows: Bash จัดการ backslash แบบเดียวกับ Git Bash** — ตรวจ skill และ instruction ที่มีคำสั่งใช้ backslash สองตัวติดกัน
+
+### 🆕 ใหม่ใน v2.1.341
+
+- **Windows: Bash ปฏิเสธคำสั่งส่วนใหญ่ที่ backslash ถูก `PreToolUse` hook เบิ้ลไว้** — ให้ลบ hook แบบนั้นออก เพราะตั้งแต่ 2.1.340 ไม่จำเป็นแล้ว
+
 ---
 
 ## 11. Skills (คำสั่งที่สร้างเอง)
@@ -3588,6 +3646,10 @@ my-skill/
 ### 🆕 ใหม่ใน v2.1.337
 
 - **"Run in background" สำหรับ skill ที่กำลังรัน** — ใน session ของ Desktop, cloud และ Remote Control (ยกเว้นบน third-party provider) · ใส่ `background: false` ใน frontmatter ของ skill เพื่อให้มันอยู่ในบทสนทนาต่อ
+
+### 🆕 ใหม่ใน v2.1.340
+
+- **frontmatter เกิน 64 KB จะไม่ถูกโหลด** — skill, command และ agent จาก project หรือ plugin ที่ frontmatter เกิน 64 KB จะไม่โหลด · `/status` บอกชื่อไฟล์
 
 ---
 
@@ -4656,6 +4718,16 @@ claude --plugin-dir ./my-plugin
 - **plugin ที่ติดตั้งจากที่อื่นโหลดได้โดยไม่ต้อง `/reload-plugins`** — session ที่เปิดอยู่รับ plugin ที่ติดตั้งด้วย `claude plugin install` จาก terminal อื่น หรือจาก SessionStart hook ได้เลย
 - **plugin ที่องค์กรบล็อกจะไม่รับ option** — `claude plugin configure`, `claude plugin install --config` และ `/plugin install` ปฏิเสธ option ของ plugin ที่องค์กรบล็อกไว้
 
+### 🆕 ใหม่ใน v2.1.339
+
+- **`/plugin install <name>@<marketplace>`** — ติดตั้งที่ user scope ทันทีเมื่อพิมพ์ แทนการเปิดหน้ารายละเอียด
+- **session ที่เปิดอยู่โหลด plugin ที่เพิ่งติดตั้งเอง** — ไม่ต้องถามหรือรอ `/reload-plugins`
+- **Mod API** — `$.model.complete` และ `$.model.stream` รับ messages, tools และ option `from` (`from` ทำบทสนทนาต่อจาก prefix ที่ cache ไว้) · โค้ดของ mod เองรันแบบไม่มี JIT แล้ว
+
+### 🆕 ใหม่ใน v2.1.340
+
+- **การแก้ listing ของ marketplace จาก third-party** — ส่วนใหญ่จะมาถึงคุณเมื่อมี plugin version ใหม่หรือติดตั้งใหม่เท่านั้น
+
 ---
 
 ## 19. Session Management
@@ -5106,6 +5178,8 @@ your-project/
 | `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | เวลาที่ WebFetch รอเมื่อเว็บไม่ส่งข้อมูลมาก่อนยอมแพ้ (default 30 วินาที; `0` = ปิด) *(v2.1.336)* |
 | `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | ตั้งเป็น `1` เพื่อไม่ให้ `claude -p` และ SDK run จบด้วย `is_error: true` และ exit 1 เมื่อ auto mode ตรวจ action ไม่ได้ *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | หยุดไม่ให้ Claude Code ตั้งชื่อ terminal title · เมื่อตั้ง `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` ไว้ title แต่ละครั้งจะใช้ model request *(v2.1.337)* |
+| `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` | ตั้งเป็น `1` เพื่อปิด dialog "This session belongs to another account" · ทำให้ `claude -p` ทำ session ของบัญชีหรือ API key อื่นต่อได้ด้วย *(v2.1.339)* |
+| `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | host ของ token service ของคุณเอง กรณี Vertex request ถูกปฏิเสธเมื่อ credential file อ้างถึง service นั้น *(v2.1.341)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |
@@ -6464,7 +6538,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.337`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.341`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

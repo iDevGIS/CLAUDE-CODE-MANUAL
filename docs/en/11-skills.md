@@ -256,6 +256,10 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 
 - **"Run in background" for a running skill** — in Desktop, cloud and Remote Control sessions (not on third-party providers); `background: false` in the skill's frontmatter keeps it in the conversation.
 
+### New in v2.1.340
+
+- **Frontmatter over 64 KB is not loaded** — skills, commands and agents from a project or plugin whose frontmatter is over 64 KB do not load; `/status` names the file.
+
 ---
 
 ---

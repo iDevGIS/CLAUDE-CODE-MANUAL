@@ -294,6 +294,11 @@ claude --mcp-config ./mcp.json
 
 - **`allowedMcpServers` ไม่บล็อก Artifacts server ของ Claude Code เองอีกต่อไป** — แต่ `deniedMcpServers` และการตั้งค่า Artifacts ขององค์กรยังบล็อกได้
 
+### 🆕 ใหม่ใน v2.1.341
+
+- **`--callback-port` สำหรับ MCP sign-in** — MCP sign-in เลือก local port ด้วยวิธีใหม่ · ถ้า provider รับ port เดียว ให้กำหนดด้วย `--callback-port`
+- **claude.ai connector ที่องค์กรจำกัดไว้จะถามก่อนใช้ทุกครั้ง** — สำหรับ tool ที่ไม่มี setting ของตัวเอง
+
 ---
 
 ---

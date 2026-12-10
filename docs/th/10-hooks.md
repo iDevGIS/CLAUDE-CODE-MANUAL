@@ -300,6 +300,18 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **field `built_in` ในรายละเอียด MCP server ที่ hook ได้รับ** — Claude Desktop ใส่ไว้กับ server ของตัวเอง ซึ่งบางตัวรันคำสั่งหรือควบคุมคอมพิวเตอร์ได้
 
+#### 🆕 ใหม่ใน v2.1.339
+
+- **HTTP hook หลัง proxy บริษัทเมื่อเปิด Bash sandbox** — ใส่ host ของแต่ละ hook ใน `sandbox.network.allowedDomains`
+
+#### 🆕 ใหม่ใน v2.1.340
+
+- **Windows: Bash จัดการ backslash แบบเดียวกับ Git Bash** — ตรวจ skill และ instruction ที่มีคำสั่งใช้ backslash สองตัวติดกัน
+
+#### 🆕 ใหม่ใน v2.1.341
+
+- **Windows: Bash ปฏิเสธคำสั่งส่วนใหญ่ที่ backslash ถูก `PreToolUse` hook เบิ้ลไว้** — ให้ลบ hook แบบนั้นออก เพราะตั้งแต่ 2.1.340 ไม่จำเป็นแล้ว
+
 ---
 
 ---

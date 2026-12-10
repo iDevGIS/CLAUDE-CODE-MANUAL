@@ -296,6 +296,18 @@ Event handlers that run shell commands automatically when events happen in Claud
 
 - **`built_in` in the MCP server details hooks receive** — Claude Desktop sets it on its own servers, some of which run commands or control the computer.
 
+### New in v2.1.339
+
+- **HTTP hooks behind a company proxy with the Bash sandbox on** — list each hook's host in `sandbox.network.allowedDomains`.
+
+### New in v2.1.340
+
+- **Windows: Bash treats backslashes like Git Bash** — check skills and instructions for commands with two backslashes in a row.
+
+### New in v2.1.341
+
+- **Windows: Bash refuses most commands whose backslashes a `PreToolUse` hook doubled** — remove such a hook; since 2.1.340 it is not needed.
+
 ---
 
 ---

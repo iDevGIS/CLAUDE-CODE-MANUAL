@@ -121,6 +121,8 @@ related:
 | `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | เวลาที่ WebFetch รอเมื่อเว็บไม่ส่งข้อมูลมาก่อนยอมแพ้ (default 30 วินาที; `0` = ปิด) *(v2.1.336)* |
 | `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | ตั้งเป็น `1` เพื่อไม่ให้ `claude -p` และ SDK run จบด้วย `is_error: true` และ exit 1 เมื่อ auto mode ตรวจ action ไม่ได้ *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | หยุดไม่ให้ Claude Code ตั้งชื่อ terminal title · เมื่อตั้ง `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` ไว้ title แต่ละครั้งจะใช้ model request *(v2.1.337)* |
+| `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` | ตั้งเป็น `1` เพื่อปิด dialog "This session belongs to another account" · ทำให้ `claude -p` ทำ session ของบัญชีหรือ API key อื่นต่อได้ด้วย *(v2.1.339)* |
+| `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | host ของ token service ของคุณเอง กรณี Vertex request ถูกปฏิเสธเมื่อ credential file อ้างถึง service นั้น *(v2.1.341)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) ดู [[02-cli-commands]] *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |

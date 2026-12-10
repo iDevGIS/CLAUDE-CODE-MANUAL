@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.337         │
+│ Welcome to Claude Code v2.1.341         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -752,6 +752,15 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 
 - **ตอบ No ที่ trust prompt ของ `--add-dir` ตอนเริ่ม** — ส่วนใหญ่จะเริ่ม session โดยไม่มีโฟลเดอร์นั้นแทนการออกจากโปรแกรม · กด Esc ยังออกเหมือนเดิม
 
+### 🆕 ใหม่ใน v2.1.339
+
+- **prompt เมื่อสลับบัญชี** — ก่อนบทสนทนาจะทำต่อบนบัญชีหรือองค์กรที่ต่างจากตอนเริ่ม terminal จะถามว่าจะออก เปลี่ยน login หรือทำต่อในสำเนา · dialog "This session belongs to another account" มีตัวเลือก "don't ask again" และ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` ใช้ปิด dialog นี้
+
+### 🆕 ใหม่ใน v2.1.341
+
+- **`--allow-account-switch`** — `claude -p` จะหยุดก่อนทำ session ของบัญชีหรือ API key อื่นต่อ (ทยอยเปิดใช้) · ใส่ `--allow-account-switch` หรือ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` เพื่อให้ทำต่อได้
+- **`--callback-port` สำหรับ MCP sign-in** — MCP sign-in เลือก local port ด้วยวิธีใหม่ · ถ้า provider รับ port เดียว ให้กำหนดด้วย `--callback-port`
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1123,7 +1132,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.337
+- run: npm install -g @anthropic-ai/claude-code@2.1.341
 ```
 
 ---

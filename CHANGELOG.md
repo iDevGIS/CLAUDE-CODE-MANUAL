@@ -25,6 +25,31 @@
 
 ---
 
+## [1.123.0] — 2026-12-11
+
+### Compatibility
+- **Claude Code:** `v2.1.341+` (ครอบคลุม delta ของ 2.1.339, 2.1.340 และ 2.1.341 — upstream ข้าม 2.1.338)
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.339": prompt ก่อนทำบทสนทนาต่อบนบัญชี/องค์กรอื่น ("don't ask again" + `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`) · "New in v2.1.341": `--allow-account-switch` (`claude -p` หยุดก่อนทำ session ของบัญชี/API key อื่นต่อ) · `--callback-port` สำหรับ MCP sign-in
+- **ch.05 Permissions** — section "New in v2.1.339": auto mode ถามแทนปฏิเสธเมื่อ safety check รันไม่ได้ · ถอดคำถามครั้งเดียวก่อนอ่านนอก working directory · permission prompt รอข้อความที่ยังไม่ส่ง (Ctrl+S stash) · "New in v2.1.340": accept edits ถามก่อนทุก `mv` (headless ต้องมี `Bash(mv *)`) · auto mode บล็อก action browser/simulator จาก MCP ที่ถูกตั้งธง · "New in v2.1.341": sandbox ไม่อ่าน login ที่บันทึกไว้ตาม default (`sandbox.filesystem.allowRead`, `sandbox.credentials.preset`) · auto mode หยุดเฉพาะโปรแกรมที่ตัวเองเริ่ม · Windows Bash ถามก่อนแตะ `.lnk`/ไฟล์ระบบ
+- **ch.06 Configuration** — section "New in v2.1.339": Haiku 5.5 ใน `/model` บน Bedrock/Vertex/Foundry · Remote Control ถามก่อนเปิดเป็น default (`remoteControlAtStartup`, การอ่าน `disableRemoteControl` เปลี่ยน) · "New in v2.1.340": managed setting `lockedEffortLevel` · Google sign-in ใน `/login` สำหรับ Vertex AI · "New in v2.1.341": setting `customHeadersHelper` · ปิด auto mode ใน managed settings มีผลกับ session ที่รันอยู่
+- **ch.09 MCP** — section "New in v2.1.341": `--callback-port` · claude.ai connector ที่องค์กรจำกัดถามก่อนใช้ทุกครั้ง
+- **ch.10 Hooks** — section "New in v2.1.339": HTTP hook หลัง proxy + Bash sandbox ต้องใส่ host ใน `sandbox.network.allowedDomains` · "New in v2.1.340": Windows Bash จัดการ backslash แบบ Git Bash · "New in v2.1.341": Windows Bash ปฏิเสธคำสั่งที่ `PreToolUse` hook เบิ้ล backslash
+- **ch.11 Skills** — section "New in v2.1.340": frontmatter เกิน 64 KB ไม่ถูกโหลด (`/status` บอกชื่อไฟล์)
+- **ch.18 Plugins** — section "New in v2.1.339": `/plugin install <name>@<marketplace>` ติดตั้ง user scope ทันที · session ที่เปิดอยู่โหลด plugin ใหม่เอง · mod API `$.model.complete`/`$.model.stream` รับ messages, tools, `from` · โค้ด mod รันแบบไม่มี JIT · "New in v2.1.340": การแก้ listing ของ third-party marketplace มาถึงเมื่อมี version ใหม่/ติดตั้งใหม่
+- **ch.41 Background Agents** (atomic) — section "New in v2.1.341": background session และ `IS_DEMO` ถาม folder trust (`hasTrustDialogAccepted`) · agents view เก็บ agent ที่เสร็จแล้วได้ถึง 4 ชั่วโมง
+- **ch.23 Environment Variables** — 2 แถวใหม่: `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`
+- README / README.EN — แถว What's-new (v2.1.341)
+
+### Changed
+- Version strings `2.1.337` → `2.1.341` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.341` — sandbox ซ่อน login ที่บันทึกไว้, `customHeadersHelper`, `lockedEffortLevel`, prompt/flag เรื่องสลับบัญชี, `--callback-port`, accept edits ถามก่อน `mv`, `/plugin install` แบบทันที และ env var ใหม่ 2 ตัว (ส่วนที่เหลือของ 3 release เป็น bug fix / UI polish / VS Code / web / self-hosted runner)
+
+---
+
 ## [1.122.0] — 2026-12-05
 
 ### Compatibility
@@ -2740,6 +2765,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.123.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.122.0...v1.123.0
 [1.122.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.121.0...v1.122.0
 [1.121.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.120.0...v1.121.0
 [1.120.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.119.0...v1.120.0

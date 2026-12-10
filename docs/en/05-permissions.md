@@ -372,6 +372,23 @@ Skill(commit)                    # Specific skill
 - **Headless runs fail when auto mode can't check an action** — `claude -p` and SDK runs end with `is_error: true` and exit 1; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out.
 - **Enterprise Admin Console sign-in keeps the computer's managed allow rules and default mode** — and its status line and MCP server list, unless the console has its own.
 
+### New in v2.1.339
+
+- **Auto mode asks instead of refusing when its safety check can't run** — about actions, and about new hosts that sandboxed commands try to reach.
+- **Removed: auto mode's one-time question before its first read outside the working directories** — `permissions.blockReadsOutsideWorkingDirectories` still blocks such reads.
+- **Permission prompts wait while you have an unsent message** — send, clear or stash it (Ctrl+S) to answer.
+
+### New in v2.1.340
+
+- **Accept edits mode asks before every `mv`** — headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`.
+- **Auto mode blocks flagged browser and simulator actions from MCP servers** — such as Playwright clicks, when its safety check flags them, even if a rule allows them.
+
+### New in v2.1.341
+
+- **Sandboxed commands no longer read saved SSH, cloud and similar logins by default** — allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `"none"`.
+- **Auto mode tells Claude to stop only the programs it started** — unless you ask it to stop another.
+- **Windows: Bash asks before writing, moving or deleting shortcuts (`.lnk`) and system files.**
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

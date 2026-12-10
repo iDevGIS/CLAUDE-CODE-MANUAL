@@ -495,6 +495,21 @@ Set the `model` key to any of these (newest → cheapest):
 - **Windows Bash fixes on more plans** — 2.1.335's long-command, path-hint and working-folder Bash fixes now also apply on Team, Enterprise and API keys; `disableWindowsBashCommandSplit` turns off the command split.
 - **Status line `used_percentage` / `remaining_percentage`** — now count against the auto-compact window, like `/context`; for the full window, use `total_input_tokens / context_window_size`.
 
+### New in v2.1.339
+
+- **Haiku 5.5 in `/model` on Bedrock, Vertex and Foundry.**
+- **Remote Control asks in the terminal before it turns on by default** — admins can still turn it on with `remoteControlAtStartup` in MDM or `managed-settings.json`; to get Remote Control back where it is now off, remove `disableRemoteControl: true` from your settings files.
+
+### New in v2.1.340
+
+- **`lockedEffortLevel` managed setting** — lets admins lock the effort level for their organization.
+- **Google sign-in in `/login` for Vertex AI** — for organizations managed in the Enterprise Admin Console; used instead of your own gcloud credentials.
+
+### New in v2.1.341
+
+- **`customHeadersHelper` setting** — a command that adds HTTP headers to model requests, for gateways that need a short-lived token.
+- **Turning auto mode off in managed settings reaches running sessions** — soon after they next enter auto mode.
+
 ---
 
 ---

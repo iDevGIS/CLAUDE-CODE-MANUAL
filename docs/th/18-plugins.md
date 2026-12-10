@@ -307,6 +307,16 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **plugin ที่ติดตั้งจากที่อื่นโหลดได้โดยไม่ต้อง `/reload-plugins`** — session ที่เปิดอยู่รับ plugin ที่ติดตั้งด้วย `claude plugin install` จาก terminal อื่น หรือจาก SessionStart hook ได้เลย
 - **plugin ที่องค์กรบล็อกจะไม่รับ option** — `claude plugin configure`, `claude plugin install --config` และ `/plugin install` ปฏิเสธ option ของ plugin ที่องค์กรบล็อกไว้
 
+### 🆕 ใหม่ใน v2.1.339
+
+- **`/plugin install <name>@<marketplace>`** — ติดตั้งที่ user scope ทันทีเมื่อพิมพ์ แทนการเปิดหน้ารายละเอียด
+- **session ที่เปิดอยู่โหลด plugin ที่เพิ่งติดตั้งเอง** — ไม่ต้องถามหรือรอ `/reload-plugins`
+- **Mod API** — `$.model.complete` และ `$.model.stream` รับ messages, tools และ option `from` (`from` ทำบทสนทนาต่อจาก prefix ที่ cache ไว้) · โค้ดของ mod เองรันแบบไม่มี JIT แล้ว
+
+### 🆕 ใหม่ใน v2.1.340
+
+- **การแก้ listing ของ marketplace จาก third-party** — ส่วนใหญ่จะมาถึงคุณเมื่อมี plugin version ใหม่หรือติดตั้งใหม่เท่านั้น
+
 ---
 
 ---

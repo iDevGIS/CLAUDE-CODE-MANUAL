@@ -495,6 +495,21 @@ related:
 - **fix ของ Bash บน Windows ครอบคลุม plan มากขึ้น** — fix เรื่องคำสั่งยาว, path hint และ working folder จาก 2.1.335 ใช้กับ Team, Enterprise และ API key ด้วยแล้ว · `disableWindowsBashCommandSplit` ใช้ปิดการแยกคำสั่ง
 - **`used_percentage` / `remaining_percentage` ของ status line** — นับเทียบกับหน้าต่าง auto-compact เหมือน `/context` แล้ว · ถ้าต้องการเทียบทั้งหน้าต่างให้ใช้ `total_input_tokens / context_window_size`
 
+### 🆕 ใหม่ใน v2.1.339
+
+- **Haiku 5.5 ใน `/model` บน Bedrock, Vertex และ Foundry**
+- **Remote Control ถามใน terminal ก่อนเปิดเป็น default** — admin ยังเปิดได้ด้วย `remoteControlAtStartup` ใน MDM หรือ `managed-settings.json` · ถ้าต้องการ Remote Control คืนในที่ที่ตอนนี้ปิดอยู่ ให้ลบ `disableRemoteControl: true` ออกจากไฟล์ settings
+
+### 🆕 ใหม่ใน v2.1.340
+
+- **managed setting `lockedEffortLevel`** — ให้ admin ล็อก effort level ขององค์กร
+- **Google sign-in ใน `/login` สำหรับ Vertex AI** — สำหรับองค์กรที่จัดการใน Enterprise Admin Console · ใช้แทน gcloud credential ของตัวเอง
+
+### 🆕 ใหม่ใน v2.1.341
+
+- **setting `customHeadersHelper`** — คำสั่งที่เพิ่ม HTTP header ให้ model request สำหรับ gateway ที่ต้องใช้ token อายุสั้น
+- **ปิด auto mode ใน managed settings มีผลกับ session ที่รันอยู่ด้วย** — ไม่นานหลังจาก session นั้นเข้า auto mode ครั้งถัดไป
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

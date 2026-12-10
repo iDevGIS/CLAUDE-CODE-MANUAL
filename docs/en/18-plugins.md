@@ -307,6 +307,16 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **Plugins installed elsewhere load without `/reload-plugins`** — an open session picks up plugins installed by `claude plugin install` in another terminal or by a SessionStart hook.
 - **Blocked plugins refuse options** — `claude plugin configure`, `claude plugin install --config` and `/plugin install` refuse options for a plugin your organization blocks.
 
+### New in v2.1.339
+
+- **`/plugin install <name>@<marketplace>`** — installs at user scope right away when you type it, instead of opening the details screen.
+- **Open sessions load newly installed plugins on their own** — instead of asking or waiting for `/reload-plugins`.
+- **Mod API** — `$.model.complete` and `$.model.stream` accept messages, tools and a `from` option (`from` continues a conversation from its cached prefix); a mod's own code now runs without a JIT.
+
+### New in v2.1.340
+
+- **Third-party marketplace listing edits** — most now reach you only with a new plugin version or a reinstall.
+
 ---
 
 ---

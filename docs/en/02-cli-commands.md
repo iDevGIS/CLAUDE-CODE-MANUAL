@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.337         │
+│ Welcome to Claude Code v2.1.341         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -752,6 +752,15 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 
 - **Answering No at the startup `--add-dir` trust prompt** — now starts the session without that directory in most cases instead of exiting; Esc still exits.
 
+### New in v2.1.339
+
+- **Account-switch prompt** — before a conversation continues on a different account or organization than it started on, the terminal asks whether to exit, change login or continue in a copy; the "This session belongs to another account" dialog has a "don't ask again" choice, and `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` turns the dialog off.
+
+### New in v2.1.341
+
+- **`--allow-account-switch`** — `claude -p` now stops before continuing a session from another account or API key (rolling out); `--allow-account-switch` or `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it continue.
+- **`--callback-port` for MCP sign-in** — MCP sign-in now picks its local port differently; if your provider accepts only one port, set it with `--callback-port`.
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1123,7 +1132,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.337
+- run: npm install -g @anthropic-ai/claude-code@2.1.341
 ```
 
 ---

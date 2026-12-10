@@ -183,6 +183,11 @@ session ที่**รอ input** หรือ**ทำงานเสร็จ**
 - **`claude rm` เอา session ออกจากรายการ ไม่ได้ลบทิ้ง** — conversation ยังอยู่และ `claude --resume` ยังแสดงให้เห็น · หน้า agents view ก็บอกแบบเดียวกัน
 - **`/logout` ใน background session ใช้ได้แล้ว** — ออกจากระบบทุก session บนเครื่อง ลบ MCP login และ plugin secret ที่เก็บไว้ แล้วจบ session — เหมือนทำใน terminal
 
+### 🆕 ใหม่ใน v2.1.341
+
+- **background session และ demo mode (`IS_DEMO`) ถามเรื่อง folder trust** — ถ้าจะข้าม ให้ตั้ง `projects["<path>"].hasTrustDialogAccepted` เป็น `true` ใน `~/.claude.json` (ใช้ `/` ใน path ของ Windows)
+- **agents view เก็บ agent ที่ทำเสร็จแล้วให้พร้อมใช้นานขึ้น** — ระหว่างที่เปิดอยู่ ปกติได้ถึง 4 ชั่วโมงแทน 1 ชั่วโมง
+
 ---
 
 ---

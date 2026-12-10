@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.337         │
+│ Welcome to Claude Code v2.1.341         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.337
+- run: npm install -g @anthropic-ai/claude-code@2.1.341
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1201,6 +1201,15 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 ### New in v2.1.336
 
 - **Answering No at the startup `--add-dir` trust prompt** — now starts the session without that directory in most cases instead of exiting; Esc still exits.
+
+### New in v2.1.339
+
+- **Account-switch prompt** — before a conversation continues on a different account or organization than it started on, the terminal asks whether to exit, change login or continue in a copy; the "This session belongs to another account" dialog has a "don't ask again" choice, and `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` turns the dialog off.
+
+### New in v2.1.341
+
+- **`--allow-account-switch`** — `claude -p` now stops before continuing a session from another account or API key (rolling out); `--allow-account-switch` or `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it continue.
+- **`--callback-port` for MCP sign-in** — MCP sign-in now picks its local port differently; if your provider accepts only one port, set it with `--callback-port`.
 
 ---
 
@@ -2088,6 +2097,23 @@ Skill(commit)                    # Specific skill
 - **Headless runs fail when auto mode can't check an action** — `claude -p` and SDK runs end with `is_error: true` and exit 1; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out.
 - **Enterprise Admin Console sign-in keeps the computer's managed allow rules and default mode** — and its status line and MCP server list, unless the console has its own.
 
+### New in v2.1.339
+
+- **Auto mode asks instead of refusing when its safety check can't run** — about actions, and about new hosts that sandboxed commands try to reach.
+- **Removed: auto mode's one-time question before its first read outside the working directories** — `permissions.blockReadsOutsideWorkingDirectories` still blocks such reads.
+- **Permission prompts wait while you have an unsent message** — send, clear or stash it (Ctrl+S) to answer.
+
+### New in v2.1.340
+
+- **Accept edits mode asks before every `mv`** — headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`.
+- **Auto mode blocks flagged browser and simulator actions from MCP servers** — such as Playwright clicks, when its safety check flags them, even if a rule allows them.
+
+### New in v2.1.341
+
+- **Sandboxed commands no longer read saved SSH, cloud and similar logins by default** — allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `"none"`.
+- **Auto mode tells Claude to stop only the programs it started** — unless you ask it to stop another.
+- **Windows: Bash asks before writing, moving or deleting shortcuts (`.lnk`) and system files.**
+
 ---
 
 ## 6. Configuration
@@ -2557,6 +2583,21 @@ Skill(commit)                    # Specific skill
 - **Enterprise Admin Console settings add hooks and a status line** — including hooks already saved in the console; Amazon Bedrock, Mantle, Google Cloud's Agent Platform and Microsoft Foundry connections there accept a base URL.
 - **Windows Bash fixes on more plans** — 2.1.335's long-command, path-hint and working-folder Bash fixes now also apply on Team, Enterprise and API keys; `disableWindowsBashCommandSplit` turns off the command split.
 - **Status line `used_percentage` / `remaining_percentage`** — now count against the auto-compact window, like `/context`; for the full window, use `total_input_tokens / context_window_size`.
+
+### New in v2.1.339
+
+- **Haiku 5.5 in `/model` on Bedrock, Vertex and Foundry.**
+- **Remote Control asks in the terminal before it turns on by default** — admins can still turn it on with `remoteControlAtStartup` in MDM or `managed-settings.json`; to get Remote Control back where it is now off, remove `disableRemoteControl: true` from your settings files.
+
+### New in v2.1.340
+
+- **`lockedEffortLevel` managed setting** — lets admins lock the effort level for their organization.
+- **Google sign-in in `/login` for Vertex AI** — for organizations managed in the Enterprise Admin Console; used instead of your own gcloud credentials.
+
+### New in v2.1.341
+
+- **`customHeadersHelper` setting** — a command that adds HTTP headers to model requests, for gateways that need a short-lived token.
+- **Turning auto mode off in managed settings reaches running sessions** — soon after they next enter auto mode.
 
 ---
 
@@ -3067,6 +3108,11 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 
 - **`allowedMcpServers` no longer blocks Claude Code's own Artifacts server** — `deniedMcpServers` and your organization's Artifacts setting still do.
 
+### New in v2.1.341
+
+- **`--callback-port` for MCP sign-in** — MCP sign-in now picks its local port differently; if your provider accepts only one port, set it with `--callback-port`.
+- **claude.ai connectors that your organization limits ask before every use** — for tools without a setting of their own.
+
 ---
 
 ## 10. Hooks (Event Handler System)
@@ -3288,6 +3334,18 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 ### New in v2.1.337
 
 - **`built_in` in the MCP server details hooks receive** — Claude Desktop sets it on its own servers, some of which run commands or control the computer.
+
+### New in v2.1.339
+
+- **HTTP hooks behind a company proxy with the Bash sandbox on** — list each hook's host in `sandbox.network.allowedDomains`.
+
+### New in v2.1.340
+
+- **Windows: Bash treats backslashes like Git Bash** — check skills and instructions for commands with two backslashes in a row.
+
+### New in v2.1.341
+
+- **Windows: Bash refuses most commands whose backslashes a `PreToolUse` hook doubled** — remove such a hook; since 2.1.340 it is not needed.
 
 ### Configuring Hooks
 
@@ -3595,6 +3653,10 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 ### New in v2.1.337
 
 - **"Run in background" for a running skill** — in Desktop, cloud and Remote Control sessions (not on third-party providers); `background: false` in the skill's frontmatter keeps it in the conversation.
+
+### New in v2.1.340
+
+- **Frontmatter over 64 KB is not loaded** — skills, commands and agents from a project or plugin whose frontmatter is over 64 KB do not load; `/status` names the file.
 
 ---
 
@@ -4667,6 +4729,16 @@ claude --plugin-dir ./my-plugin
 - **Plugins installed elsewhere load without `/reload-plugins`** — an open session picks up plugins installed by `claude plugin install` in another terminal or by a SessionStart hook.
 - **Blocked plugins refuse options** — `claude plugin configure`, `claude plugin install --config` and `/plugin install` refuse options for a plugin your organization blocks.
 
+### New in v2.1.339
+
+- **`/plugin install <name>@<marketplace>`** — installs at user scope right away when you type it, instead of opening the details screen.
+- **Open sessions load newly installed plugins on their own** — instead of asking or waiting for `/reload-plugins`.
+- **Mod API** — `$.model.complete` and `$.model.stream` accept messages, tools and a `from` option (`from` continues a conversation from its cached prefix); a mod's own code now runs without a JIT.
+
+### New in v2.1.340
+
+- **Third-party marketplace listing edits** — most now reach you only with a new plugin version or a reinstall.
+
 ---
 
 ## 19. Session Management
@@ -5117,6 +5189,8 @@ your-project/
 | `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | How long WebFetch waits with no data from a site before giving up (default 30 seconds; `0` turns it off). *(v2.1.336)* |
 | `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | Set to `1` so `claude -p` and SDK runs don't end with `is_error: true` and exit 1 when auto mode could not check an action. *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | Stops Claude Code from setting terminal titles; with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set, each title takes a model request. *(v2.1.337)* |
+| `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` | Set to `1` to turn off the "This session belongs to another account" dialog; also lets `claude -p` continue a session from another account or API key. *(v2.1.339)* |
+| `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | Host of your own token service, if Vertex requests are refused when your credential file names it. *(v2.1.341)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |
@@ -6478,7 +6552,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.337`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.341`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

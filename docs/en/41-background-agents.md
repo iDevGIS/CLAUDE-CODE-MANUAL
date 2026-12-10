@@ -183,6 +183,11 @@ Sessions that **need input** or **finish** fire the `Notification` hook with the
 - **`claude rm` removes a session from the list, not deletes it** — the conversation is kept and `claude --resume` lists it; the agents view says the same.
 - **`/logout` in a background session works** — it signs out every session on the computer, deletes stored MCP logins and plugin secrets, and ends the session, as in a terminal.
 
+### New in v2.1.341
+
+- **Background sessions and demo mode (`IS_DEMO`) ask for folder trust** — to skip it, set `projects["<path>"].hasTrustDialogAccepted` to `true` in `~/.claude.json` (use `/` in Windows paths).
+- **The agents view keeps finished agents ready longer** — while it is open, usually up to 4 hours instead of one.
+
 ---
 
 ---
