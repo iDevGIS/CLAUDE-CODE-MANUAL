@@ -11,8 +11,8 @@
 
 [![Made with Claude Code](https://img.shields.io/badge/Made_with-Claude_Code-7B61FF?style=for-the-badge)](https://docs.claude.com/claude-code)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.341-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
-[![Manual](https://img.shields.io/badge/Manual-v1.123.0-22C55E?style=flat-square)](./CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.346-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
+[![Manual](https://img.shields.io/badge/Manual-v1.124.0-22C55E?style=flat-square)](./CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-TH_%2B_EN-3B82F6?style=flat-square)](./README.EN.md)
 [![Obsidian Ready](https://img.shields.io/badge/Obsidian-Ready-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](./docs/th/README.md)
 [![Last commit](https://img.shields.io/github/last-commit/iDevGIS/CLAUDE-CODE-MANUAL?style=flat-square&color=orange)](https://github.com/iDevGIS/CLAUDE-CODE-MANUAL/commits)
@@ -33,7 +33,7 @@
 
 ---
 
-## 🆕 มีอะไรใหม่ — sync ตาม Claude Code `v2.1.341`
+## 🆕 มีอะไรใหม่ — sync ตาม Claude Code `v2.1.346`
 
 > คู่มืออัปเดตตรงเวอร์ชันล่าสุด ครอบคลุมของใหม่เหล่านี้แล้ว 👇
 
@@ -192,8 +192,9 @@
 | 🏢 **`allowedAdminConsoleOrgUUIDs` + ค้นหาใน `/help`** | managed setting ใหม่ใช้ settings องค์กร Enterprise Admin Console แต่ยังใช้ API key ได้ · hook และ status line จาก Admin Console · ค้นหาใน `/help` · แถวใหม่ใน `/status` · `/model` ซ่อน model ที่ปลดระวาง · mod `$.process.open` · `claude plugin validate` เตือนไฟล์ใน `bin/` · `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` · `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (v2.1.336) |
 | 🔌 **`/plugin install <git address>` + skill เบื้องหลัง** | ติดตั้ง plugin จาก address แบบ `git@`, `https://` หรือ `owner/repo` · "Run in background" สำหรับ skill ที่กำลังรัน (`background: false` เพื่อไม่ใช้) · `built_in` ในรายละเอียด MCP server ที่ hook ได้รับ · `claude -p` fail เมื่อ auto mode ตรวจ action ไม่ได้ · `allowedMcpServers` ไม่บล็อก Artifacts server · mod picture card และ `overflowY="scroll"` · `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` · `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` (v2.1.337) |
 | 🔐 **sandbox ไม่อ่าน login ที่บันทึกไว้ + `customHeadersHelper`** | คำสั่งใน sandbox ไม่อ่าน login ของ SSH/cloud ตาม default (`sandbox.credentials.preset`) · setting `customHeadersHelper` สำหรับ gateway · managed setting `lockedEffortLevel` · prompt สลับบัญชี + `--allow-account-switch` · `--callback-port` สำหรับ MCP sign-in · accept edits ถามก่อนทุก `mv` · `/plugin install <name>@<marketplace>` ติดตั้งทันที · Haiku 5.5 บน Bedrock/Vertex/Foundry · `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` (v2.1.341) |
+| 🧭 **resume workflow + `/changelog` + auto mode ตรวจ Bash ใน sandbox** | กด `p` ใน `/workflows` เพื่อรัน workflow ที่ล้มเหลว/หยุดต่อ · `/release-notes` เปลี่ยนเป็น `/changelog` · `claude login` ชี้ไป `claude auth login` · managed `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `sandbox.allowNewRepositories` · `sandbox.autoAllowBashIfSandboxed` ไม่อนุมัติใน auto mode แล้ว · Workforce Identity/Entra ID ใน `/login` · fast mode ใช้ usage credit · `model` + `context_window` ใน hook input · `claude mcp get` ซ่อน secret · `OTEL_LOG_SYSTEM_PROMPTS`, `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` (v2.1.346) |
 
-> 📋 ดูครบทุกเวอร์ชันใน [`CHANGELOG.md`](./CHANGELOG.md) — คู่มืออ้างอิง Claude Code `v2.1.341` (manual `v1.123.0`)
+> 📋 ดูครบทุกเวอร์ชันใน [`CHANGELOG.md`](./CHANGELOG.md) — คู่มืออ้างอิง Claude Code `v2.1.346` (manual `v1.124.0`)
 
 ---
 
@@ -216,7 +217,7 @@
 <td width="33%" align="center" valign="top">
 
 ### 🔄 อัปเดตสด
-ตรงกับ Claude Code **v2.1.341** + โมเดล Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5
+ตรงกับ Claude Code **v2.1.346** + โมเดล Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5
 
 </td>
 </tr>
@@ -276,7 +277,7 @@ Repo นี้เป็น **คู่มือภาษาไทยและอ
 
 เนื้อหารวมทั้งหมด **5,000+ บรรทัด** แบ่งเป็น **26 หัวข้อหลัก + 15 atomic notes พิเศษ** (ชุดมือใหม่ 4 บท, Deep Dives 3 บท, Tutorial 3 ตอน, Cookbook 40+ recipes, Cost Management, Security, Use Cases, Tool Comparisons) พร้อมตัวอย่าง CLI, config, และ flow การทำงานจริง
 
-> **Claude Code Version:** `2.1.341`
+> **Claude Code Version:** `2.1.346`
 > _เนื้อหาในคู่มืออ้างอิงจาก Claude Code เวอร์ชันนี้ — feature/flag/command บางส่วนอาจเปลี่ยนใน version ใหม่กว่า_
 
 📕 **อ่านคู่มือเต็ม:**

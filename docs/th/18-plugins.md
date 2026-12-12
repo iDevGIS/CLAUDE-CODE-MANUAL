@@ -317,6 +317,11 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 
 - **การแก้ listing ของ marketplace จาก third-party** — ส่วนใหญ่จะมาถึงคุณเมื่อมี plugin version ใหม่หรือติดตั้งใหม่เท่านั้น
 
+### 🆕 ใหม่ใน v2.1.346
+
+- **คำเตือนเมื่อ option หรือ secret ที่ plugin บันทึกไว้อาจยังไม่ถูกลบ** — จาก `claude plugin uninstall` และ `/plugin` พร้อมบอกว่าควรทำอะไรต่อ
+- **`claude plugin validate` รายงานไฟล์ในโฟลเดอร์ `bin/` ของ plugin เป็น note ไม่ใช่ warning** — `--strict` จึงไม่ fail เพราะไฟล์เหล่านี้อีก
+
 ---
 
 ---

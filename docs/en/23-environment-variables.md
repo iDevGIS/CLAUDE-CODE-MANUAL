@@ -123,6 +123,8 @@ related:
 | `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | Stops Claude Code from setting terminal titles; with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set, each title takes a model request. *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` | Set to `1` to turn off the "This session belongs to another account" dialog; also lets `claude -p` continue a session from another account or API key. *(v2.1.339)* |
 | `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | Host of your own token service, if Vertex requests are refused when your credential file names it. *(v2.1.341)* |
+| `OTEL_LOG_SYSTEM_PROMPTS` | Puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default. See [[06-configuration]]. *(v2.1.346)* |
+| `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | Set `0` to stop long file writes from being shown as they're made on Bedrock in AWS GovCloud (where `ANTHROPIC_BEDROCK_BASE_URL` names its host). *(v2.1.346)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). See [[02-cli-commands]]. *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |

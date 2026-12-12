@@ -161,6 +161,10 @@ log(`Done — ${results.filter((r) => r && r.confirmed).length} confirmed issues
 
 - **Stop one workflow agent** — Claude can stop one running agent of a workflow while the others continue.
 
+### New in v2.1.345
+
+- **Resume failed or stopped workflows** — press `p` in `/workflows`; agents that had finished don't run again.
+
 ---
 
 ---

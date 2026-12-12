@@ -358,6 +358,9 @@ related:
 - **`/model` ไม่แสดง model ที่ปลดระวางแล้ว** — ยกเว้นตัวที่กำลังใช้อยู่
 - **sign in ผ่าน `/login` สำหรับ Amazon Bedrock proxy** — sign in ผ่าน identity provider ในองค์กร Enterprise Admin Console เมื่อ admin ลงทะเบียน address `/gateway-sign-in/callback` แล้ว
 
+### 🆕 ใหม่ใน v2.1.345
+- **`/release-notes` เปลี่ยนชื่อเป็น `/changelog`** — แสดงของใหม่ตั้งแต่อัปเดตครั้งล่าสุดและค้นหาได้ · ชื่อเดิมยังใช้ได้
+
 ---
 
 ---

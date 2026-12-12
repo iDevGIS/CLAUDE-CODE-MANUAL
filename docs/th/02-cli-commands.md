@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.341         │
+│ Welcome to Claude Code v2.1.346         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -761,6 +761,14 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 - **`--allow-account-switch`** — `claude -p` จะหยุดก่อนทำ session ของบัญชีหรือ API key อื่นต่อ (ทยอยเปิดใช้) · ใส่ `--allow-account-switch` หรือ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` เพื่อให้ทำต่อได้
 - **`--callback-port` สำหรับ MCP sign-in** — MCP sign-in เลือก local port ด้วยวิธีใหม่ · ถ้า provider รับ port เดียว ให้กำหนดด้วย `--callback-port`
 
+### 🆕 ใหม่ใน v2.1.345
+
+- **`claude login` / `claude logout` ชี้ไปที่ `claude auth login` / `claude auth logout`** — แทนที่จะเปิด session
+
+### 🆕 ใหม่ใน v2.1.346
+
+- **`claude -p` จบด้วย exit status 1 เมื่อ skill หรือ custom command สร้าง prompt ไม่ได้** — เช่นเมื่อ shell command ของมันล้มเหลว · เดิม output แบบ text/JSON จบด้วย 0
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1132,7 +1140,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.341
+- run: npm install -g @anthropic-ai/claude-code@2.1.346
 ```
 
 ---

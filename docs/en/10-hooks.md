@@ -308,6 +308,14 @@ Event handlers that run shell commands automatically when events happen in Claud
 
 - **Windows: Bash refuses most commands whose backslashes a `PreToolUse` hook doubled** — remove such a hook; since 2.1.340 it is not needed.
 
+### New in v2.1.345
+
+- **`model` and `context_window.context_window_size` in hook input** — for tool, permission and Stop hooks.
+
+### New in v2.1.346
+
+- **Auto mode checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run.**
+
 ---
 
 ---

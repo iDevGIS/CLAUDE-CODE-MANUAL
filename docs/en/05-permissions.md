@@ -389,6 +389,22 @@ Skill(commit)                    # Specific skill
 - **Auto mode tells Claude to stop only the programs it started** — unless you ask it to stop another.
 - **Windows: Bash asks before writing, moving or deleting shortcuts (`.lnk`) and system files.**
 
+### New in v2.1.345
+
+- **`permissions.webFetchAllowRulesSkipAsk` (managed)** — Claude fetches the sites you allow without asking, even when a rule makes it ask about all others.
+- **`sandbox.allowManagedExcludedCommandsOnly` (managed)** — only admins can exclude commands from the sandbox.
+- **Auto mode ignores approvals from hooks of skills, commands and agents** — hooks in your settings and plugins can still approve.
+- **Auto mode checks sandboxed Bash commands like any other** — `sandbox.autoAllowBashIfSandboxed` no longer approves them, and an ask rule on all of `Bash` asks for them too.
+- **Sandbox runtime from your PATH** — the sandbox looks for `@anthropic-ai/sandbox-runtime` on your PATH; if Java tools lose the network, reinstall it with `--prefix ~/.npm-global`.
+- **Invalid managed `sandbox` values are no longer ignored (breaking, since 2.1.283)** — they can restrict commands or stop startup; `claude doctor` lists most such values.
+
+### New in v2.1.346
+
+- **`sandbox.allowNewRepositories` (macOS)** — with it on, sandboxed commands can clone or create git repositories inside your project.
+- **Auto mode checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run.**
+- **Claude Code's own program is read-only in the sandbox (macOS and Linux)** — if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox.
+- **Linux: the sandbox starts your system's `bwrap` and `socat` (breaking)** — even if others come first on `PATH`; managed `sandbox.bwrapPath` and `sandbox.socatPath` pick others.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

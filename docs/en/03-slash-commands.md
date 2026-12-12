@@ -357,6 +357,9 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **`/model` leaves out retired models** — except the one in use.
 - **Amazon Bedrock proxy sign-in from `/login`** — identity provider sign-in in Enterprise Admin Console organizations, once an admin has registered the `/gateway-sign-in/callback` address.
 
+### New in v2.1.345
+- **`/release-notes` is now `/changelog`** — shows what's new since your last update and can be searched; the old name still works.
+
 ---
 
 ---

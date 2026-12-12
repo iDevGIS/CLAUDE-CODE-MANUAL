@@ -25,6 +25,32 @@
 
 ---
 
+## [1.124.0] — 2026-12-12
+
+### Compatibility
+- **Claude Code:** `v2.1.346+` (ครอบคลุม delta ของ 2.1.345 และ 2.1.346 — upstream ข้าม 2.1.342–344)
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.345": `claude login` / `claude logout` ชี้ไป `claude auth login` / `claude auth logout` · "New in v2.1.346": `claude -p` จบด้วย exit 1 เมื่อ skill/custom command สร้าง prompt ไม่ได้
+- **ch.03 Slash Commands** — section "New in v2.1.345": `/release-notes` เปลี่ยนชื่อเป็น `/changelog` (ค้นหาได้ ชื่อเดิมยังใช้ได้)
+- **ch.05 Permissions** — section "New in v2.1.345": managed `permissions.webFetchAllowRulesSkipAsk` · managed `sandbox.allowManagedExcludedCommandsOnly` · auto mode ไม่รับการอนุมัติจาก hook ของ skill/command/agent · auto mode ตรวจ Bash ใน sandbox ทุกคำสั่ง (`sandbox.autoAllowBashIfSandboxed` ไม่อนุมัติแล้ว) · sandbox หา `@anthropic-ai/sandbox-runtime` บน PATH · ค่า managed `sandbox` ที่ไม่ถูกต้องไม่ถูกเมิน (breaking) · "New in v2.1.346": `sandbox.allowNewRepositories` (macOS) · auto mode ตรวจการแก้ script ของ `PreToolUse`/`PermissionRequest` hook · โปรแกรม Claude Code read-only ใน sandbox · Linux ใช้ `bwrap`/`socat` ของระบบ (`sandbox.bwrapPath`, `sandbox.socatPath`)
+- **ch.06 Configuration** — section "New in v2.1.345": fast mode ใช้ usage credit · สลับโมเดลอัตโนมัติเมื่อถูก flag เป็น cryptanalysis (Fable 5.2→5.1, Opus 5.5→Opus 5) · Workforce Identity/Entra ID ใน `/login` · `/model` บน Bedrock/Vertex แสดง version เก่ากว่าที่ pin (`modelPicker`) · คำเตือน region/`[1m]` · OTel `canonical_model` + cost + context window + plugin-load event · macOS managed preferences `cleanupPeriodDays` ใต้ `Settings` ถูกเมินอีกครั้ง · "New in v2.1.346": `OTEL_LOG_SYSTEM_PROMPTS` · span มี `error.type`/request setting/ชื่อ tool, turn ล้มเหลว = status error · `cc_entrypoint` ใน `metadata.user_id`
+- **ch.09 MCP** — section "New in v2.1.346": `claude mcp get` ซ่อน secret (`[REDACTED]`) · ผล background MCP tool เกิน 50,000 ตัวอักษรบันทึกลงไฟล์ (`anthropic/maxResultSizeChars`)
+- **ch.10 Hooks** — section "New in v2.1.345": `model` และ `context_window.context_window_size` ใน hook input · "New in v2.1.346": auto mode ตรวจการแก้ script ที่ hook รัน
+- **ch.12 Subagents** — section "New in v2.1.345": plan mode ให้ Claude ตัดสินใจเรื่อง Explore/Plan agent เอง
+- **ch.18 Plugins** — section "New in v2.1.346": คำเตือน option/secret ที่อาจยังไม่ถูกลบตอน uninstall · `claude plugin validate` รายงาน `bin/` เป็น note
+- **ch.39 Dynamic Workflows** (atomic) — section "New in v2.1.345": กด `p` ใน `/workflows` เพื่อรัน workflow ที่ล้มเหลว/หยุดต่อ
+- **ch.23 Environment Variables** — 2 แถวใหม่: `OTEL_LOG_SYSTEM_PROMPTS`, `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING`
+- README / README.EN — แถว What's-new (v2.1.346)
+
+### Changed
+- Version strings `2.1.341` → `2.1.346` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.346` — resume workflow, `/changelog`, auto mode ตรวจ Bash ใน sandbox และ hook script, managed sandbox/webfetch settings ใหม่, Workforce Identity/Entra ID sign-in, OTel ละเอียดขึ้น, `claude mcp get` ซ่อน secret และ env var ใหม่ 2 ตัว (ส่วนที่เหลือของ 2 release เป็น bug fix / UI polish / VS Code / web / self-hosted runner)
+
+---
+
 ## [1.123.0] — 2026-12-11
 
 ### Compatibility
@@ -2765,6 +2791,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.124.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.123.0...v1.124.0
 [1.123.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.122.0...v1.123.0
 [1.122.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.121.0...v1.122.0
 [1.121.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.120.0...v1.121.0

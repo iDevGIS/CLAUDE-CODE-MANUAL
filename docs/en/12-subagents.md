@@ -270,6 +270,10 @@ Subagents can now spawn their **own** subagents, up to **5 levels deep** (foregr
 - **A subagent's model fallback carries over** — agents with no model and forks it then starts run on the fallback, and the agents they start use its Bedrock region.
 - **Progress summaries on a Claude apps gateway** — in terminal sessions signed in to a Claude apps gateway they are written from short notes instead of the whole conversation, using far fewer tokens.
 
+### New in v2.1.345
+
+- **Plan mode decides on Explore and Plan agents** — Claude now decides whether to use them, and suggests plan mode only when the right approach is unclear.
+
 ---
 
 ---

@@ -510,6 +510,22 @@ Set the `model` key to any of these (newest → cheapest):
 - **`customHeadersHelper` setting** — a command that adds HTTP headers to model requests, for gateways that need a short-lived token.
 - **Turning auto mode off in managed settings reaches running sessions** — soon after they next enter auto mode.
 
+### New in v2.1.345
+
+- **Fast mode draws from usage credits** — subscribers see a notice at startup when it's on, and in `/fast`.
+- **Automatic model switching for messages flagged as cryptanalysis** — Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5.
+- **Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in in `/login`** — for organizations managed in Anthropic's Enterprise Admin Console; replaces gcloud or az. Admins: register the redirect address ending in `/gateway-sign-in/callback` with your identity provider before people update.
+- **`/model` on Bedrock and Vertex also lists versions older than one pinned with a setting such as `ANTHROPIC_DEFAULT_OPUS_MODEL`** — use `modelPicker` to set your own list.
+- **Bedrock and Vertex warnings** — when your region settings don't fit your model, or when only some of your model settings have `[1m]`.
+- **OpenTelemetry** — `canonical_model` names a model the same way on every provider; each request's cost and context window size; an event for plugins that don't load.
+- **macOS managed preferences profiles** — `cleanupPeriodDays` and `desktopSessionCleanupPeriodDays` under `Settings` are ignored again, as before 2.1.341; set them outside `Settings`.
+
+### New in v2.1.346
+
+- **`OTEL_LOG_SYSTEM_PROMPTS`** — puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default. See [[23-environment-variables]].
+- **OpenTelemetry spans carry `error.type`, request settings and tool names** — failed turns now have the status error, so check dashboards and alerts that count it; `OTEL_LOG_TOOL_DETAILS` also puts the names of the tools offered to the model on trace spans.
+- **`cc_entrypoint` in `metadata.user_id`** — the name of the Claude Code app in use, in requests through an LLM gateway; `CLAUDE_CODE_ATTRIBUTION_HEADER=0` leaves it out.
+
 ---
 
 ---

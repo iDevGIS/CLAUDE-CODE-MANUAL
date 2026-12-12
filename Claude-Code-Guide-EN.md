@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.341         │
+│ Welcome to Claude Code v2.1.346         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.341
+- run: npm install -g @anthropic-ai/claude-code@2.1.346
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1210,6 +1210,14 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 - **`--allow-account-switch`** — `claude -p` now stops before continuing a session from another account or API key (rolling out); `--allow-account-switch` or `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it continue.
 - **`--callback-port` for MCP sign-in** — MCP sign-in now picks its local port differently; if your provider accepts only one port, set it with `--callback-port`.
+
+### New in v2.1.345
+
+- **`claude login` / `claude logout` point to `claude auth login` / `claude auth logout`** — instead of starting a session.
+
+### New in v2.1.346
+
+- **`claude -p` exits with status 1 when a skill or custom command can't build its prompt** — such as when its shell command fails; with text or JSON output it used to exit 0.
 
 ---
 
@@ -1580,6 +1588,9 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **`/status` rows for Enterprise Admin Console organizations** — the AWS profile the organization chose, and how its sign-in relates to your own `ANTHROPIC_BASE_URL`.
 - **`/model` leaves out retired models** — except the one in use.
 - **Amazon Bedrock proxy sign-in from `/login`** — identity provider sign-in in Enterprise Admin Console organizations, once an admin has registered the `/gateway-sign-in/callback` address.
+
+### New in v2.1.345
+- **`/release-notes` is now `/changelog`** — shows what's new since your last update and can be searched; the old name still works.
 
 ---
 
@@ -2114,6 +2125,22 @@ Skill(commit)                    # Specific skill
 - **Auto mode tells Claude to stop only the programs it started** — unless you ask it to stop another.
 - **Windows: Bash asks before writing, moving or deleting shortcuts (`.lnk`) and system files.**
 
+### New in v2.1.345
+
+- **`permissions.webFetchAllowRulesSkipAsk` (managed)** — Claude fetches the sites you allow without asking, even when a rule makes it ask about all others.
+- **`sandbox.allowManagedExcludedCommandsOnly` (managed)** — only admins can exclude commands from the sandbox.
+- **Auto mode ignores approvals from hooks of skills, commands and agents** — hooks in your settings and plugins can still approve.
+- **Auto mode checks sandboxed Bash commands like any other** — `sandbox.autoAllowBashIfSandboxed` no longer approves them, and an ask rule on all of `Bash` asks for them too.
+- **Sandbox runtime from your PATH** — the sandbox looks for `@anthropic-ai/sandbox-runtime` on your PATH; if Java tools lose the network, reinstall it with `--prefix ~/.npm-global`.
+- **Invalid managed `sandbox` values are no longer ignored (breaking, since 2.1.283)** — they can restrict commands or stop startup; `claude doctor` lists most such values.
+
+### New in v2.1.346
+
+- **`sandbox.allowNewRepositories` (macOS)** — with it on, sandboxed commands can clone or create git repositories inside your project.
+- **Auto mode checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run.**
+- **Claude Code's own program is read-only in the sandbox (macOS and Linux)** — if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox.
+- **Linux: the sandbox starts your system's `bwrap` and `socat` (breaking)** — even if others come first on `PATH`; managed `sandbox.bwrapPath` and `sandbox.socatPath` pick others.
+
 ---
 
 ## 6. Configuration
@@ -2598,6 +2625,22 @@ Skill(commit)                    # Specific skill
 
 - **`customHeadersHelper` setting** — a command that adds HTTP headers to model requests, for gateways that need a short-lived token.
 - **Turning auto mode off in managed settings reaches running sessions** — soon after they next enter auto mode.
+
+### New in v2.1.345
+
+- **Fast mode draws from usage credits** — subscribers see a notice at startup when it's on, and in `/fast`.
+- **Automatic model switching for messages flagged as cryptanalysis** — Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5.
+- **Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in in `/login`** — for organizations managed in Anthropic's Enterprise Admin Console; replaces gcloud or az. Admins: register the redirect address ending in `/gateway-sign-in/callback` with your identity provider before people update.
+- **`/model` on Bedrock and Vertex also lists versions older than one pinned with a setting such as `ANTHROPIC_DEFAULT_OPUS_MODEL`** — use `modelPicker` to set your own list.
+- **Bedrock and Vertex warnings** — when your region settings don't fit your model, or when only some of your model settings have `[1m]`.
+- **OpenTelemetry** — `canonical_model` names a model the same way on every provider; each request's cost and context window size; an event for plugins that don't load.
+- **macOS managed preferences profiles** — `cleanupPeriodDays` and `desktopSessionCleanupPeriodDays` under `Settings` are ignored again, as before 2.1.341; set them outside `Settings`.
+
+### New in v2.1.346
+
+- **`OTEL_LOG_SYSTEM_PROMPTS`** — puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default (see 23. Environment Variables).
+- **OpenTelemetry spans carry `error.type`, request settings and tool names** — failed turns now have the status error, so check dashboards and alerts that count it; `OTEL_LOG_TOOL_DETAILS` also puts the names of the tools offered to the model on trace spans.
+- **`cc_entrypoint` in `metadata.user_id`** — the name of the Claude Code app in use, in requests through an LLM gateway; `CLAUDE_CODE_ATTRIBUTION_HEADER=0` leaves it out.
 
 ---
 
@@ -3113,6 +3156,11 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **`--callback-port` for MCP sign-in** — MCP sign-in now picks its local port differently; if your provider accepts only one port, set it with `--callback-port`.
 - **claude.ai connectors that your organization limits ask before every use** — for tools without a setting of their own.
 
+### New in v2.1.346
+
+- **`claude mcp get` hides secret header and environment values** — such as `Authorization` tokens; scripts that read them now get `[REDACTED]`.
+- **Results of background MCP tools over 50,000 characters are saved to a file** — to use less context; a tool can raise this with `anthropic/maxResultSizeChars`.
+
 ---
 
 ## 10. Hooks (Event Handler System)
@@ -3346,6 +3394,14 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 ### New in v2.1.341
 
 - **Windows: Bash refuses most commands whose backslashes a `PreToolUse` hook doubled** — remove such a hook; since 2.1.340 it is not needed.
+
+### New in v2.1.345
+
+- **`model` and `context_window.context_window_size` in hook input** — for tool, permission and Stop hooks.
+
+### New in v2.1.346
+
+- **Auto mode checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run.**
 
 ### Configuring Hooks
 
@@ -3933,6 +3989,10 @@ Subagents can now spawn their **own** subagents, up to **5 levels deep** (foregr
 
 - **A subagent's model fallback carries over** — agents with no model and forks it then starts run on the fallback, and the agents they start use its Bedrock region.
 - **Progress summaries on a Claude apps gateway** — in terminal sessions signed in to a Claude apps gateway they are written from short notes instead of the whole conversation, using far fewer tokens.
+
+### New in v2.1.345
+
+- **Plan mode decides on Explore and Plan agents** — Claude now decides whether to use them, and suggests plan mode only when the right approach is unclear.
 
 ---
 
@@ -4739,6 +4799,11 @@ claude --plugin-dir ./my-plugin
 
 - **Third-party marketplace listing edits** — most now reach you only with a new plugin version or a reinstall.
 
+### New in v2.1.346
+
+- **Warning when a plugin's saved options or secrets may not have been deleted** — from `claude plugin uninstall` and `/plugin`, with what to do next.
+- **`claude plugin validate` reports files in a plugin's `bin/` folder as a note, not a warning** — so `--strict` no longer fails on them.
+
 ---
 
 ## 19. Session Management
@@ -5191,6 +5256,8 @@ your-project/
 | `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | Stops Claude Code from setting terminal titles; with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set, each title takes a model request. *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` | Set to `1` to turn off the "This session belongs to another account" dialog; also lets `claude -p` continue a session from another account or API key. *(v2.1.339)* |
 | `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | Host of your own token service, if Vertex requests are refused when your credential file names it. *(v2.1.341)* |
+| `OTEL_LOG_SYSTEM_PROMPTS` | Puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default (see 06. Configuration). *(v2.1.346)* |
+| `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | Set `0` to stop long file writes from being shown as they're made on Bedrock in AWS GovCloud (where `ANTHROPIC_BEDROCK_BASE_URL` names its host). *(v2.1.346)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |
@@ -6552,7 +6619,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.341`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.346`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

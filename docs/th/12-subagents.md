@@ -270,6 +270,10 @@ subagent สามารถ spawn subagent ของตัวเองได้�
 - **model fallback ของ subagent ส่งต่อลงไปด้วย** — agent ที่ไม่ได้ระบุ model และ fork ที่ subagent นั้นเริ่ม จะรันบนโมเดล fallback และ agent ที่พวกมันเริ่มต่อจะใช้ Bedrock region ของมัน
 - **progress summary บน Claude apps gateway** — ใน terminal session ที่ sign in กับ Claude apps gateway จะเขียนจากโน้ตสั้น ๆ แทนทั้งบทสนทนา ใช้ token น้อยลงมาก
 
+### 🆕 ใหม่ใน v2.1.345
+
+- **plan mode ให้ Claude ตัดสินใจเรื่อง Explore และ Plan agent เอง** — Claude เลือกเองว่าจะใช้หรือไม่ และจะแนะนำ plan mode เฉพาะเมื่อยังไม่ชัดว่าควรใช้แนวทางไหน
+
 ---
 
 ---

@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.341         │
+│ Welcome to Claude Code v2.1.346         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -761,6 +761,14 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 - **`--allow-account-switch`** — `claude -p` now stops before continuing a session from another account or API key (rolling out); `--allow-account-switch` or `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it continue.
 - **`--callback-port` for MCP sign-in** — MCP sign-in now picks its local port differently; if your provider accepts only one port, set it with `--callback-port`.
 
+### New in v2.1.345
+
+- **`claude login` / `claude logout` point to `claude auth login` / `claude auth logout`** — instead of starting a session.
+
+### New in v2.1.346
+
+- **`claude -p` exits with status 1 when a skill or custom command can't build its prompt** — such as when its shell command fails; with text or JSON output it used to exit 0.
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1132,7 +1140,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.341
+- run: npm install -g @anthropic-ai/claude-code@2.1.346
 ```
 
 ---

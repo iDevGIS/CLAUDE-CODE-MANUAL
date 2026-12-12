@@ -312,6 +312,14 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **Windows: Bash ปฏิเสธคำสั่งส่วนใหญ่ที่ backslash ถูก `PreToolUse` hook เบิ้ลไว้** — ให้ลบ hook แบบนั้นออก เพราะตั้งแต่ 2.1.340 ไม่จำเป็นแล้ว
 
+#### 🆕 ใหม่ใน v2.1.345
+
+- **`model` และ `context_window.context_window_size` ใน input ของ hook** — สำหรับ hook ของ tool, permission และ Stop
+
+#### 🆕 ใหม่ใน v2.1.346
+
+- **auto mode ตรวจการแก้ script ที่ hook `PreToolUse` และ `PermissionRequest` ของคุณรันด้วย**
+
 ---
 
 ---

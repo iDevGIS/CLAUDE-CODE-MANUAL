@@ -299,6 +299,11 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **`--callback-port` for MCP sign-in** — MCP sign-in now picks its local port differently; if your provider accepts only one port, set it with `--callback-port`.
 - **claude.ai connectors that your organization limits ask before every use** — for tools without a setting of their own.
 
+### New in v2.1.346
+
+- **`claude mcp get` hides secret header and environment values** — such as `Authorization` tokens; scripts that read them now get `[REDACTED]`.
+- **Results of background MCP tools over 50,000 characters are saved to a file** — to use less context; a tool can raise this with `anthropic/maxResultSizeChars`.
+
 ---
 
 ---

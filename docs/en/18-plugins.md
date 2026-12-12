@@ -317,6 +317,11 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 
 - **Third-party marketplace listing edits** — most now reach you only with a new plugin version or a reinstall.
 
+### New in v2.1.346
+
+- **Warning when a plugin's saved options or secrets may not have been deleted** — from `claude plugin uninstall` and `/plugin`, with what to do next.
+- **`claude plugin validate` reports files in a plugin's `bin/` folder as a note, not a warning** — so `--strict` no longer fails on them.
+
 ---
 
 ---

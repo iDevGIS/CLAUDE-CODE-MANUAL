@@ -161,6 +161,10 @@ log(`Done — ${results.filter((r) => r && r.confirmed).length} confirmed issues
 
 - **หยุด agent ตัวเดียวใน workflow** — Claude หยุด agent ที่กำลังรันอยู่ตัวหนึ่งของ workflow ได้ ขณะที่ตัวอื่นยังทำงานต่อ
 
+### 🆕 ใหม่ใน v2.1.345
+
+- **รัน workflow ที่ล้มเหลวหรือถูกหยุดต่อได้** — กด `p` ใน `/workflows` · agent ที่เสร็จไปแล้วจะไม่รันซ้ำ
+
 ---
 
 ---

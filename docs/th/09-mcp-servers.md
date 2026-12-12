@@ -299,6 +299,11 @@ claude --mcp-config ./mcp.json
 - **`--callback-port` สำหรับ MCP sign-in** — MCP sign-in เลือก local port ด้วยวิธีใหม่ · ถ้า provider รับ port เดียว ให้กำหนดด้วย `--callback-port`
 - **claude.ai connector ที่องค์กรจำกัดไว้จะถามก่อนใช้ทุกครั้ง** — สำหรับ tool ที่ไม่มี setting ของตัวเอง
 
+### 🆕 ใหม่ใน v2.1.346
+
+- **`claude mcp get` ซ่อนค่า header และ environment ที่เป็นความลับ** — เช่น token ใน `Authorization` · script ที่อ่านค่าเหล่านี้จะได้ `[REDACTED]`
+- **ผลลัพธ์ของ background MCP tool ที่เกิน 50,000 ตัวอักษรถูกบันทึกลงไฟล์** — เพื่อใช้ context น้อยลง · tool ขยายเพดานได้ด้วย `anthropic/maxResultSizeChars`
+
 ---
 
 ---

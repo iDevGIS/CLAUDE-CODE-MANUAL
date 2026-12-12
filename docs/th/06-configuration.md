@@ -510,6 +510,22 @@ related:
 - **setting `customHeadersHelper`** — คำสั่งที่เพิ่ม HTTP header ให้ model request สำหรับ gateway ที่ต้องใช้ token อายุสั้น
 - **ปิด auto mode ใน managed settings มีผลกับ session ที่รันอยู่ด้วย** — ไม่นานหลังจาก session นั้นเข้า auto mode ครั้งถัดไป
 
+### 🆕 ใหม่ใน v2.1.345
+
+- **fast mode ใช้ usage credit** — ผู้ใช้แบบ subscription จะเห็นข้อความแจ้งตอนเปิดโปรแกรมเมื่อ fast mode เปิดอยู่ และใน `/fast`
+- **สลับโมเดลอัตโนมัติเมื่อข้อความถูก flag ว่าเป็น cryptanalysis** — Fable 5.2 สลับไป Fable 5.1 และ Opus 5.5 สลับไป Opus 5
+- **sign in แบบ Workforce Identity (Vertex AI) และ Microsoft Entra ID (Foundry) ใน `/login`** — สำหรับองค์กรที่จัดการใน Enterprise Admin Console ของ Anthropic · ใช้แทน gcloud หรือ az · admin ต้องลงทะเบียน redirect address ที่ลงท้ายด้วย `/gateway-sign-in/callback` กับ identity provider ก่อนให้คนอัปเดต
+- **`/model` บน Bedrock และ Vertex แสดง version ที่เก่ากว่าตัวที่ pin ไว้ด้วย setting เช่น `ANTHROPIC_DEFAULT_OPUS_MODEL` ด้วย** — ใช้ `modelPicker` เพื่อกำหนดรายการเอง
+- **คำเตือนบน Bedrock และ Vertex** — เมื่อ region setting ไม่เข้ากับโมเดล หรือเมื่อ model setting บางตัวมี `[1m]` แต่บางตัวไม่มี
+- **OpenTelemetry** — `canonical_model` เรียกชื่อโมเดลแบบเดียวกันทุก provider · cost และขนาด context window ของแต่ละ request · event สำหรับ plugin ที่โหลดไม่ขึ้น
+- **macOS managed preferences profile** — `cleanupPeriodDays` และ `desktopSessionCleanupPeriodDays` ที่อยู่ใต้ `Settings` ถูกเมินอีกครั้งเหมือนก่อน 2.1.341 · ให้ตั้งนอก `Settings`
+
+### 🆕 ใหม่ใน v2.1.346
+
+- **`OTEL_LOG_SYSTEM_PROMPTS`** — ใส่ custom และ appended system prompt ลงใน OpenTelemetry trace span ของ terminal และ SDK session · ปิดอยู่ตาม default ดู [[23-environment-variables]]
+- **span ของ OpenTelemetry มี `error.type`, request setting และชื่อ tool** — turn ที่ล้มเหลวมีสถานะ error แล้ว ให้เช็ก dashboard และ alert ที่นับค่านี้ · `OTEL_LOG_TOOL_DETAILS` ใส่ชื่อ tool ที่เสนอให้โมเดลลง trace span ด้วย
+- **`cc_entrypoint` ใน `metadata.user_id`** — ชื่อแอป Claude Code ที่ใช้อยู่ ใน request ที่ผ่าน LLM gateway · `CLAUDE_CODE_ATTRIBUTION_HEADER=0` ตัดออก
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

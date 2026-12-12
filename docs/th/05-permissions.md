@@ -418,6 +418,22 @@ Skill(commit)                    # Skill เฉพาะ
 - **auto mode บอกให้ Claude หยุดเฉพาะโปรแกรมที่ตัวเองเริ่ม** — เว้นแต่คุณจะสั่งให้หยุดตัวอื่น
 - **Windows: Bash ถามก่อนเขียน ย้าย หรือลบ shortcut (`.lnk`) และไฟล์ระบบ**
 
+### 🆕 ใหม่ใน v2.1.345
+
+- **`permissions.webFetchAllowRulesSkipAsk` (managed)** — Claude ดึงเว็บไซต์ที่คุณอนุญาตไว้ได้โดยไม่ถาม แม้มี rule ที่ให้ถามสำหรับเว็บอื่นทั้งหมด
+- **`sandbox.allowManagedExcludedCommandsOnly` (managed)** — ให้เฉพาะ admin เท่านั้นที่ยกเว้นคำสั่งออกจาก sandbox ได้
+- **auto mode ไม่รับการอนุมัติจาก hook ของ skill, command และ agent** — hook ใน settings และ plugin ของคุณยังอนุมัติได้
+- **auto mode ตรวจคำสั่ง Bash ใน sandbox เหมือนคำสั่งอื่น** — `sandbox.autoAllowBashIfSandboxed` ไม่อนุมัติให้อีกต่อไป และ ask rule ที่ครอบ `Bash` ทั้งหมดจะถามคำสั่งเหล่านี้ด้วย
+- **sandbox runtime จาก PATH ของคุณ** — sandbox จะหา `@anthropic-ai/sandbox-runtime` บน PATH · ถ้า Java tool ใช้เครือข่ายไม่ได้ ให้ติดตั้งใหม่ด้วย `--prefix ~/.npm-global`
+- **ค่า managed `sandbox` ที่ไม่ถูกต้องไม่ถูกเมินอีกต่อไป (breaking ตั้งแต่ 2.1.283)** — อาจจำกัดคำสั่งหรือทำให้เปิดไม่ขึ้น · `claude doctor` แสดงค่าแบบนี้ส่วนใหญ่
+
+### 🆕 ใหม่ใน v2.1.346
+
+- **`sandbox.allowNewRepositories` (macOS)** — เมื่อเปิด คำสั่งใน sandbox จะ clone หรือสร้าง git repository ภายในโปรเจกต์ได้
+- **auto mode ตรวจการแก้ script ที่ hook `PreToolUse` และ `PermissionRequest` ของคุณรันด้วย**
+- **โปรแกรม Claude Code เองเป็น read-only ใน sandbox (macOS และ Linux)** — ถ้าโปรเจกต์ติดตั้ง Claude Code หรือ Agent SDK ให้รัน `npm ci` หรืออัปเดต package นั้นนอก sandbox
+- **Linux: sandbox เรียก `bwrap` และ `socat` ของระบบ (breaking)** — แม้มีตัวอื่นมาก่อนบน `PATH` · managed `sandbox.bwrapPath` และ `sandbox.socatPath` ใช้เลือกตัวอื่น
+
 ---
 
 ---

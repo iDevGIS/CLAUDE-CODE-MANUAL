@@ -11,8 +11,8 @@ Covering **Hooks · Skills · MCP · Subagents · Plugins · Headless** and real
 
 [![Made with Claude Code](https://img.shields.io/badge/Made_with-Claude_Code-7B61FF?style=for-the-badge)](https://docs.claude.com/claude-code)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.341-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
-[![Manual](https://img.shields.io/badge/Manual-v1.123.0-22C55E?style=flat-square)](./CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.346-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
+[![Manual](https://img.shields.io/badge/Manual-v1.124.0-22C55E?style=flat-square)](./CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-TH_%2B_EN-3B82F6?style=flat-square)](./README.md)
 [![Obsidian Ready](https://img.shields.io/badge/Obsidian-Ready-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](./docs/en/README.md)
 [![Last commit](https://img.shields.io/github/last-commit/iDevGIS/CLAUDE-CODE-MANUAL?style=flat-square&color=orange)](https://github.com/iDevGIS/CLAUDE-CODE-MANUAL/commits)
@@ -33,7 +33,7 @@ Never used a command line? You can still follow along 👇
 
 ---
 
-## 🆕 What's new — synced to Claude Code `v2.1.341`
+## 🆕 What's new — synced to Claude Code `v2.1.346`
 
 > This manual tracks the latest Claude Code release — it already covers these 👇
 
@@ -192,8 +192,9 @@ Never used a command line? You can still follow along 👇
 | 🏢 **`allowedAdminConsoleOrgUUIDs` + search in `/help`** | new managed setting applies an Enterprise Admin Console organization's settings while still allowing API keys · hooks and a status line from the Admin Console · search in `/help` · new `/status` rows · `/model` hides retired models · mod `$.process.open` · `claude plugin validate` warns about `bin/` files · `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` · `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (v2.1.336) |
 | 🔌 **`/plugin install <git address>` + skills in the background** | install a plugin from a `git@`, `https://` or `owner/repo` address · "Run in background" for a running skill (`background: false` opts out) · `built_in` in MCP server details for hooks · `claude -p` fails when auto mode can't check an action · `allowedMcpServers` no longer blocks the Artifacts server · mod picture cards and `overflowY="scroll"` · `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` · `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` (v2.1.337) |
 | 🔐 **Sandbox hides saved logins + `customHeadersHelper`** | sandboxed commands no longer read saved SSH/cloud logins by default (`sandbox.credentials.preset`) · `customHeadersHelper` setting for gateways · `lockedEffortLevel` managed setting · account-switch prompt + `--allow-account-switch` · `--callback-port` for MCP sign-in · accept edits asks before every `mv` · `/plugin install <name>@<marketplace>` installs right away · Haiku 5.5 on Bedrock/Vertex/Foundry · `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` (v2.1.341) |
+| 🧭 **Resume workflows + `/changelog` + auto mode checks sandboxed Bash** | press `p` in `/workflows` to resume a failed or stopped workflow · `/release-notes` is now `/changelog` · `claude login` points to `claude auth login` · managed `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `sandbox.allowNewRepositories` · `sandbox.autoAllowBashIfSandboxed` no longer approves in auto mode · Workforce Identity/Entra ID in `/login` · fast mode draws from usage credits · `model` + `context_window` in hook input · `claude mcp get` hides secrets · `OTEL_LOG_SYSTEM_PROMPTS`, `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` (v2.1.346) |
 
-> 📋 Full per-version history in [`CHANGELOG.md`](./CHANGELOG.md) — manual references Claude Code `v2.1.341` (manual `v1.123.0`)
+> 📋 Full per-version history in [`CHANGELOG.md`](./CHANGELOG.md) — manual references Claude Code `v2.1.346` (manual `v1.124.0`)
 
 ---
 
@@ -216,7 +217,7 @@ Every topic in English and Thai — switch languages on any page
 <td width="33%" align="center" valign="top">
 
 ### 🔄 Always current
-Tracks Claude Code **v2.1.341** + the Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 lineup
+Tracks Claude Code **v2.1.346** + the Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 lineup
 
 </td>
 </tr>
@@ -276,7 +277,7 @@ This repo is a **Thai and English manual** for [Claude Code](https://docs.claude
 
 The total content spans **5,000+ lines** organized into **26 main topics + 15 bonus atomic notes** (Absolute-Beginners pack, 3 Deep Dives, 3-day Tutorial, Cookbook with 40+ recipes, Cost Management, Security, Use Cases, Tool Comparisons) with CLI examples, config snippets, and real working flows.
 
-> **Claude Code Version:** `2.1.341`
+> **Claude Code Version:** `2.1.346`
 > _The manual references this Claude Code version — some features/flags/commands may change in newer versions._
 
 📕 **Read the full guides:**

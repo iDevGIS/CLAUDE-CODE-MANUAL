@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.341         │
+│ Welcome to Claude Code v2.1.346         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -865,6 +865,14 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (uni
 - **`--allow-account-switch`** — `claude -p` จะหยุดก่อนทำ session ของบัญชีหรือ API key อื่นต่อ (ทยอยเปิดใช้) · ใส่ `--allow-account-switch` หรือ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` เพื่อให้ทำต่อได้
 - **`--callback-port` สำหรับ MCP sign-in** — MCP sign-in เลือก local port ด้วยวิธีใหม่ · ถ้า provider รับ port เดียว ให้กำหนดด้วย `--callback-port`
 
+### 🆕 ใหม่ใน v2.1.345
+
+- **`claude login` / `claude logout` ชี้ไปที่ `claude auth login` / `claude auth logout`** — แทนที่จะเปิด session
+
+### 🆕 ใหม่ใน v2.1.346
+
+- **`claude -p` จบด้วย exit status 1 เมื่อ skill หรือ custom command สร้าง prompt ไม่ได้** — เช่นเมื่อ shell command ของมันล้มเหลว · เดิม output แบบ text/JSON จบด้วย 0
+
 ---
 
 ### 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1196,7 +1204,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.341
+- run: npm install -g @anthropic-ai/claude-code@2.1.346
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1574,6 +1582,9 @@ claude -p "..."              # ถามเร็ว ๆ
 - **แถวใหม่ใน `/status` สำหรับองค์กรที่จัดการผ่าน Enterprise Admin Console** — AWS profile ที่องค์กรเลือก และความสัมพันธ์ระหว่างการ sign in ขององค์กรกับ `ANTHROPIC_BASE_URL` ของเราเอง
 - **`/model` ไม่แสดง model ที่ปลดระวางแล้ว** — ยกเว้นตัวที่กำลังใช้อยู่
 - **sign in ผ่าน `/login` สำหรับ Amazon Bedrock proxy** — sign in ผ่าน identity provider ในองค์กร Enterprise Admin Console เมื่อ admin ลงทะเบียน address `/gateway-sign-in/callback` แล้ว
+
+### 🆕 ใหม่ใน v2.1.345
+- **`/release-notes` เปลี่ยนชื่อเป็น `/changelog`** — แสดงของใหม่ตั้งแต่อัปเดตครั้งล่าสุดและค้นหาได้ · ชื่อเดิมยังใช้ได้
 
 ---
 
@@ -2108,6 +2119,22 @@ Skill(commit)                    # Skill เฉพาะ
 - **auto mode บอกให้ Claude หยุดเฉพาะโปรแกรมที่ตัวเองเริ่ม** — เว้นแต่คุณจะสั่งให้หยุดตัวอื่น
 - **Windows: Bash ถามก่อนเขียน ย้าย หรือลบ shortcut (`.lnk`) และไฟล์ระบบ**
 
+### 🆕 ใหม่ใน v2.1.345
+
+- **`permissions.webFetchAllowRulesSkipAsk` (managed)** — Claude ดึงเว็บไซต์ที่คุณอนุญาตไว้ได้โดยไม่ถาม แม้มี rule ที่ให้ถามสำหรับเว็บอื่นทั้งหมด
+- **`sandbox.allowManagedExcludedCommandsOnly` (managed)** — ให้เฉพาะ admin เท่านั้นที่ยกเว้นคำสั่งออกจาก sandbox ได้
+- **auto mode ไม่รับการอนุมัติจาก hook ของ skill, command และ agent** — hook ใน settings และ plugin ของคุณยังอนุมัติได้
+- **auto mode ตรวจคำสั่ง Bash ใน sandbox เหมือนคำสั่งอื่น** — `sandbox.autoAllowBashIfSandboxed` ไม่อนุมัติให้อีกต่อไป และ ask rule ที่ครอบ `Bash` ทั้งหมดจะถามคำสั่งเหล่านี้ด้วย
+- **sandbox runtime จาก PATH ของคุณ** — sandbox จะหา `@anthropic-ai/sandbox-runtime` บน PATH · ถ้า Java tool ใช้เครือข่ายไม่ได้ ให้ติดตั้งใหม่ด้วย `--prefix ~/.npm-global`
+- **ค่า managed `sandbox` ที่ไม่ถูกต้องไม่ถูกเมินอีกต่อไป (breaking ตั้งแต่ 2.1.283)** — อาจจำกัดคำสั่งหรือทำให้เปิดไม่ขึ้น · `claude doctor` แสดงค่าแบบนี้ส่วนใหญ่
+
+### 🆕 ใหม่ใน v2.1.346
+
+- **`sandbox.allowNewRepositories` (macOS)** — เมื่อเปิด คำสั่งใน sandbox จะ clone หรือสร้าง git repository ภายในโปรเจกต์ได้
+- **auto mode ตรวจการแก้ script ที่ hook `PreToolUse` และ `PermissionRequest` ของคุณรันด้วย**
+- **โปรแกรม Claude Code เองเป็น read-only ใน sandbox (macOS และ Linux)** — ถ้าโปรเจกต์ติดตั้ง Claude Code หรือ Agent SDK ให้รัน `npm ci` หรืออัปเดต package นั้นนอก sandbox
+- **Linux: sandbox เรียก `bwrap` และ `socat` ของระบบ (breaking)** — แม้มีตัวอื่นมาก่อนบน `PATH` · managed `sandbox.bwrapPath` และ `sandbox.socatPath` ใช้เลือกตัวอื่น
+
 ---
 
 ## 6. การตั้งค่า (Configuration)
@@ -2592,6 +2619,22 @@ Skill(commit)                    # Skill เฉพาะ
 
 - **setting `customHeadersHelper`** — คำสั่งที่เพิ่ม HTTP header ให้ model request สำหรับ gateway ที่ต้องใช้ token อายุสั้น
 - **ปิด auto mode ใน managed settings มีผลกับ session ที่รันอยู่ด้วย** — ไม่นานหลังจาก session นั้นเข้า auto mode ครั้งถัดไป
+
+### 🆕 ใหม่ใน v2.1.345
+
+- **fast mode ใช้ usage credit** — ผู้ใช้แบบ subscription จะเห็นข้อความแจ้งตอนเปิดโปรแกรมเมื่อ fast mode เปิดอยู่ และใน `/fast`
+- **สลับโมเดลอัตโนมัติเมื่อข้อความถูก flag ว่าเป็น cryptanalysis** — Fable 5.2 สลับไป Fable 5.1 และ Opus 5.5 สลับไป Opus 5
+- **sign in แบบ Workforce Identity (Vertex AI) และ Microsoft Entra ID (Foundry) ใน `/login`** — สำหรับองค์กรที่จัดการใน Enterprise Admin Console ของ Anthropic · ใช้แทน gcloud หรือ az · admin ต้องลงทะเบียน redirect address ที่ลงท้ายด้วย `/gateway-sign-in/callback` กับ identity provider ก่อนให้คนอัปเดต
+- **`/model` บน Bedrock และ Vertex แสดง version ที่เก่ากว่าตัวที่ pin ไว้ด้วย setting เช่น `ANTHROPIC_DEFAULT_OPUS_MODEL` ด้วย** — ใช้ `modelPicker` เพื่อกำหนดรายการเอง
+- **คำเตือนบน Bedrock และ Vertex** — เมื่อ region setting ไม่เข้ากับโมเดล หรือเมื่อ model setting บางตัวมี `[1m]` แต่บางตัวไม่มี
+- **OpenTelemetry** — `canonical_model` เรียกชื่อโมเดลแบบเดียวกันทุก provider · cost และขนาด context window ของแต่ละ request · event สำหรับ plugin ที่โหลดไม่ขึ้น
+- **macOS managed preferences profile** — `cleanupPeriodDays` และ `desktopSessionCleanupPeriodDays` ที่อยู่ใต้ `Settings` ถูกเมินอีกครั้งเหมือนก่อน 2.1.341 · ให้ตั้งนอก `Settings`
+
+### 🆕 ใหม่ใน v2.1.346
+
+- **`OTEL_LOG_SYSTEM_PROMPTS`** — ใส่ custom และ appended system prompt ลงใน OpenTelemetry trace span ของ terminal และ SDK session · ปิดอยู่ตาม default (ดูบท 23 Environment Variables)
+- **span ของ OpenTelemetry มี `error.type`, request setting และชื่อ tool** — turn ที่ล้มเหลวมีสถานะ error แล้ว ให้เช็ก dashboard และ alert ที่นับค่านี้ · `OTEL_LOG_TOOL_DETAILS` ใส่ชื่อ tool ที่เสนอให้โมเดลลง trace span ด้วย
+- **`cc_entrypoint` ใน `metadata.user_id`** — ชื่อแอป Claude Code ที่ใช้อยู่ ใน request ที่ผ่าน LLM gateway · `CLAUDE_CODE_ATTRIBUTION_HEADER=0` ตัดออก
 
 ---
 
@@ -3106,6 +3149,11 @@ claude --mcp-config ./mcp.json
 - **`--callback-port` สำหรับ MCP sign-in** — MCP sign-in เลือก local port ด้วยวิธีใหม่ · ถ้า provider รับ port เดียว ให้กำหนดด้วย `--callback-port`
 - **claude.ai connector ที่องค์กรจำกัดไว้จะถามก่อนใช้ทุกครั้ง** — สำหรับ tool ที่ไม่มี setting ของตัวเอง
 
+### 🆕 ใหม่ใน v2.1.346
+
+- **`claude mcp get` ซ่อนค่า header และ environment ที่เป็นความลับ** — เช่น token ใน `Authorization` · script ที่อ่านค่าเหล่านี้จะได้ `[REDACTED]`
+- **ผลลัพธ์ของ background MCP tool ที่เกิน 50,000 ตัวอักษรถูกบันทึกลงไฟล์** — เพื่อใช้ context น้อยลง · tool ขยายเพดานได้ด้วย `anthropic/maxResultSizeChars`
+
 ---
 
 ## 10. Hooks (ระบบ Event Handler)
@@ -3402,6 +3450,14 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 ### 🆕 ใหม่ใน v2.1.341
 
 - **Windows: Bash ปฏิเสธคำสั่งส่วนใหญ่ที่ backslash ถูก `PreToolUse` hook เบิ้ลไว้** — ให้ลบ hook แบบนั้นออก เพราะตั้งแต่ 2.1.340 ไม่จำเป็นแล้ว
+
+### 🆕 ใหม่ใน v2.1.345
+
+- **`model` และ `context_window.context_window_size` ใน input ของ hook** — สำหรับ hook ของ tool, permission และ Stop
+
+### 🆕 ใหม่ใน v2.1.346
+
+- **auto mode ตรวจการแก้ script ที่ hook `PreToolUse` และ `PermissionRequest` ของคุณรันด้วย**
 
 ---
 
@@ -3926,6 +3982,10 @@ subagent สามารถ spawn subagent ของตัวเองได้�
 
 - **model fallback ของ subagent ส่งต่อลงไปด้วย** — agent ที่ไม่ได้ระบุ model และ fork ที่ subagent นั้นเริ่ม จะรันบนโมเดล fallback และ agent ที่พวกมันเริ่มต่อจะใช้ Bedrock region ของมัน
 - **progress summary บน Claude apps gateway** — ใน terminal session ที่ sign in กับ Claude apps gateway จะเขียนจากโน้ตสั้น ๆ แทนทั้งบทสนทนา ใช้ token น้อยลงมาก
+
+### 🆕 ใหม่ใน v2.1.345
+
+- **plan mode ให้ Claude ตัดสินใจเรื่อง Explore และ Plan agent เอง** — Claude เลือกเองว่าจะใช้หรือไม่ และจะแนะนำ plan mode เฉพาะเมื่อยังไม่ชัดว่าควรใช้แนวทางไหน
 
 ---
 
@@ -4728,6 +4788,11 @@ claude --plugin-dir ./my-plugin
 
 - **การแก้ listing ของ marketplace จาก third-party** — ส่วนใหญ่จะมาถึงคุณเมื่อมี plugin version ใหม่หรือติดตั้งใหม่เท่านั้น
 
+### 🆕 ใหม่ใน v2.1.346
+
+- **คำเตือนเมื่อ option หรือ secret ที่ plugin บันทึกไว้อาจยังไม่ถูกลบ** — จาก `claude plugin uninstall` และ `/plugin` พร้อมบอกว่าควรทำอะไรต่อ
+- **`claude plugin validate` รายงานไฟล์ในโฟลเดอร์ `bin/` ของ plugin เป็น note ไม่ใช่ warning** — `--strict` จึงไม่ fail เพราะไฟล์เหล่านี้อีก
+
 ---
 
 ## 19. Session Management
@@ -5180,6 +5245,8 @@ your-project/
 | `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | หยุดไม่ให้ Claude Code ตั้งชื่อ terminal title · เมื่อตั้ง `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` ไว้ title แต่ละครั้งจะใช้ model request *(v2.1.337)* |
 | `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` | ตั้งเป็น `1` เพื่อปิด dialog "This session belongs to another account" · ทำให้ `claude -p` ทำ session ของบัญชีหรือ API key อื่นต่อได้ด้วย *(v2.1.339)* |
 | `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | host ของ token service ของคุณเอง กรณี Vertex request ถูกปฏิเสธเมื่อ credential file อ้างถึง service นั้น *(v2.1.341)* |
+| `OTEL_LOG_SYSTEM_PROMPTS` | ใส่ custom และ appended system prompt ลงใน OpenTelemetry trace span ของ terminal และ SDK session · ปิดอยู่ตาม default (ดูบท 06 Configuration) *(v2.1.346)* |
+| `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | ตั้ง `0` เพื่อไม่ให้แสดงการเขียนไฟล์ยาวแบบทยอยขณะเขียน บน Bedrock ใน AWS GovCloud (เมื่อ `ANTHROPIC_BEDROCK_BASE_URL` อ้างถึง host นั้น) *(v2.1.346)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |
@@ -6538,7 +6605,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.341`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.346`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 
