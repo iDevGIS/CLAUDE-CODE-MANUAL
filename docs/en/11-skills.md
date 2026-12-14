@@ -260,6 +260,11 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 
 - **Frontmatter over 64 KB is not loaded** — skills, commands and agents from a project or plugin whose frontmatter is over 64 KB do not load; `/status` names the file.
 
+### New in v2.1.347
+
+- **`$N` is now one digit** — so prices such as `$20` in skills and commands are no longer overwritten by arguments; use `$ARGUMENTS[10]` for later ones.
+- **A `$N` written after one or two capitals stays as written** — such as `ID$1`; use `$ARGUMENTS[1]` instead.
+
 ---
 
 ---

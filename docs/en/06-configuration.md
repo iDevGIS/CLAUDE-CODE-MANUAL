@@ -526,6 +526,18 @@ Set the `model` key to any of these (newest → cheapest):
 - **OpenTelemetry spans carry `error.type`, request settings and tool names** — failed turns now have the status error, so check dashboards and alerts that count it; `OTEL_LOG_TOOL_DETAILS` also puts the names of the tools offered to the model on trace spans.
 - **`cc_entrypoint` in `metadata.user_id`** — the name of the Claude Code app in use, in requests through an LLM gateway; `CLAUDE_CODE_ATTRIBUTION_HEADER=0` leaves it out.
 
+### New in v2.1.347
+
+- **Company sign-in through device management** — set `inferenceIdpOidc` and `ANTHROPIC_BASE_URL` in managed settings, and people sign in through your identity provider with no `apiKeyHelper` script.
+- **`CLAUDE_CONFIG_DIR` stops loading `~/.claude` instructions (breaking)** — when it's set. To keep them, add `@~/.claude/CLAUDE.md` to its `CLAUDE.md` and link its `rules` to `~/.claude/rules`.
+- **TLS refuses trusted root and intermediate certificates that aren't marked as a certificate authority (breaking)** — or that are limited to another use. Reissue them and remove old copies.
+- **OpenTelemetry** — exports over HTTP retry when the collector can't be reached, and endpoints support IPv6 addresses and `user:password@`. On `claude_code.llm_request` spans, `gen_ai.request.model` drops the `[1m]` tag, and `gen_ai.response.id` is now the message ID, absent on failed requests.
+- **One more beta header on Bedrock, Google Cloud and Claude apps gateway requests** — if a proxy refuses it, let it through, or drop them all with `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`.
+- **The wait for a first response ends at 5 minutes** — on custom base URLs, gateways, Bedrock, Vertex and Foundry (instead of 5 to 6). To wait longer, raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS`.
+- **Recovery from unexplained 400 errors behind gateways and on Bedrock, Vertex and Foundry** — Claude Code retries once, then turns off optional API features until `/clear`.
+- **`/effort` and `ultrathink` on Bedrock, Google Cloud and the Claude apps gateway** — with newer models, changing effort keeps the prompt cache, and `ultrathink` runs its turn at xhigh.
+- **Gateway hint headers** — teammates in tmux or iTerm2 panes now send `x-claude-code-request-class: subagent` instead of `main`.
+
 ---
 
 ---

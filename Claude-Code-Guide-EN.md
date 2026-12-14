@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.346         │
+│ Welcome to Claude Code v2.1.347         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.346
+- run: npm install -g @anthropic-ai/claude-code@2.1.347
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1243,6 +1243,14 @@ claude -p "..."              # quick question
 --output-format json         # easy for scripts to parse
 --allowedTools "..."         # restrict tools
 ```
+
+### New in v2.1.347
+
+- **`claude --desktop` for API key and Console accounts** — `/desktop` and `claude --desktop` now work for people signed in with an API key or a Console account; `/desktop` asks before it copies your session to Claude Desktop.
+- **`claude auth status` shows when an Enterprise Admin Console sign-in expires** — in the last 7 days before it expires, a warning also shows at startup and on stderr in `claude -p`.
+- **`claude auth logout` asks MCP servers to revoke recently used logins** — where possible (some servers also sign you out on your other computers); it warns and names the MCP server logins that could not be revoked. `/logout` does the same.
+- **`--rewind-files` exits with status 1 when nothing was restored** — when a file has no usable backup and that left nothing restored.
+- **Prompt before a conversation continues on a different account or organization in VS Code and background sessions** — than the one it started on (rolling out).
 
 ---
 
@@ -1591,6 +1599,15 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 
 ### New in v2.1.345
 - **`/release-notes` is now `/changelog`** — shows what's new since your last update and can be searched; the old name still works.
+
+### New in v2.1.347
+
+- **`/eval-builder` (beta on paid Claude plans)** — tests `/code-review` on your past pull requests, so you can see if a `REVIEW.md` change helps.
+- **`/desktop` for API key and Console accounts** — also `claude --desktop`; `/desktop` asks before it copies your session to Claude Desktop.
+- **`/remote-control <message>` turns Remote Control on and sends the message to Claude** — to name the session, use `/rename`. `/remote-control off` now turns it off.
+- **`/code-review` with no target reviews only the current branch of a Graphite or git-town stack** — for all of it: `/code-review origin/main...HEAD plus uncommitted changes`.
+- **`/code-review` findings are labeled** — ones about security or your `REVIEW.md` carry a label, and "Important" is gone, because any finding with no label is important.
+- **`/logout` asks MCP servers to revoke recently used logins** — where possible; it names the MCP server logins that could not be revoked.
 
 ---
 
@@ -2141,6 +2158,14 @@ Skill(commit)                    # Specific skill
 - **Claude Code's own program is read-only in the sandbox (macOS and Linux)** — if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox.
 - **Linux: the sandbox starts your system's `bwrap` and `socat` (breaking)** — even if others come first on `PATH`; managed `sandbox.bwrapPath` and `sandbox.socatPath` pick others.
 
+### New in v2.1.347
+
+- **Prompt to allow an action that auto mode blocked** — shown when Claude stops without it. For a command in the terminal, press `ctrl+x y` to always allow it or `ctrl+x o` to allow it once.
+- **Check that refuses to `rm` your home folder, the whole disk or a top-level system folder (macOS, Linux and WSL)** — even in a script; not on self-hosted runners or with a temporary config folder. Claude's `PATH` changed for this check: if Bazel 8 or earlier rebuilds as you and Claude take turns, set `--action_env=PATH=<your PATH>` and `--host_action_env=PATH=<your PATH>` in its config.
+- **Bash allow rules no longer cover commands that `xargs` runs (breaking)** — rules such as `Bash(rm *)` and `Bash(sed *)` no longer cover those commands under `xargs`: they now ask, or are refused in `claude -p`.
+- **Agent SDK apps and Claude Code GitHub Actions (breaking)** — read-only Bash commands with shell syntax, such as `$` or brackets, now need the app's permission or a `Bash` allow rule.
+- **Plan mode asks you more often before it plans** — where what you want is unclear.
+
 ---
 
 ## 6. Configuration
@@ -2641,6 +2666,18 @@ Skill(commit)                    # Specific skill
 - **`OTEL_LOG_SYSTEM_PROMPTS`** — puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default (see 23. Environment Variables).
 - **OpenTelemetry spans carry `error.type`, request settings and tool names** — failed turns now have the status error, so check dashboards and alerts that count it; `OTEL_LOG_TOOL_DETAILS` also puts the names of the tools offered to the model on trace spans.
 - **`cc_entrypoint` in `metadata.user_id`** — the name of the Claude Code app in use, in requests through an LLM gateway; `CLAUDE_CODE_ATTRIBUTION_HEADER=0` leaves it out.
+
+### New in v2.1.347
+
+- **Company sign-in through device management** — set `inferenceIdpOidc` and `ANTHROPIC_BASE_URL` in managed settings, and people sign in through your identity provider with no `apiKeyHelper` script.
+- **`CLAUDE_CONFIG_DIR` stops loading `~/.claude` instructions (breaking)** — when it's set. To keep them, add `@~/.claude/CLAUDE.md` to its `CLAUDE.md` and link its `rules` to `~/.claude/rules`.
+- **TLS refuses trusted root and intermediate certificates that aren't marked as a certificate authority (breaking)** — or that are limited to another use. Reissue them and remove old copies.
+- **OpenTelemetry** — exports over HTTP retry when the collector can't be reached, and endpoints support IPv6 addresses and `user:password@`. On `claude_code.llm_request` spans, `gen_ai.request.model` drops the `[1m]` tag, and `gen_ai.response.id` is now the message ID, absent on failed requests.
+- **One more beta header on Bedrock, Google Cloud and Claude apps gateway requests** — if a proxy refuses it, let it through, or drop them all with `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`.
+- **The wait for a first response ends at 5 minutes** — on custom base URLs, gateways, Bedrock, Vertex and Foundry (instead of 5 to 6). To wait longer, raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS`.
+- **Recovery from unexplained 400 errors behind gateways and on Bedrock, Vertex and Foundry** — Claude Code retries once, then turns off optional API features until `/clear`.
+- **`/effort` and `ultrathink` on Bedrock, Google Cloud and the Claude apps gateway** — with newer models, changing effort keeps the prompt cache, and `ultrathink` runs its turn at xhigh.
+- **Gateway hint headers** — teammates in tmux or iTerm2 panes now send `x-claude-code-request-class: subagent` instead of `main`.
 
 ---
 
@@ -3160,6 +3197,12 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 
 - **`claude mcp get` hides secret header and environment values** — such as `Authorization` tokens; scripts that read them now get `[REDACTED]`.
 - **Results of background MCP tools over 50,000 characters are saved to a file** — to use less context; a tool can raise this with `anthropic/maxResultSizeChars`.
+
+### New in v2.1.347
+
+- **Skills from MCP servers (beta) on Bedrock, Vertex, Foundry and other clouds** — though not in `claude -p`, if an admin sets `disableDirectMcpSkills` to `false` in managed settings.
+- **MCP tasks in more places** — MCP tasks (long-running tool calls) now work in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off.
+- **Logging out asks MCP servers to revoke recently used logins** — `/logout` and `claude auth logout` do this where possible (some servers also sign you out on your other computers), and warn with the names of the MCP server logins that could not be revoked.
 
 ---
 
@@ -3713,6 +3756,11 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 ### New in v2.1.340
 
 - **Frontmatter over 64 KB is not loaded** — skills, commands and agents from a project or plugin whose frontmatter is over 64 KB do not load; `/status` names the file.
+
+### New in v2.1.347
+
+- **`$N` is now one digit** — so prices such as `$20` in skills and commands are no longer overwritten by arguments; use `$ARGUMENTS[10]` for later ones.
+- **A `$N` written after one or two capitals stays as written** — such as `ID$1`; use `$ARGUMENTS[1]` instead.
 
 ---
 
@@ -4804,6 +4852,11 @@ claude --plugin-dir ./my-plugin
 - **Warning when a plugin's saved options or secrets may not have been deleted** — from `claude plugin uninstall` and `/plugin`, with what to do next.
 - **`claude plugin validate` reports files in a plugin's `bin/` folder as a note, not a warning** — so `--strict` no longer fails on them.
 
+### New in v2.1.347
+
+- **Warning when a plugin's saved options or secrets can't be deleted** — when removing a plugin marketplace or running `claude plugin prune`.
+- **Mods keep routine lines out of the transcript** — such as loads and reloads; failures still show.
+
 ---
 
 ## 19. Session Management
@@ -5258,6 +5311,8 @@ your-project/
 | `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | Host of your own token service, if Vertex requests are refused when your credential file names it. *(v2.1.341)* |
 | `OTEL_LOG_SYSTEM_PROMPTS` | Puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default (see 06. Configuration). *(v2.1.346)* |
 | `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | Set `0` to stop long file writes from being shown as they're made on Bedrock in AWS GovCloud (where `ANTHROPIC_BEDROCK_BASE_URL` names its host). *(v2.1.346)* |
+| `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` | Set `1` to drop all beta headers from Bedrock, Google Cloud and Claude apps gateway requests, if a proxy refuses the one added in this version. *(v2.1.347)* |
+| `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Raise it to wait longer than 5 minutes for a first response on custom base URLs, gateways, Bedrock, Vertex and Foundry. *(v2.1.347)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |
@@ -6619,7 +6674,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.346`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.347`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

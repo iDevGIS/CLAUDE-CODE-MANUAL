@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.346         │
+│ Welcome to Claude Code v2.1.347         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -769,6 +769,14 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 
 - **`claude -p` exits with status 1 when a skill or custom command can't build its prompt** — such as when its shell command fails; with text or JSON output it used to exit 0.
 
+### New in v2.1.347
+
+- **`claude --desktop` for API key and Console accounts** — `/desktop` and `claude --desktop` now work for people signed in with an API key or a Console account; `/desktop` asks before it copies your session to Claude Desktop.
+- **`claude auth status` shows when an Enterprise Admin Console sign-in expires** — in the last 7 days before it expires, a warning also shows at startup and on stderr in `claude -p`.
+- **`claude auth logout` asks MCP servers to revoke recently used logins** — where possible (some servers also sign you out on your other computers); it warns and names the MCP server logins that could not be revoked. `/logout` does the same.
+- **`--rewind-files` exits with status 1 when nothing was restored** — when a file has no usable backup and that left nothing restored.
+- **Prompt before a conversation continues on a different account or organization in VS Code and background sessions** — than the one it started on (rolling out).
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1140,7 +1148,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.346
+- run: npm install -g @anthropic-ai/claude-code@2.1.347
 ```
 
 ---

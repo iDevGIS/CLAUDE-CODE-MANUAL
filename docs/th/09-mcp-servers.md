@@ -304,6 +304,12 @@ claude --mcp-config ./mcp.json
 - **`claude mcp get` ซ่อนค่า header และ environment ที่เป็นความลับ** — เช่น token ใน `Authorization` · script ที่อ่านค่าเหล่านี้จะได้ `[REDACTED]`
 - **ผลลัพธ์ของ background MCP tool ที่เกิน 50,000 ตัวอักษรถูกบันทึกลงไฟล์** — เพื่อใช้ context น้อยลง · tool ขยายเพดานได้ด้วย `anthropic/maxResultSizeChars`
 
+### 🆕 ใหม่ใน v2.1.347
+
+- **skill จาก MCP server (beta) บน Bedrock, Vertex, Foundry และ cloud อื่น** — ยกเว้นใน `claude -p` · ใช้ได้เมื่อ admin ตั้ง `disableDirectMcpSkills` เป็น `false` ใน managed settings
+- **MCP tasks ใช้ได้ในที่มากขึ้น** — MCP tasks (tool call ที่รันนาน) ใช้ได้ใน fork, ใน subagent บน VS Code และ Claude Desktop และในทั้งสองแอปบน Bedrock, Vertex, Foundry · `CLAUDE_CODE_DISABLE_MCP_TASKS=1` ใช้ปิด
+- **logout ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — `/logout` และ `claude auth logout` ทำเท่าที่ทำได้ (บาง server จะ sign out คุณจากเครื่องอื่นด้วย) และเตือนพร้อมชื่อ login ของ MCP server ที่เพิกถอนไม่ได้
+
 ---
 
 ---

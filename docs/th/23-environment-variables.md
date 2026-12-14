@@ -125,6 +125,8 @@ related:
 | `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | host ของ token service ของคุณเอง กรณี Vertex request ถูกปฏิเสธเมื่อ credential file อ้างถึง service นั้น *(v2.1.341)* |
 | `OTEL_LOG_SYSTEM_PROMPTS` | ใส่ custom และ appended system prompt ลงใน OpenTelemetry trace span ของ terminal และ SDK session · ปิดอยู่ตาม default ดู [[06-configuration]] *(v2.1.346)* |
 | `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | ตั้ง `0` เพื่อไม่ให้แสดงการเขียนไฟล์ยาวแบบทยอยขณะเขียน บน Bedrock ใน AWS GovCloud (เมื่อ `ANTHROPIC_BEDROCK_BASE_URL` อ้างถึง host นั้น) *(v2.1.346)* |
+| `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` | ตั้ง `1` เพื่อตัด beta header ทั้งหมดออกจาก request ไป Bedrock, Google Cloud และ Claude apps gateway ถ้า proxy ปฏิเสธ header ที่เพิ่มในเวอร์ชันนี้ *(v2.1.347)* |
+| `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | เพิ่มค่าเพื่อรอ response แรกนานกว่า 5 นาที บน custom base URL, gateway, Bedrock, Vertex และ Foundry *(v2.1.347)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) ดู [[02-cli-commands]] *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |

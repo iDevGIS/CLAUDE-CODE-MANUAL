@@ -361,6 +361,15 @@ related:
 ### 🆕 ใหม่ใน v2.1.345
 - **`/release-notes` เปลี่ยนชื่อเป็น `/changelog`** — แสดงของใหม่ตั้งแต่อัปเดตครั้งล่าสุดและค้นหาได้ · ชื่อเดิมยังใช้ได้
 
+### 🆕 ใหม่ใน v2.1.347
+
+- **`/eval-builder` (beta บน Claude plan แบบเสียเงิน)** — ทดสอบ `/code-review` กับ pull request เก่าของคุณ เพื่อดูว่าการแก้ `REVIEW.md` ช่วยได้ไหม
+- **`/desktop` สำหรับบัญชี API key และ Console** — รวมถึง `claude --desktop` · `/desktop` จะถามก่อน copy session ไป Claude Desktop
+- **`/remote-control <message>` เปิด Remote Control แล้วส่งข้อความนั้นให้ Claude** — ถ้าจะตั้งชื่อ session ให้ใช้ `/rename` · `/remote-control off` ใช้ปิด
+- **`/code-review` แบบไม่ระบุ target จะ review เฉพาะ branch ปัจจุบันของ stack แบบ Graphite หรือ git-town** — ถ้าต้องการทั้งหมด: `/code-review origin/main...HEAD plus uncommitted changes`
+- **finding ของ `/code-review` มี label** — finding เรื่อง security หรือ `REVIEW.md` ของคุณจะมี label กำกับ และ "Important" ถูกเอาออก เพราะ finding ที่ไม่มี label ถือว่าสำคัญทั้งหมด
+- **`/logout` ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — เท่าที่ทำได้ · บอกชื่อ login ของ MCP server ที่เพิกถอนไม่ได้
+
 ---
 
 ---

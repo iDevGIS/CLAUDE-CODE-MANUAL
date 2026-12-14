@@ -405,6 +405,14 @@ Skill(commit)                    # Specific skill
 - **Claude Code's own program is read-only in the sandbox (macOS and Linux)** — if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox.
 - **Linux: the sandbox starts your system's `bwrap` and `socat` (breaking)** — even if others come first on `PATH`; managed `sandbox.bwrapPath` and `sandbox.socatPath` pick others.
 
+### New in v2.1.347
+
+- **Prompt to allow an action that auto mode blocked** — shown when Claude stops without it. For a command in the terminal, press `ctrl+x y` to always allow it or `ctrl+x o` to allow it once.
+- **Check that refuses to `rm` your home folder, the whole disk or a top-level system folder (macOS, Linux and WSL)** — even in a script; not on self-hosted runners or with a temporary config folder. Claude's `PATH` changed for this check: if Bazel 8 or earlier rebuilds as you and Claude take turns, set `--action_env=PATH=<your PATH>` and `--host_action_env=PATH=<your PATH>` in its config.
+- **Bash allow rules no longer cover commands that `xargs` runs (breaking)** — rules such as `Bash(rm *)` and `Bash(sed *)` no longer cover those commands under `xargs`: they now ask, or are refused in `claude -p`.
+- **Agent SDK apps and Claude Code GitHub Actions (breaking)** — read-only Bash commands with shell syntax, such as `$` or brackets, now need the app's permission or a `Bash` allow rule.
+- **Plan mode asks you more often before it plans** — where what you want is unclear.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

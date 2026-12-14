@@ -360,6 +360,15 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 ### New in v2.1.345
 - **`/release-notes` is now `/changelog`** — shows what's new since your last update and can be searched; the old name still works.
 
+### New in v2.1.347
+
+- **`/eval-builder` (beta on paid Claude plans)** — tests `/code-review` on your past pull requests, so you can see if a `REVIEW.md` change helps.
+- **`/desktop` for API key and Console accounts** — also `claude --desktop`; `/desktop` asks before it copies your session to Claude Desktop.
+- **`/remote-control <message>` turns Remote Control on and sends the message to Claude** — to name the session, use `/rename`. `/remote-control off` now turns it off.
+- **`/code-review` with no target reviews only the current branch of a Graphite or git-town stack** — for all of it: `/code-review origin/main...HEAD plus uncommitted changes`.
+- **`/code-review` findings are labeled** — ones about security or your `REVIEW.md` carry a label, and "Important" is gone, because any finding with no label is important.
+- **`/logout` asks MCP servers to revoke recently used logins** — where possible; it names the MCP server logins that could not be revoked.
+
 ---
 
 ---

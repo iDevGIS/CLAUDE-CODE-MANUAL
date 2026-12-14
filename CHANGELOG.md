@@ -25,6 +25,30 @@
 
 ---
 
+## [1.125.0] — 2026-12-15
+
+### Compatibility
+- **Claude Code:** `v2.1.347+` (ครอบคลุม delta ของ 2.1.347)
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.347": `claude --desktop` สำหรับบัญชี API key/Console · `claude auth status` แสดงวันหมดอายุ sign-in ของ Enterprise Admin Console (เตือน 7 วันสุดท้าย) · `claude auth logout` ขอให้ MCP server เพิกถอน login · `--rewind-files` จบด้วย exit 1 เมื่อไม่มีอะไรถูกกู้คืน · prompt ก่อนทำบทสนทนาต่อบนบัญชี/องค์กรอื่นใน VS Code และ background session
+- **ch.03 Slash Commands** — section "New in v2.1.347": `/eval-builder` (beta) · `/desktop` สำหรับ API key/Console · `/remote-control <message>` เปิด Remote Control แล้วส่งข้อความ (`/remote-control off` ปิด, ตั้งชื่อด้วย `/rename`) · `/code-review` ไม่ระบุ target review เฉพาะ branch ปัจจุบันของ stack Graphite/git-town · finding มี label (ไม่มี "Important" แล้ว) · `/logout` เพิกถอน MCP login
+- **ch.05 Permissions** — section "New in v2.1.347": prompt ให้อนุญาต action ที่ auto mode บล็อก (`ctrl+x y` / `ctrl+x o`) · ตัวตรวจที่ปฏิเสธการ `rm` โฟลเดอร์ home/ทั้งดิสก์/โฟลเดอร์ระบบ (macOS, Linux, WSL) + หมายเหตุ Bazel `--action_env=PATH` · Bash allow rule ไม่ครอบคลุมคำสั่งที่ `xargs` รัน (breaking) · Agent SDK/GitHub Actions: read-only Bash ที่มี shell syntax ต้องได้ permission (breaking) · plan mode ถามบ่อยขึ้นก่อนวางแผน
+- **ch.06 Configuration** — section "New in v2.1.347": managed `inferenceIdpOidc` (sign-in ผ่าน identity provider ไม่ต้องมี `apiKeyHelper`) · `CLAUDE_CONFIG_DIR` ทำให้ instruction ใน `~/.claude` ไม่โหลด (breaking) · TLS ปฏิเสธ certificate ที่ไม่ได้ระบุเป็น CA (breaking) · OTel HTTP export retry + IPv6/`user:password@` + span `gen_ai.request.model`/`gen_ai.response.id` เปลี่ยน · beta header เพิ่ม 1 ตัว (`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`) · รอ response แรก 5 นาที (`CLAUDE_STREAM_IDLE_TIMEOUT_MS`) · การกู้คืนจาก error 400 · `/effort`/`ultrathink` บน Bedrock/Google Cloud/gateway · gateway hint header ของ teammate เป็น `subagent`
+- **ch.09 MCP** — section "New in v2.1.347": skill จาก MCP server (beta) บน Bedrock/Vertex/Foundry ผ่าน managed `disableDirectMcpSkills` · MCP tasks ใน fork, subagent บน VS Code/Claude Desktop และบน Bedrock/Vertex/Foundry · logout ขอให้ MCP server เพิกถอน login
+- **ch.11 Skills** — section "New in v2.1.347": `$N` เป็นเลขหลักเดียว (ใช้ `$ARGUMENTS[10]` สำหรับลำดับถัดไป) · `$N` หลังตัวพิมพ์ใหญ่ 1–2 ตัว (เช่น `ID$1`) คงไว้ตามที่เขียน
+- **ch.18 Plugins** — section "New in v2.1.347": คำเตือนเมื่อลบ option/secret ของ plugin ไม่ได้ ตอนลบ marketplace หรือรัน `claude plugin prune` · mod ไม่แสดงบรรทัด routine ใน transcript
+- **ch.23 Environment Variables** — 2 แถวใหม่: `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`, `CLAUDE_STREAM_IDLE_TIMEOUT_MS`
+- README / README.EN — แถว What's-new (v2.1.347)
+
+### Changed
+- Version strings `2.1.346` → `2.1.347` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.347` — `/eval-builder`, prompt อนุญาต action ที่ auto mode บล็อก, ตัวตรวจ `rm` โฟลเดอร์สำคัญ, breaking change ของ Bash allow rule กับ `xargs` / `CLAUDE_CONFIG_DIR` / TLS certificate, sign-in องค์กรผ่าน `inferenceIdpOidc`, skill จาก MCP server บน cloud อื่น, `$N` หลักเดียวใน skill และ env var ใหม่ 2 ตัว (ส่วนที่เหลือเป็น bug fix / UI polish / VS Code / web / self-hosted runner)
+
+---
+
 ## [1.124.0] — 2026-12-12
 
 ### Compatibility
@@ -2791,6 +2815,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.125.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.124.0...v1.125.0
 [1.124.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.123.0...v1.124.0
 [1.123.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.122.0...v1.123.0
 [1.122.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.121.0...v1.122.0

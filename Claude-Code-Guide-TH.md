@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.346         │
+│ Welcome to Claude Code v2.1.347         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -1204,7 +1204,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.346
+- run: npm install -g @anthropic-ai/claude-code@2.1.347
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1236,6 +1236,14 @@ claude -p "..."              # ถามเร็ว ๆ
 --output-format json         # script อ่านง่าย
 --allowedTools "..."         # จำกัด tool
 ```
+
+### 🆕 ใหม่ใน v2.1.347
+
+- **`claude --desktop` สำหรับบัญชี API key และ Console** — `/desktop` และ `claude --desktop` ใช้ได้แล้วสำหรับคนที่ sign in ด้วย API key หรือบัญชี Console · `/desktop` จะถามก่อน copy session ไป Claude Desktop
+- **`claude auth status` แสดงวันที่ sign-in ของ Enterprise Admin Console หมดอายุ** — ในช่วง 7 วันสุดท้ายก่อนหมดอายุ จะมีคำเตือนตอน startup และบน stderr ใน `claude -p` ด้วย
+- **`claude auth logout` ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — เท่าที่ทำได้ (บาง server จะ sign out คุณจากเครื่องอื่นด้วย) · มีคำเตือนบอกชื่อ login ของ MCP server ที่เพิกถอนไม่ได้ · `/logout` ทำแบบเดียวกัน
+- **`--rewind-files` จบด้วย exit status 1 เมื่อไม่มีอะไรถูกกู้คืน** — เมื่อไฟล์ไม่มี backup ที่ใช้ได้จนไม่มีอะไรถูกกู้คืนเลย
+- **prompt ก่อนบทสนทนาจะทำต่อบนบัญชีหรือองค์กรอื่นใน VS Code และ background session** — คนละบัญชี/องค์กรกับตอนเริ่ม (ทยอยเปิดใช้)
 
 ---
 
@@ -1585,6 +1593,15 @@ claude -p "..."              # ถามเร็ว ๆ
 
 ### 🆕 ใหม่ใน v2.1.345
 - **`/release-notes` เปลี่ยนชื่อเป็น `/changelog`** — แสดงของใหม่ตั้งแต่อัปเดตครั้งล่าสุดและค้นหาได้ · ชื่อเดิมยังใช้ได้
+
+### 🆕 ใหม่ใน v2.1.347
+
+- **`/eval-builder` (beta บน Claude plan แบบเสียเงิน)** — ทดสอบ `/code-review` กับ pull request เก่าของคุณ เพื่อดูว่าการแก้ `REVIEW.md` ช่วยได้ไหม
+- **`/desktop` สำหรับบัญชี API key และ Console** — รวมถึง `claude --desktop` · `/desktop` จะถามก่อน copy session ไป Claude Desktop
+- **`/remote-control <message>` เปิด Remote Control แล้วส่งข้อความนั้นให้ Claude** — ถ้าจะตั้งชื่อ session ให้ใช้ `/rename` · `/remote-control off` ใช้ปิด
+- **`/code-review` แบบไม่ระบุ target จะ review เฉพาะ branch ปัจจุบันของ stack แบบ Graphite หรือ git-town** — ถ้าต้องการทั้งหมด: `/code-review origin/main...HEAD plus uncommitted changes`
+- **finding ของ `/code-review` มี label** — finding เรื่อง security หรือ `REVIEW.md` ของคุณจะมี label กำกับ และ "Important" ถูกเอาออก เพราะ finding ที่ไม่มี label ถือว่าสำคัญทั้งหมด
+- **`/logout` ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — เท่าที่ทำได้ · บอกชื่อ login ของ MCP server ที่เพิกถอนไม่ได้
 
 ---
 
@@ -2135,6 +2152,14 @@ Skill(commit)                    # Skill เฉพาะ
 - **โปรแกรม Claude Code เองเป็น read-only ใน sandbox (macOS และ Linux)** — ถ้าโปรเจกต์ติดตั้ง Claude Code หรือ Agent SDK ให้รัน `npm ci` หรืออัปเดต package นั้นนอก sandbox
 - **Linux: sandbox เรียก `bwrap` และ `socat` ของระบบ (breaking)** — แม้มีตัวอื่นมาก่อนบน `PATH` · managed `sandbox.bwrapPath` และ `sandbox.socatPath` ใช้เลือกตัวอื่น
 
+### 🆕 ใหม่ใน v2.1.347
+
+- **prompt ให้อนุญาต action ที่ auto mode บล็อก** — แสดงเมื่อ Claude หยุดโดยไม่ได้ทำ action นั้น · สำหรับคำสั่งใน terminal กด `ctrl+x y` เพื่ออนุญาตตลอด หรือ `ctrl+x o` เพื่ออนุญาตครั้งเดียว
+- **ตัวตรวจที่ปฏิเสธการ `rm` โฟลเดอร์ home, ทั้งดิสก์ หรือโฟลเดอร์ระบบระดับบนสุด (macOS, Linux และ WSL)** — แม้อยู่ใน script · ไม่ทำงานบน self-hosted runner หรือเมื่อใช้ config folder ชั่วคราว · `PATH` ของ Claude เปลี่ยนเพื่อตัวตรวจนี้: ถ้า Bazel 8 หรือเก่ากว่า rebuild ทุกครั้งที่คุณกับ Claude สลับกันรัน ให้ตั้ง `--action_env=PATH=<your PATH>` และ `--host_action_env=PATH=<your PATH>` ใน config ของมัน
+- **Bash allow rule ไม่ครอบคลุมคำสั่งที่ `xargs` รันแล้ว (breaking)** — rule อย่าง `Bash(rm *)` และ `Bash(sed *)` ไม่ครอบคลุมคำสั่งเหล่านั้นเมื่อรันผ่าน `xargs`: จะถามก่อน หรือถูกปฏิเสธใน `claude -p`
+- **แอป Agent SDK และ Claude Code GitHub Actions (breaking)** — คำสั่ง Bash แบบ read-only ที่มี shell syntax เช่น `$` หรือวงเล็บ ต้องได้ permission จากแอป หรือมี `Bash` allow rule
+- **plan mode ถามคุณบ่อยขึ้นก่อนวางแผน** — ในกรณีที่สิ่งที่คุณต้องการยังไม่ชัดเจน
+
 ---
 
 ## 6. การตั้งค่า (Configuration)
@@ -2635,6 +2660,18 @@ Skill(commit)                    # Skill เฉพาะ
 - **`OTEL_LOG_SYSTEM_PROMPTS`** — ใส่ custom และ appended system prompt ลงใน OpenTelemetry trace span ของ terminal และ SDK session · ปิดอยู่ตาม default (ดูบท 23 Environment Variables)
 - **span ของ OpenTelemetry มี `error.type`, request setting และชื่อ tool** — turn ที่ล้มเหลวมีสถานะ error แล้ว ให้เช็ก dashboard และ alert ที่นับค่านี้ · `OTEL_LOG_TOOL_DETAILS` ใส่ชื่อ tool ที่เสนอให้โมเดลลง trace span ด้วย
 - **`cc_entrypoint` ใน `metadata.user_id`** — ชื่อแอป Claude Code ที่ใช้อยู่ ใน request ที่ผ่าน LLM gateway · `CLAUDE_CODE_ATTRIBUTION_HEADER=0` ตัดออก
+
+### 🆕 ใหม่ใน v2.1.347
+
+- **sign-in ขององค์กรผ่าน device management** — ตั้ง `inferenceIdpOidc` และ `ANTHROPIC_BASE_URL` ใน managed settings แล้วผู้ใช้ sign in ผ่าน identity provider ขององค์กรได้โดยไม่ต้องมี script `apiKeyHelper`
+- **`CLAUDE_CONFIG_DIR` ทำให้ instruction ใน `~/.claude` ไม่ถูกโหลด (breaking)** — เมื่อตั้งค่านี้ · ถ้าจะคงไว้ ให้เพิ่ม `@~/.claude/CLAUDE.md` ใน `CLAUDE.md` ของโฟลเดอร์นั้น และ link `rules` ของมันไปที่ `~/.claude/rules`
+- **TLS ปฏิเสธ trusted root และ intermediate certificate ที่ไม่ได้ระบุว่าเป็น certificate authority (breaking)** — หรือที่ถูกจำกัดไว้ใช้งานอย่างอื่น · ให้ออกใบใหม่และลบสำเนาเก่า
+- **OpenTelemetry** — export ผ่าน HTTP จะ retry เมื่อติดต่อ collector ไม่ได้ และ endpoint รองรับ IPv6 address กับ `user:password@` · ใน span `claude_code.llm_request` ค่า `gen_ai.request.model` ไม่มี tag `[1m]` แล้ว และ `gen_ai.response.id` เป็น message ID (ไม่มีใน request ที่ล้มเหลว)
+- **request ไป Bedrock, Google Cloud และ Claude apps gateway มี beta header เพิ่มอีก 1 ตัว** — ถ้า proxy ปฏิเสธ ให้ปล่อยผ่าน หรือตัดทั้งหมดด้วย `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`
+- **การรอ response แรกจบที่ 5 นาที** — บน custom base URL, gateway, Bedrock, Vertex และ Foundry (เดิม 5 ถึง 6 นาที) · ถ้าจะรอนานกว่านั้นให้เพิ่มค่า `CLAUDE_STREAM_IDLE_TIMEOUT_MS`
+- **การกู้คืนจาก error 400 ที่ไม่ทราบสาเหตุ หลัง gateway และบน Bedrock, Vertex, Foundry** — Claude Code retry 1 ครั้ง แล้วปิด API feature ที่เป็น optional จนกว่าจะ `/clear`
+- **`/effort` และ `ultrathink` บน Bedrock, Google Cloud และ Claude apps gateway** — กับโมเดลรุ่นใหม่ การเปลี่ยน effort ไม่ทำให้ prompt cache หาย และ `ultrathink` รัน turn นั้นที่ xhigh
+- **gateway hint header** — teammate ใน pane ของ tmux หรือ iTerm2 ส่ง `x-claude-code-request-class: subagent` แทน `main`
 
 ---
 
@@ -3153,6 +3190,12 @@ claude --mcp-config ./mcp.json
 
 - **`claude mcp get` ซ่อนค่า header และ environment ที่เป็นความลับ** — เช่น token ใน `Authorization` · script ที่อ่านค่าเหล่านี้จะได้ `[REDACTED]`
 - **ผลลัพธ์ของ background MCP tool ที่เกิน 50,000 ตัวอักษรถูกบันทึกลงไฟล์** — เพื่อใช้ context น้อยลง · tool ขยายเพดานได้ด้วย `anthropic/maxResultSizeChars`
+
+### 🆕 ใหม่ใน v2.1.347
+
+- **skill จาก MCP server (beta) บน Bedrock, Vertex, Foundry และ cloud อื่น** — ยกเว้นใน `claude -p` · ใช้ได้เมื่อ admin ตั้ง `disableDirectMcpSkills` เป็น `false` ใน managed settings
+- **MCP tasks ใช้ได้ในที่มากขึ้น** — MCP tasks (tool call ที่รันนาน) ใช้ได้ใน fork, ใน subagent บน VS Code และ Claude Desktop และในทั้งสองแอปบน Bedrock, Vertex, Foundry · `CLAUDE_CODE_DISABLE_MCP_TASKS=1` ใช้ปิด
+- **logout ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — `/logout` และ `claude auth logout` ทำเท่าที่ทำได้ (บาง server จะ sign out คุณจากเครื่องอื่นด้วย) และเตือนพร้อมชื่อ login ของ MCP server ที่เพิกถอนไม่ได้
 
 ---
 
@@ -3706,6 +3749,11 @@ my-skill/
 ### 🆕 ใหม่ใน v2.1.340
 
 - **frontmatter เกิน 64 KB จะไม่ถูกโหลด** — skill, command และ agent จาก project หรือ plugin ที่ frontmatter เกิน 64 KB จะไม่โหลด · `/status` บอกชื่อไฟล์
+
+### 🆕 ใหม่ใน v2.1.347
+
+- **`$N` เป็นเลขหลักเดียวแล้ว** — ราคาอย่าง `$20` ใน skill และ command จึงไม่ถูก argument เขียนทับอีก · argument ลำดับถัดไปให้ใช้ `$ARGUMENTS[10]`
+- **`$N` ที่เขียนต่อจากตัวพิมพ์ใหญ่ 1–2 ตัวจะคงไว้ตามที่เขียน** — เช่น `ID$1` · ให้ใช้ `$ARGUMENTS[1]` แทน
 
 ---
 
@@ -4793,6 +4841,11 @@ claude --plugin-dir ./my-plugin
 - **คำเตือนเมื่อ option หรือ secret ที่ plugin บันทึกไว้อาจยังไม่ถูกลบ** — จาก `claude plugin uninstall` และ `/plugin` พร้อมบอกว่าควรทำอะไรต่อ
 - **`claude plugin validate` รายงานไฟล์ในโฟลเดอร์ `bin/` ของ plugin เป็น note ไม่ใช่ warning** — `--strict` จึงไม่ fail เพราะไฟล์เหล่านี้อีก
 
+### 🆕 ใหม่ใน v2.1.347
+
+- **คำเตือนเมื่อลบ option หรือ secret ที่ plugin บันทึกไว้ไม่ได้** — ตอนลบ plugin marketplace หรือรัน `claude plugin prune`
+- **mod ไม่แสดงบรรทัด routine ใน transcript** — เช่น load และ reload · ความล้มเหลวยังแสดงอยู่
+
 ---
 
 ## 19. Session Management
@@ -5247,6 +5300,8 @@ your-project/
 | `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` | host ของ token service ของคุณเอง กรณี Vertex request ถูกปฏิเสธเมื่อ credential file อ้างถึง service นั้น *(v2.1.341)* |
 | `OTEL_LOG_SYSTEM_PROMPTS` | ใส่ custom และ appended system prompt ลงใน OpenTelemetry trace span ของ terminal และ SDK session · ปิดอยู่ตาม default (ดูบท 06 Configuration) *(v2.1.346)* |
 | `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | ตั้ง `0` เพื่อไม่ให้แสดงการเขียนไฟล์ยาวแบบทยอยขณะเขียน บน Bedrock ใน AWS GovCloud (เมื่อ `ANTHROPIC_BEDROCK_BASE_URL` อ้างถึง host นั้น) *(v2.1.346)* |
+| `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` | ตั้ง `1` เพื่อตัด beta header ทั้งหมดออกจาก request ไป Bedrock, Google Cloud และ Claude apps gateway ถ้า proxy ปฏิเสธ header ที่เพิ่มในเวอร์ชันนี้ *(v2.1.347)* |
+| `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | เพิ่มค่าเพื่อรอ response แรกนานกว่า 5 นาที บน custom base URL, gateway, Bedrock, Vertex และ Foundry *(v2.1.347)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |
@@ -6605,7 +6660,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.346`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.347`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

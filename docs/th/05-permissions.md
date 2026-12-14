@@ -434,6 +434,14 @@ Skill(commit)                    # Skill เฉพาะ
 - **โปรแกรม Claude Code เองเป็น read-only ใน sandbox (macOS และ Linux)** — ถ้าโปรเจกต์ติดตั้ง Claude Code หรือ Agent SDK ให้รัน `npm ci` หรืออัปเดต package นั้นนอก sandbox
 - **Linux: sandbox เรียก `bwrap` และ `socat` ของระบบ (breaking)** — แม้มีตัวอื่นมาก่อนบน `PATH` · managed `sandbox.bwrapPath` และ `sandbox.socatPath` ใช้เลือกตัวอื่น
 
+### 🆕 ใหม่ใน v2.1.347
+
+- **prompt ให้อนุญาต action ที่ auto mode บล็อก** — แสดงเมื่อ Claude หยุดโดยไม่ได้ทำ action นั้น · สำหรับคำสั่งใน terminal กด `ctrl+x y` เพื่ออนุญาตตลอด หรือ `ctrl+x o` เพื่ออนุญาตครั้งเดียว
+- **ตัวตรวจที่ปฏิเสธการ `rm` โฟลเดอร์ home, ทั้งดิสก์ หรือโฟลเดอร์ระบบระดับบนสุด (macOS, Linux และ WSL)** — แม้อยู่ใน script · ไม่ทำงานบน self-hosted runner หรือเมื่อใช้ config folder ชั่วคราว · `PATH` ของ Claude เปลี่ยนเพื่อตัวตรวจนี้: ถ้า Bazel 8 หรือเก่ากว่า rebuild ทุกครั้งที่คุณกับ Claude สลับกันรัน ให้ตั้ง `--action_env=PATH=<your PATH>` และ `--host_action_env=PATH=<your PATH>` ใน config ของมัน
+- **Bash allow rule ไม่ครอบคลุมคำสั่งที่ `xargs` รันแล้ว (breaking)** — rule อย่าง `Bash(rm *)` และ `Bash(sed *)` ไม่ครอบคลุมคำสั่งเหล่านั้นเมื่อรันผ่าน `xargs`: จะถามก่อน หรือถูกปฏิเสธใน `claude -p`
+- **แอป Agent SDK และ Claude Code GitHub Actions (breaking)** — คำสั่ง Bash แบบ read-only ที่มี shell syntax เช่น `$` หรือวงเล็บ ต้องได้ permission จากแอป หรือมี `Bash` allow rule
+- **plan mode ถามคุณบ่อยขึ้นก่อนวางแผน** — ในกรณีที่สิ่งที่คุณต้องการยังไม่ชัดเจน
+
 ---
 
 ---

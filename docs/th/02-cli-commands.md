@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.346         │
+│ Welcome to Claude Code v2.1.347         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -769,6 +769,14 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 
 - **`claude -p` จบด้วย exit status 1 เมื่อ skill หรือ custom command สร้าง prompt ไม่ได้** — เช่นเมื่อ shell command ของมันล้มเหลว · เดิม output แบบ text/JSON จบด้วย 0
 
+### 🆕 ใหม่ใน v2.1.347
+
+- **`claude --desktop` สำหรับบัญชี API key และ Console** — `/desktop` และ `claude --desktop` ใช้ได้แล้วสำหรับคนที่ sign in ด้วย API key หรือบัญชี Console · `/desktop` จะถามก่อน copy session ไป Claude Desktop
+- **`claude auth status` แสดงวันที่ sign-in ของ Enterprise Admin Console หมดอายุ** — ในช่วง 7 วันสุดท้ายก่อนหมดอายุ จะมีคำเตือนตอน startup และบน stderr ใน `claude -p` ด้วย
+- **`claude auth logout` ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — เท่าที่ทำได้ (บาง server จะ sign out คุณจากเครื่องอื่นด้วย) · มีคำเตือนบอกชื่อ login ของ MCP server ที่เพิกถอนไม่ได้ · `/logout` ทำแบบเดียวกัน
+- **`--rewind-files` จบด้วย exit status 1 เมื่อไม่มีอะไรถูกกู้คืน** — เมื่อไฟล์ไม่มี backup ที่ใช้ได้จนไม่มีอะไรถูกกู้คืนเลย
+- **prompt ก่อนบทสนทนาจะทำต่อบนบัญชีหรือองค์กรอื่นใน VS Code และ background session** — คนละบัญชี/องค์กรกับตอนเริ่ม (ทยอยเปิดใช้)
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1140,7 +1148,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.346
+- run: npm install -g @anthropic-ai/claude-code@2.1.347
 ```
 
 ---

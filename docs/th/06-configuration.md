@@ -526,6 +526,18 @@ related:
 - **span ของ OpenTelemetry มี `error.type`, request setting และชื่อ tool** — turn ที่ล้มเหลวมีสถานะ error แล้ว ให้เช็ก dashboard และ alert ที่นับค่านี้ · `OTEL_LOG_TOOL_DETAILS` ใส่ชื่อ tool ที่เสนอให้โมเดลลง trace span ด้วย
 - **`cc_entrypoint` ใน `metadata.user_id`** — ชื่อแอป Claude Code ที่ใช้อยู่ ใน request ที่ผ่าน LLM gateway · `CLAUDE_CODE_ATTRIBUTION_HEADER=0` ตัดออก
 
+### 🆕 ใหม่ใน v2.1.347
+
+- **sign-in ขององค์กรผ่าน device management** — ตั้ง `inferenceIdpOidc` และ `ANTHROPIC_BASE_URL` ใน managed settings แล้วผู้ใช้ sign in ผ่าน identity provider ขององค์กรได้โดยไม่ต้องมี script `apiKeyHelper`
+- **`CLAUDE_CONFIG_DIR` ทำให้ instruction ใน `~/.claude` ไม่ถูกโหลด (breaking)** — เมื่อตั้งค่านี้ · ถ้าจะคงไว้ ให้เพิ่ม `@~/.claude/CLAUDE.md` ใน `CLAUDE.md` ของโฟลเดอร์นั้น และ link `rules` ของมันไปที่ `~/.claude/rules`
+- **TLS ปฏิเสธ trusted root และ intermediate certificate ที่ไม่ได้ระบุว่าเป็น certificate authority (breaking)** — หรือที่ถูกจำกัดไว้ใช้งานอย่างอื่น · ให้ออกใบใหม่และลบสำเนาเก่า
+- **OpenTelemetry** — export ผ่าน HTTP จะ retry เมื่อติดต่อ collector ไม่ได้ และ endpoint รองรับ IPv6 address กับ `user:password@` · ใน span `claude_code.llm_request` ค่า `gen_ai.request.model` ไม่มี tag `[1m]` แล้ว และ `gen_ai.response.id` เป็น message ID (ไม่มีใน request ที่ล้มเหลว)
+- **request ไป Bedrock, Google Cloud และ Claude apps gateway มี beta header เพิ่มอีก 1 ตัว** — ถ้า proxy ปฏิเสธ ให้ปล่อยผ่าน หรือตัดทั้งหมดด้วย `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`
+- **การรอ response แรกจบที่ 5 นาที** — บน custom base URL, gateway, Bedrock, Vertex และ Foundry (เดิม 5 ถึง 6 นาที) · ถ้าจะรอนานกว่านั้นให้เพิ่มค่า `CLAUDE_STREAM_IDLE_TIMEOUT_MS`
+- **การกู้คืนจาก error 400 ที่ไม่ทราบสาเหตุ หลัง gateway และบน Bedrock, Vertex, Foundry** — Claude Code retry 1 ครั้ง แล้วปิด API feature ที่เป็น optional จนกว่าจะ `/clear`
+- **`/effort` และ `ultrathink` บน Bedrock, Google Cloud และ Claude apps gateway** — กับโมเดลรุ่นใหม่ การเปลี่ยน effort ไม่ทำให้ prompt cache หาย และ `ultrathink` รัน turn นั้นที่ xhigh
+- **gateway hint header** — teammate ใน pane ของ tmux หรือ iTerm2 ส่ง `x-claude-code-request-class: subagent` แทน `main`
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

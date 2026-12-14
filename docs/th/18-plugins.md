@@ -322,6 +322,11 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **คำเตือนเมื่อ option หรือ secret ที่ plugin บันทึกไว้อาจยังไม่ถูกลบ** — จาก `claude plugin uninstall` และ `/plugin` พร้อมบอกว่าควรทำอะไรต่อ
 - **`claude plugin validate` รายงานไฟล์ในโฟลเดอร์ `bin/` ของ plugin เป็น note ไม่ใช่ warning** — `--strict` จึงไม่ fail เพราะไฟล์เหล่านี้อีก
 
+### 🆕 ใหม่ใน v2.1.347
+
+- **คำเตือนเมื่อลบ option หรือ secret ที่ plugin บันทึกไว้ไม่ได้** — ตอนลบ plugin marketplace หรือรัน `claude plugin prune`
+- **mod ไม่แสดงบรรทัด routine ใน transcript** — เช่น load และ reload · ความล้มเหลวยังแสดงอยู่
+
 ---
 
 ---

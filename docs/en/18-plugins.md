@@ -322,6 +322,11 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **Warning when a plugin's saved options or secrets may not have been deleted** — from `claude plugin uninstall` and `/plugin`, with what to do next.
 - **`claude plugin validate` reports files in a plugin's `bin/` folder as a note, not a warning** — so `--strict` no longer fails on them.
 
+### New in v2.1.347
+
+- **Warning when a plugin's saved options or secrets can't be deleted** — when removing a plugin marketplace or running `claude plugin prune`.
+- **Mods keep routine lines out of the transcript** — such as loads and reloads; failures still show.
+
 ---
 
 ---

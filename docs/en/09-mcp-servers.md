@@ -304,6 +304,12 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **`claude mcp get` hides secret header and environment values** — such as `Authorization` tokens; scripts that read them now get `[REDACTED]`.
 - **Results of background MCP tools over 50,000 characters are saved to a file** — to use less context; a tool can raise this with `anthropic/maxResultSizeChars`.
 
+### New in v2.1.347
+
+- **Skills from MCP servers (beta) on Bedrock, Vertex, Foundry and other clouds** — though not in `claude -p`, if an admin sets `disableDirectMcpSkills` to `false` in managed settings.
+- **MCP tasks in more places** — MCP tasks (long-running tool calls) now work in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off.
+- **Logging out asks MCP servers to revoke recently used logins** — `/logout` and `claude auth logout` do this where possible (some servers also sign you out on your other computers), and warn with the names of the MCP server logins that could not be revoked.
+
 ---
 
 ---
