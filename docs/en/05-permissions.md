@@ -413,6 +413,13 @@ Skill(commit)                    # Specific skill
 - **Agent SDK apps and Claude Code GitHub Actions (breaking)** — read-only Bash commands with shell syntax, such as `$` or brackets, now need the app's permission or a `Bash` allow rule.
 - **Plan mode asks you more often before it plans** — where what you want is unclear.
 
+### New in v2.1.348
+
+- **Commands with pipes or `&&` can be allowed for the session after auto mode blocks them** — not just once.
+- **Windows: check that refuses an `rm` of your home folder** — when typed directly in a Git Bash command, though not in a script, `bash -c` or PowerShell.
+- **`claude -p` and `dontAsk` mode run the program directly when a rule allows it but not through `xargs`** — instead of giving up.
+- **Note field on permission prompts in screen reader mode** — select an option, then press Tab.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

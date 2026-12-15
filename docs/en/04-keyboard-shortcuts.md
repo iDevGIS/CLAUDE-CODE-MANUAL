@@ -136,6 +136,10 @@ related:
 - **`%` motion in vim mode** — jumps to the matching bracket, alone or with `d`/`c`/`y`.
 - **Vim NORMAL mode in AskUserQuestion's free-text field** — Esc now cancels only from NORMAL, so it no longer discards a typed answer.
 
+### New in v2.1.348
+
+- **Select text and open links from the keyboard in fullscreen mode** — `Shift+Left` at an empty prompt shows a cursor to select from, and `Ctrl+]` opens the link under it.
+
 ---
 
 ---

@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.347         │
+│ Welcome to Claude Code v2.1.348         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -777,6 +777,12 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 - **`--rewind-files` exits with status 1 when nothing was restored** — when a file has no usable backup and that left nothing restored.
 - **Prompt before a conversation continues on a different account or organization in VS Code and background sessions** — than the one it started on (rolling out).
 
+### New in v2.1.348
+
+- **`claude -p` can restore a damaged `~/.claude.json`** — set `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` and it restores the file from its newest good backup instead of exiting.
+- **`claude -p` warns on stderr when it continues although a managed hook failed** — the hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal).
+- **`claude -p` and VS Code stop before a Claude plan's chat continues on a Console API key** — to go on, use `--fork-session` or `--allow-account-switch` with `claude -p`, or `/fork` in VS Code.
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1148,7 +1154,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.347
+- run: npm install -g @anthropic-ai/claude-code@2.1.348
 ```
 
 ---

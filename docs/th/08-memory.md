@@ -107,6 +107,10 @@ type: feedback
 
 - **timestamp `modified` ใน frontmatter ของ memory** — ไฟล์ memory มี timestamp `modified` แบบ ISO ใน frontmatter แล้ว
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **`MEMORY.md` ไม่ถูกส่งให้ Claude ในฐานะคำสั่งที่ต้องทำตามเป๊ะ ๆ อีกต่อไป** — กฎที่ต้องเคร่งครัดให้ใส่ใน `CLAUDE.md`
+
 ---
 
 ---

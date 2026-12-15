@@ -369,6 +369,10 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **`/code-review` findings are labeled** — ones about security or your `REVIEW.md` carry a label, and "Important" is gone, because any finding with no label is important.
 - **`/logout` asks MCP servers to revoke recently used logins** — where possible; it names the MCP server logins that could not be revoked.
 
+### New in v2.1.348
+
+- **`/code-review` looks for missed bugs and hides minor findings** — in the terminal and cloud, on Opus 5.5 and Fable below max effort. `--include-nits` or `--include-pre-existing` shows them.
+
 ---
 
 ---

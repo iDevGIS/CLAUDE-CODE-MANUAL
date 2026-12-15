@@ -370,6 +370,10 @@ related:
 - **finding ของ `/code-review` มี label** — finding เรื่อง security หรือ `REVIEW.md` ของคุณจะมี label กำกับ และ "Important" ถูกเอาออก เพราะ finding ที่ไม่มี label ถือว่าสำคัญทั้งหมด
 - **`/logout` ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — เท่าที่ทำได้ · บอกชื่อ login ของ MCP server ที่เพิกถอนไม่ได้
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **`/code-review` มองหา bug ที่หลุดรอด และซ่อน finding เล็กน้อย** — ใน terminal และ cloud บน Opus 5.5 และ Fable ที่ effort ต่ำกว่า max · ใช้ `--include-nits` หรือ `--include-pre-existing` เพื่อแสดง
+
 ---
 
 ---

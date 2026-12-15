@@ -11,8 +11,8 @@
 
 [![Made with Claude Code](https://img.shields.io/badge/Made_with-Claude_Code-7B61FF?style=for-the-badge)](https://docs.claude.com/claude-code)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.347-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
-[![Manual](https://img.shields.io/badge/Manual-v1.125.0-22C55E?style=flat-square)](./CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.348-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
+[![Manual](https://img.shields.io/badge/Manual-v1.126.0-22C55E?style=flat-square)](./CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-TH_%2B_EN-3B82F6?style=flat-square)](./README.EN.md)
 [![Obsidian Ready](https://img.shields.io/badge/Obsidian-Ready-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](./docs/th/README.md)
 [![Last commit](https://img.shields.io/github/last-commit/iDevGIS/CLAUDE-CODE-MANUAL?style=flat-square&color=orange)](https://github.com/iDevGIS/CLAUDE-CODE-MANUAL/commits)
@@ -33,7 +33,7 @@
 
 ---
 
-## 🆕 มีอะไรใหม่ — sync ตาม Claude Code `v2.1.347`
+## 🆕 มีอะไรใหม่ — sync ตาม Claude Code `v2.1.348`
 
 > คู่มืออัปเดตตรงเวอร์ชันล่าสุด ครอบคลุมของใหม่เหล่านี้แล้ว 👇
 
@@ -194,8 +194,9 @@
 | 🔐 **sandbox ไม่อ่าน login ที่บันทึกไว้ + `customHeadersHelper`** | คำสั่งใน sandbox ไม่อ่าน login ของ SSH/cloud ตาม default (`sandbox.credentials.preset`) · setting `customHeadersHelper` สำหรับ gateway · managed setting `lockedEffortLevel` · prompt สลับบัญชี + `--allow-account-switch` · `--callback-port` สำหรับ MCP sign-in · accept edits ถามก่อนทุก `mv` · `/plugin install <name>@<marketplace>` ติดตั้งทันที · Haiku 5.5 บน Bedrock/Vertex/Foundry · `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` (v2.1.341) |
 | 🧭 **resume workflow + `/changelog` + auto mode ตรวจ Bash ใน sandbox** | กด `p` ใน `/workflows` เพื่อรัน workflow ที่ล้มเหลว/หยุดต่อ · `/release-notes` เปลี่ยนเป็น `/changelog` · `claude login` ชี้ไป `claude auth login` · managed `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `sandbox.allowNewRepositories` · `sandbox.autoAllowBashIfSandboxed` ไม่อนุมัติใน auto mode แล้ว · Workforce Identity/Entra ID ใน `/login` · fast mode ใช้ usage credit · `model` + `context_window` ใน hook input · `claude mcp get` ซ่อน secret · `OTEL_LOG_SYSTEM_PROMPTS`, `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` (v2.1.346) |
 | 🧪 **`/eval-builder` + อนุญาตสิ่งที่ auto mode บล็อก + Bash rule ไม่ครอบคลุม `xargs`** | `/eval-builder` (beta) ทดสอบ `/code-review` กับ pull request เก่า · `ctrl+x y` / `ctrl+x o` อนุญาต action ที่ auto mode บล็อก · ตัวตรวจที่ปฏิเสธการ `rm` โฟลเดอร์ home, ทั้งดิสก์ หรือโฟลเดอร์ระบบ · rule แบบ `Bash(rm *)` ไม่ครอบคลุมคำสั่งที่ `xargs` รัน (breaking) · `CLAUDE_CONFIG_DIR` ทำให้ instruction ใน `~/.claude` ไม่โหลด (breaking) · TLS ปฏิเสธ certificate ที่ไม่ใช่ CA (breaking) · sign-in ผ่าน managed `inferenceIdpOidc` · skill จาก MCP server บน cloud อื่นผ่าน `disableDirectMcpSkills` · `/remote-control <message>` · `/desktop` สำหรับบัญชี API key/Console · `$N` เป็นเลขหลักเดียวใน skill · `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`, `CLAUDE_STREAM_IDLE_TIMEOUT_MS` (v2.1.347) |
+| 📎 **`attachments` ใน hook + กู้คืน config + `/code-review` ที่คมขึ้น** | `attachments` ใน input ของ hook `UserPromptSubmit` · `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` กู้ `~/.claude.json` ที่เสียหายใน `claude -p` · คำเตือนบน stderr เมื่อ managed hook ล้มเหลว · `/code-review` มองหา bug ที่หลุดรอดและซ่อน finding เล็กน้อย (`--include-nits`, `--include-pre-existing`) · `Shift+Left` / `Ctrl+]` เลือกข้อความและเปิด link ใน fullscreen · คำสั่งที่มี pipe อนุญาตทั้ง session ได้หลัง auto mode บล็อก · ตัวตรวจบน Windows ที่ปฏิเสธการ `rm` โฟลเดอร์ home ใน Git Bash · `MEMORY.md` ไม่ใช่คำสั่งเคร่งครัดแล้ว · OpenTelemetry ระบุชื่อ plugin ของ third-party (`OTEL_LOG_TOOL_DETAILS=0` เพื่อไม่ให้มีชื่อ) · Artifact ได้ถึง 23 MiB (v2.1.348) |
 
-> 📋 ดูครบทุกเวอร์ชันใน [`CHANGELOG.md`](./CHANGELOG.md) — คู่มืออ้างอิง Claude Code `v2.1.347` (manual `v1.125.0`)
+> 📋 ดูครบทุกเวอร์ชันใน [`CHANGELOG.md`](./CHANGELOG.md) — คู่มืออ้างอิง Claude Code `v2.1.348` (manual `v1.126.0`)
 
 ---
 
@@ -218,7 +219,7 @@
 <td width="33%" align="center" valign="top">
 
 ### 🔄 อัปเดตสด
-ตรงกับ Claude Code **v2.1.347** + โมเดล Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5
+ตรงกับ Claude Code **v2.1.348** + โมเดล Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5
 
 </td>
 </tr>
@@ -278,7 +279,7 @@ Repo นี้เป็น **คู่มือภาษาไทยและอ
 
 เนื้อหารวมทั้งหมด **5,000+ บรรทัด** แบ่งเป็น **26 หัวข้อหลัก + 15 atomic notes พิเศษ** (ชุดมือใหม่ 4 บท, Deep Dives 3 บท, Tutorial 3 ตอน, Cookbook 40+ recipes, Cost Management, Security, Use Cases, Tool Comparisons) พร้อมตัวอย่าง CLI, config, และ flow การทำงานจริง
 
-> **Claude Code Version:** `2.1.347`
+> **Claude Code Version:** `2.1.348`
 > _เนื้อหาในคู่มืออ้างอิงจาก Claude Code เวอร์ชันนี้ — feature/flag/command บางส่วนอาจเปลี่ยนใน version ใหม่กว่า_
 
 📕 **อ่านคู่มือเต็ม:**

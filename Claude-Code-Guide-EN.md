@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.347         │
+│ Welcome to Claude Code v2.1.348         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.347
+- run: npm install -g @anthropic-ai/claude-code@2.1.348
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1251,6 +1251,12 @@ claude -p "..."              # quick question
 - **`claude auth logout` asks MCP servers to revoke recently used logins** — where possible (some servers also sign you out on your other computers); it warns and names the MCP server logins that could not be revoked. `/logout` does the same.
 - **`--rewind-files` exits with status 1 when nothing was restored** — when a file has no usable backup and that left nothing restored.
 - **Prompt before a conversation continues on a different account or organization in VS Code and background sessions** — than the one it started on (rolling out).
+
+### New in v2.1.348
+
+- **`claude -p` can restore a damaged `~/.claude.json`** — set `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` and it restores the file from its newest good backup instead of exiting.
+- **`claude -p` warns on stderr when it continues although a managed hook failed** — the hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal).
+- **`claude -p` and VS Code stop before a Claude plan's chat continues on a Console API key** — to go on, use `--fork-session` or `--allow-account-switch` with `claude -p`, or `/fork` in VS Code.
 
 ---
 
@@ -1609,6 +1615,10 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **`/code-review` findings are labeled** — ones about security or your `REVIEW.md` carry a label, and "Important" is gone, because any finding with no label is important.
 - **`/logout` asks MCP servers to revoke recently used logins** — where possible; it names the MCP server logins that could not be revoked.
 
+### New in v2.1.348
+
+- **`/code-review` looks for missed bugs and hides minor findings** — in the terminal and cloud, on Opus 5.5 and Fable below max effort. `--include-nits` or `--include-pre-existing` shows them.
+
 ---
 
 ## 4. Keyboard Shortcuts
@@ -1733,6 +1743,10 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 
 - **`%` motion in vim mode** — jumps to the matching bracket, alone or with `d`/`c`/`y`.
 - **Vim NORMAL mode in AskUserQuestion's free-text field** — Esc now cancels only from NORMAL, so it no longer discards a typed answer.
+
+### New in v2.1.348
+
+- **Select text and open links from the keyboard in fullscreen mode** — `Shift+Left` at an empty prompt shows a cursor to select from, and `Ctrl+]` opens the link under it.
 
 ---
 
@@ -2165,6 +2179,13 @@ Skill(commit)                    # Specific skill
 - **Bash allow rules no longer cover commands that `xargs` runs (breaking)** — rules such as `Bash(rm *)` and `Bash(sed *)` no longer cover those commands under `xargs`: they now ask, or are refused in `claude -p`.
 - **Agent SDK apps and Claude Code GitHub Actions (breaking)** — read-only Bash commands with shell syntax, such as `$` or brackets, now need the app's permission or a `Bash` allow rule.
 - **Plan mode asks you more often before it plans** — where what you want is unclear.
+
+### New in v2.1.348
+
+- **Commands with pipes or `&&` can be allowed for the session after auto mode blocks them** — not just once.
+- **Windows: check that refuses an `rm` of your home folder** — when typed directly in a Git Bash command, though not in a script, `bash -c` or PowerShell.
+- **`claude -p` and `dontAsk` mode run the program directly when a rule allows it but not through `xargs`** — instead of giving up.
+- **Note field on permission prompts in screen reader mode** — select an option, then press Tab.
 
 ---
 
@@ -2679,6 +2700,13 @@ Skill(commit)                    # Specific skill
 - **`/effort` and `ultrathink` on Bedrock, Google Cloud and the Claude apps gateway** — with newer models, changing effort keeps the prompt cache, and `ultrathink` runs its turn at xhigh.
 - **Gateway hint headers** — teammates in tmux or iTerm2 panes now send `x-claude-code-request-class: subagent` instead of `main`.
 
+### New in v2.1.348
+
+- **OpenTelemetry names third-party plugins and their skills** — in cost, token and API request data, when you're signed in to Claude. To keep those names out, set `OTEL_LOG_TOOL_DETAILS=0`.
+- **Signing out in a container that mounts `.credentials.json` also signs out the host** — and erases its saved plugin secrets.
+- **Diff views show no content for files that the repository's own git filters change** — such as notebooks under `nbstripout`, in sandboxed, cloud and Remote Control sessions.
+- **The Artifact tool publishes pages and files of up to 23 MiB** — up from 16 MiB for pages and text files and 15 MiB for others.
+
 ---
 
 ## 7. CLAUDE.md - Persistent Project Instructions
@@ -2904,6 +2932,10 @@ Or use `/memory` to toggle it.
 ### New in v2.1.214
 
 - **`modified` timestamp in memory frontmatter** — memory files now carry an ISO `modified` timestamp in their frontmatter.
+
+### New in v2.1.348
+
+- **`MEMORY.md` is no longer presented to Claude as instructions it must follow exactly** — put strict rules in `CLAUDE.md`.
 
 ---
 
@@ -3446,6 +3478,11 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 
 - **Auto mode checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run.**
 
+### New in v2.1.348
+
+- **`attachments` in the input of `UserPromptSubmit` hooks** — the images and documents sent with the prompt, with a file path for each image.
+- **`claude -p` warns on stderr when it continues although a managed hook failed** — the hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal).
+
 ### Configuring Hooks
 
 **In `.claude/settings.json`:**
@@ -3761,6 +3798,10 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 
 - **`$N` is now one digit** — so prices such as `$20` in skills and commands are no longer overwritten by arguments; use `$ARGUMENTS[10]` for later ones.
 - **A `$N` written after one or two capitals stays as written** — such as `ID$1`; use `$ARGUMENTS[1]` instead.
+
+### New in v2.1.348
+
+- **`claude -p` and piped runs leave some `!` shell lines for Claude to run** — those in skills and commands that use piped arguments, beyond one plain word. Pass arguments you trust in the prompt instead.
 
 ---
 
@@ -4857,6 +4898,11 @@ claude --plugin-dir ./my-plugin
 - **Warning when a plugin's saved options or secrets can't be deleted** — when removing a plugin marketplace or running `claude plugin prune`.
 - **Mods keep routine lines out of the transcript** — such as loads and reloads; failures still show.
 
+### New in v2.1.348
+
+- **Marketplace updates keep your own unpushed changes** — changes in the marketplace's folder go to `~/.claude/plugins/.trash` for a while instead of being deleted.
+- **Mods: `ui.offer` also fires before a prompt suggestion is generated** — so that a mod can decline it; match `place: "toast"` to hear only toasts.
+
 ---
 
 ## 19. Session Management
@@ -5313,6 +5359,8 @@ your-project/
 | `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | Set `0` to stop long file writes from being shown as they're made on Bedrock in AWS GovCloud (where `ANTHROPIC_BEDROCK_BASE_URL` names its host). *(v2.1.346)* |
 | `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` | Set `1` to drop all beta headers from Bedrock, Google Cloud and Claude apps gateway requests, if a proxy refuses the one added in this version. *(v2.1.347)* |
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Raise it to wait longer than 5 minutes for a first response on custom base URLs, gateways, Bedrock, Vertex and Foundry. *(v2.1.347)* |
+| `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` | When set, `claude -p` restores a damaged `~/.claude.json` from its newest good backup instead of exiting. *(v2.1.348)* |
+| `OTEL_LOG_TOOL_DETAILS` | Set `0` to keep the names of third-party plugins and their skills out of OpenTelemetry cost, token and API request data when you're signed in to Claude. *(v2.1.348)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |
@@ -6674,7 +6722,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.347`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.348`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

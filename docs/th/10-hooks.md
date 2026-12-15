@@ -320,6 +320,11 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **auto mode ตรวจการแก้ script ที่ hook `PreToolUse` และ `PermissionRequest` ของคุณรันด้วย**
 
+#### 🆕 ใหม่ใน v2.1.348
+
+- **`attachments` ใน input ของ hook `UserPromptSubmit`** — รูปภาพและเอกสารที่ส่งมากับ prompt พร้อม path ของไฟล์สำหรับแต่ละรูป
+- **`claude -p` เตือนบน stderr เมื่อทำงานต่อทั้งที่ managed hook ล้มเหลว** — คือ hook รันไม่ได้, timeout หรือคืน JSON ที่ไม่ถูกต้อง (บน Windows เฉพาะเมื่อใช้ text output ใน terminal)
+
 ---
 
 ---

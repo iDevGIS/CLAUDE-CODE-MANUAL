@@ -538,6 +538,13 @@ Set the `model` key to any of these (newest → cheapest):
 - **`/effort` and `ultrathink` on Bedrock, Google Cloud and the Claude apps gateway** — with newer models, changing effort keeps the prompt cache, and `ultrathink` runs its turn at xhigh.
 - **Gateway hint headers** — teammates in tmux or iTerm2 panes now send `x-claude-code-request-class: subagent` instead of `main`.
 
+### New in v2.1.348
+
+- **OpenTelemetry names third-party plugins and their skills** — in cost, token and API request data, when you're signed in to Claude. To keep those names out, set `OTEL_LOG_TOOL_DETAILS=0`.
+- **Signing out in a container that mounts `.credentials.json` also signs out the host** — and erases its saved plugin secrets.
+- **Diff views show no content for files that the repository's own git filters change** — such as notebooks under `nbstripout`, in sandboxed, cloud and Remote Control sessions.
+- **The Artifact tool publishes pages and files of up to 23 MiB** — up from 16 MiB for pages and text files and 15 MiB for others.
+
 ---
 
 ---

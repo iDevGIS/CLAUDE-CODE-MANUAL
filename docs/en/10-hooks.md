@@ -316,6 +316,11 @@ Event handlers that run shell commands automatically when events happen in Claud
 
 - **Auto mode checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run.**
 
+### New in v2.1.348
+
+- **`attachments` in the input of `UserPromptSubmit` hooks** — the images and documents sent with the prompt, with a file path for each image.
+- **`claude -p` warns on stderr when it continues although a managed hook failed** — the hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal).
+
 ---
 
 ---

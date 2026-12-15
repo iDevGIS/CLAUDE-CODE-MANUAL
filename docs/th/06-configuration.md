@@ -538,6 +538,13 @@ related:
 - **`/effort` และ `ultrathink` บน Bedrock, Google Cloud และ Claude apps gateway** — กับโมเดลรุ่นใหม่ การเปลี่ยน effort ไม่ทำให้ prompt cache หาย และ `ultrathink` รัน turn นั้นที่ xhigh
 - **gateway hint header** — teammate ใน pane ของ tmux หรือ iTerm2 ส่ง `x-claude-code-request-class: subagent` แทน `main`
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **OpenTelemetry ระบุชื่อ plugin ของ third-party และ skill ของมัน** — ในข้อมูล cost, token และ API request เมื่อคุณ sign in กับ Claude · ถ้าไม่ต้องการให้มีชื่อเหล่านี้ ให้ตั้ง `OTEL_LOG_TOOL_DETAILS=0`
+- **sign out ใน container ที่ mount `.credentials.json` จะ sign out เครื่อง host ด้วย** — และลบ secret ของ plugin ที่ host บันทึกไว้
+- **diff view ไม่แสดงเนื้อหาของไฟล์ที่ git filter ของ repository เองเปลี่ยน** — เช่น notebook ที่ใช้ `nbstripout` ใน session แบบ sandbox, cloud และ Remote Control
+- **Artifact tool เผยแพร่หน้าและไฟล์ได้สูงสุด 23 MiB** — จากเดิม 16 MiB สำหรับหน้าและไฟล์ข้อความ และ 15 MiB สำหรับไฟล์อื่น
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

@@ -442,6 +442,13 @@ Skill(commit)                    # Skill เฉพาะ
 - **แอป Agent SDK และ Claude Code GitHub Actions (breaking)** — คำสั่ง Bash แบบ read-only ที่มี shell syntax เช่น `$` หรือวงเล็บ ต้องได้ permission จากแอป หรือมี `Bash` allow rule
 - **plan mode ถามคุณบ่อยขึ้นก่อนวางแผน** — ในกรณีที่สิ่งที่คุณต้องการยังไม่ชัดเจน
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **คำสั่งที่มี pipe หรือ `&&` อนุญาตทั้ง session ได้หลัง auto mode บล็อก** — ไม่ใช่แค่ครั้งเดียว
+- **Windows: ตัวตรวจที่ปฏิเสธการ `rm` โฟลเดอร์ home** — เมื่อพิมพ์ตรง ๆ ในคำสั่ง Git Bash แต่ไม่ครอบคลุมใน script, `bash -c` หรือ PowerShell
+- **`claude -p` และโหมด `dontAsk` รันโปรแกรมโดยตรงเมื่อ rule อนุญาตโปรแกรมนั้นแต่ไม่อนุญาตผ่าน `xargs`** — แทนที่จะเลิกทำ
+- **ช่อง note ใน permission prompt ของโหมด screen reader** — เลือกตัวเลือกแล้วกด Tab
+
 ---
 
 ---

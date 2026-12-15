@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.347         │
+│ Welcome to Claude Code v2.1.348         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -777,6 +777,12 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 - **`--rewind-files` จบด้วย exit status 1 เมื่อไม่มีอะไรถูกกู้คืน** — เมื่อไฟล์ไม่มี backup ที่ใช้ได้จนไม่มีอะไรถูกกู้คืนเลย
 - **prompt ก่อนบทสนทนาจะทำต่อบนบัญชีหรือองค์กรอื่นใน VS Code และ background session** — คนละบัญชี/องค์กรกับตอนเริ่ม (ทยอยเปิดใช้)
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **`claude -p` กู้คืน `~/.claude.json` ที่เสียหายได้** — ตั้ง `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` แล้วจะกู้ไฟล์จาก backup ล่าสุดที่ยังใช้ได้ แทนที่จะจบการทำงาน
+- **`claude -p` เตือนบน stderr เมื่อทำงานต่อทั้งที่ managed hook ล้มเหลว** — คือ hook รันไม่ได้, timeout หรือคืน JSON ที่ไม่ถูกต้อง (บน Windows เฉพาะเมื่อใช้ text output ใน terminal)
+- **`claude -p` และ VS Code หยุดก่อนที่บทสนทนาของ Claude plan จะทำต่อด้วย Console API key** — ถ้าจะไปต่อ ใช้ `--fork-session` หรือ `--allow-account-switch` กับ `claude -p` หรือใช้ `/fork` ใน VS Code
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1148,7 +1154,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.347
+- run: npm install -g @anthropic-ai/claude-code@2.1.348
 ```
 
 ---

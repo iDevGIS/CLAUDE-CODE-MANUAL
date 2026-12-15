@@ -25,6 +25,32 @@
 
 ---
 
+## [1.126.0] — 2026-12-16
+
+### Compatibility
+- **Claude Code:** `v2.1.348+` (ครอบคลุม delta ของ 2.1.348)
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.348": `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` กู้ `~/.claude.json` ที่เสียหายใน `claude -p` · คำเตือนบน stderr เมื่อ managed hook ล้มเหลว · `claude -p` / VS Code หยุดก่อนบทสนทนาของ Claude plan จะทำต่อด้วย Console API key (`--fork-session`, `--allow-account-switch`, `/fork`)
+- **ch.03 Slash Commands** — section "New in v2.1.348": `/code-review` มองหา bug ที่หลุดรอดและซ่อน finding เล็กน้อย (`--include-nits`, `--include-pre-existing`)
+- **ch.04 Keyboard Shortcuts** — section "New in v2.1.348": `Shift+Left` เลือกข้อความ และ `Ctrl+]` เปิด link ใน fullscreen
+- **ch.05 Permissions** — section "New in v2.1.348": คำสั่งที่มี pipe หรือ `&&` อนุญาตทั้ง session ได้หลัง auto mode บล็อก · ตัวตรวจบน Windows ที่ปฏิเสธการ `rm` โฟลเดอร์ home ใน Git Bash · `claude -p` / `dontAsk` รันโปรแกรมโดยตรงเมื่อ rule ไม่ครอบคลุม `xargs` · ช่อง note ใน permission prompt ของ screen reader
+- **ch.06 Configuration** — section "New in v2.1.348": OpenTelemetry ระบุชื่อ plugin ของ third-party และ skill (`OTEL_LOG_TOOL_DETAILS=0` เพื่อไม่ให้มีชื่อ) · sign out ใน container ที่ mount `.credentials.json` มีผลกับ host ด้วย · diff view ไม่แสดงเนื้อหาไฟล์ที่ git filter เปลี่ยน · Artifact ได้ถึง 23 MiB
+- **ch.08 Memory** — section "New in v2.1.348": `MEMORY.md` ไม่ใช่คำสั่งที่ต้องทำตามเป๊ะ ๆ แล้ว — กฎเคร่งครัดให้ใส่ใน `CLAUDE.md`
+- **ch.10 Hooks** — section "New in v2.1.348": `attachments` ใน input ของ hook `UserPromptSubmit` · คำเตือนบน stderr เมื่อ managed hook ล้มเหลวใน `claude -p`
+- **ch.11 Skills** — section "New in v2.1.348": `claude -p` และการรันแบบ pipe ปล่อยบรรทัด shell `!` ที่ใช้ argument จาก pipe ให้ Claude เป็นคนรัน
+- **ch.18 Plugins** — section "New in v2.1.348": การอัปเดต marketplace ย้ายงานที่ยังไม่ได้ push ไป `~/.claude/plugins/.trash` แทนการลบ · mod `ui.offer` ทำงานก่อนสร้าง prompt suggestion ด้วย
+- **ch.23 Environment Variables** — 2 แถวใหม่: `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`, `OTEL_LOG_TOOL_DETAILS`
+- README / README.EN — แถว What's-new (v2.1.348)
+
+### Changed
+- Version strings `2.1.347` → `2.1.348` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.348` — `attachments` ใน hook, การกู้คืน config, พฤติกรรมใหม่ของ `/code-review`, คีย์ลัดใน fullscreen, การเปลี่ยนแปลงของ auto memory และ OpenTelemetry (ส่วนที่เหลือเป็น bug fix / UI polish / VS Code / web / self-hosted runner)
+
+---
+
 ## [1.125.0] — 2026-12-15
 
 ### Compatibility
@@ -2815,6 +2841,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.126.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.125.0...v1.126.0
 [1.125.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.124.0...v1.125.0
 [1.124.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.123.0...v1.124.0
 [1.123.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.122.0...v1.123.0

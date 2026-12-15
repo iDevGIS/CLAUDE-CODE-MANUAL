@@ -327,6 +327,11 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **Warning when a plugin's saved options or secrets can't be deleted** — when removing a plugin marketplace or running `claude plugin prune`.
 - **Mods keep routine lines out of the transcript** — such as loads and reloads; failures still show.
 
+### New in v2.1.348
+
+- **Marketplace updates keep your own unpushed changes** — changes in the marketplace's folder go to `~/.claude/plugins/.trash` for a while instead of being deleted.
+- **Mods: `ui.offer` also fires before a prompt suggestion is generated** — so that a mod can decline it; match `place: "toast"` to hear only toasts.
+
 ---
 
 ---

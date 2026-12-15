@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.347         │
+│ Welcome to Claude Code v2.1.348         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -1204,7 +1204,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.347
+- run: npm install -g @anthropic-ai/claude-code@2.1.348
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1244,6 +1244,12 @@ claude -p "..."              # ถามเร็ว ๆ
 - **`claude auth logout` ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — เท่าที่ทำได้ (บาง server จะ sign out คุณจากเครื่องอื่นด้วย) · มีคำเตือนบอกชื่อ login ของ MCP server ที่เพิกถอนไม่ได้ · `/logout` ทำแบบเดียวกัน
 - **`--rewind-files` จบด้วย exit status 1 เมื่อไม่มีอะไรถูกกู้คืน** — เมื่อไฟล์ไม่มี backup ที่ใช้ได้จนไม่มีอะไรถูกกู้คืนเลย
 - **prompt ก่อนบทสนทนาจะทำต่อบนบัญชีหรือองค์กรอื่นใน VS Code และ background session** — คนละบัญชี/องค์กรกับตอนเริ่ม (ทยอยเปิดใช้)
+
+### 🆕 ใหม่ใน v2.1.348
+
+- **`claude -p` กู้คืน `~/.claude.json` ที่เสียหายได้** — ตั้ง `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` แล้วจะกู้ไฟล์จาก backup ล่าสุดที่ยังใช้ได้ แทนที่จะจบการทำงาน
+- **`claude -p` เตือนบน stderr เมื่อทำงานต่อทั้งที่ managed hook ล้มเหลว** — คือ hook รันไม่ได้, timeout หรือคืน JSON ที่ไม่ถูกต้อง (บน Windows เฉพาะเมื่อใช้ text output ใน terminal)
+- **`claude -p` และ VS Code หยุดก่อนที่บทสนทนาของ Claude plan จะทำต่อด้วย Console API key** — ถ้าจะไปต่อ ใช้ `--fork-session` หรือ `--allow-account-switch` กับ `claude -p` หรือใช้ `/fork` ใน VS Code
 
 ---
 
@@ -1603,6 +1609,10 @@ claude -p "..."              # ถามเร็ว ๆ
 - **finding ของ `/code-review` มี label** — finding เรื่อง security หรือ `REVIEW.md` ของคุณจะมี label กำกับ และ "Important" ถูกเอาออก เพราะ finding ที่ไม่มี label ถือว่าสำคัญทั้งหมด
 - **`/logout` ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — เท่าที่ทำได้ · บอกชื่อ login ของ MCP server ที่เพิกถอนไม่ได้
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **`/code-review` มองหา bug ที่หลุดรอด และซ่อน finding เล็กน้อย** — ใน terminal และ cloud บน Opus 5.5 และ Fable ที่ effort ต่ำกว่า max · ใช้ `--include-nits` หรือ `--include-pre-existing` เพื่อแสดง
+
 ---
 
 ## 4. คีย์ลัด (Keyboard Shortcuts)
@@ -1727,6 +1737,10 @@ claude -p "..."              # ถามเร็ว ๆ
 
 - **motion `%` ใน vim mode** — กระโดดไปวงเล็บคู่ของมัน ใช้เดี่ยว ๆ หรือร่วมกับ `d`/`c`/`y` ก็ได้
 - **ช่องพิมพ์คำตอบอิสระของ AskUserQuestion รองรับ vim NORMAL mode** — Esc จะยกเลิกได้เฉพาะตอนอยู่ NORMAL จึงไม่ทิ้งคำตอบที่พิมพ์ไว้อีกต่อไป
+
+### 🆕 ใหม่ใน v2.1.348
+
+- **เลือกข้อความและเปิด link ด้วยคีย์บอร์ดในโหมด fullscreen** — กด `Shift+Left` ตอน prompt ว่างเพื่อแสดง cursor สำหรับเลือกข้อความ และ `Ctrl+]` เพื่อเปิด link ที่อยู่ใต้ cursor
 
 ---
 
@@ -2159,6 +2173,13 @@ Skill(commit)                    # Skill เฉพาะ
 - **Bash allow rule ไม่ครอบคลุมคำสั่งที่ `xargs` รันแล้ว (breaking)** — rule อย่าง `Bash(rm *)` และ `Bash(sed *)` ไม่ครอบคลุมคำสั่งเหล่านั้นเมื่อรันผ่าน `xargs`: จะถามก่อน หรือถูกปฏิเสธใน `claude -p`
 - **แอป Agent SDK และ Claude Code GitHub Actions (breaking)** — คำสั่ง Bash แบบ read-only ที่มี shell syntax เช่น `$` หรือวงเล็บ ต้องได้ permission จากแอป หรือมี `Bash` allow rule
 - **plan mode ถามคุณบ่อยขึ้นก่อนวางแผน** — ในกรณีที่สิ่งที่คุณต้องการยังไม่ชัดเจน
+
+### 🆕 ใหม่ใน v2.1.348
+
+- **คำสั่งที่มี pipe หรือ `&&` อนุญาตทั้ง session ได้หลัง auto mode บล็อก** — ไม่ใช่แค่ครั้งเดียว
+- **Windows: ตัวตรวจที่ปฏิเสธการ `rm` โฟลเดอร์ home** — เมื่อพิมพ์ตรง ๆ ในคำสั่ง Git Bash แต่ไม่ครอบคลุมใน script, `bash -c` หรือ PowerShell
+- **`claude -p` และโหมด `dontAsk` รันโปรแกรมโดยตรงเมื่อ rule อนุญาตโปรแกรมนั้นแต่ไม่อนุญาตผ่าน `xargs`** — แทนที่จะเลิกทำ
+- **ช่อง note ใน permission prompt ของโหมด screen reader** — เลือกตัวเลือกแล้วกด Tab
 
 ---
 
@@ -2673,6 +2694,13 @@ Skill(commit)                    # Skill เฉพาะ
 - **`/effort` และ `ultrathink` บน Bedrock, Google Cloud และ Claude apps gateway** — กับโมเดลรุ่นใหม่ การเปลี่ยน effort ไม่ทำให้ prompt cache หาย และ `ultrathink` รัน turn นั้นที่ xhigh
 - **gateway hint header** — teammate ใน pane ของ tmux หรือ iTerm2 ส่ง `x-claude-code-request-class: subagent` แทน `main`
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **OpenTelemetry ระบุชื่อ plugin ของ third-party และ skill ของมัน** — ในข้อมูล cost, token และ API request เมื่อคุณ sign in กับ Claude · ถ้าไม่ต้องการให้มีชื่อเหล่านี้ ให้ตั้ง `OTEL_LOG_TOOL_DETAILS=0`
+- **sign out ใน container ที่ mount `.credentials.json` จะ sign out เครื่อง host ด้วย** — และลบ secret ของ plugin ที่ host บันทึกไว้
+- **diff view ไม่แสดงเนื้อหาของไฟล์ที่ git filter ของ repository เองเปลี่ยน** — เช่น notebook ที่ใช้ `nbstripout` ใน session แบบ sandbox, cloud และ Remote Control
+- **Artifact tool เผยแพร่หน้าและไฟล์ได้สูงสุด 23 MiB** — จากเดิม 16 MiB สำหรับหน้าและไฟล์ข้อความ และ 15 MiB สำหรับไฟล์อื่น
+
 ---
 
 ## 7. CLAUDE.md - คำสั่งถาวรสำหรับโปรเจกต์
@@ -2897,6 +2925,10 @@ type: feedback
 ### 🆕 ใหม่ใน v2.1.214
 
 - **timestamp `modified` ใน frontmatter ของ memory** — ไฟล์ memory มี timestamp `modified` แบบ ISO ใน frontmatter แล้ว
+
+### 🆕 ใหม่ใน v2.1.348
+
+- **`MEMORY.md` ไม่ถูกส่งให้ Claude ในฐานะคำสั่งที่ต้องทำตามเป๊ะ ๆ อีกต่อไป** — กฎที่ต้องเคร่งครัดให้ใส่ใน `CLAUDE.md`
 
 ---
 
@@ -3502,6 +3534,11 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **auto mode ตรวจการแก้ script ที่ hook `PreToolUse` และ `PermissionRequest` ของคุณรันด้วย**
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **`attachments` ใน input ของ hook `UserPromptSubmit`** — รูปภาพและเอกสารที่ส่งมากับ prompt พร้อม path ของไฟล์สำหรับแต่ละรูป
+- **`claude -p` เตือนบน stderr เมื่อทำงานต่อทั้งที่ managed hook ล้มเหลว** — คือ hook รันไม่ได้, timeout หรือคืน JSON ที่ไม่ถูกต้อง (บน Windows เฉพาะเมื่อใช้ text output ใน terminal)
+
 ---
 
 ## 11. Skills (คำสั่งที่สร้างเอง)
@@ -3754,6 +3791,10 @@ my-skill/
 
 - **`$N` เป็นเลขหลักเดียวแล้ว** — ราคาอย่าง `$20` ใน skill และ command จึงไม่ถูก argument เขียนทับอีก · argument ลำดับถัดไปให้ใช้ `$ARGUMENTS[10]`
 - **`$N` ที่เขียนต่อจากตัวพิมพ์ใหญ่ 1–2 ตัวจะคงไว้ตามที่เขียน** — เช่น `ID$1` · ให้ใช้ `$ARGUMENTS[1]` แทน
+
+### 🆕 ใหม่ใน v2.1.348
+
+- **`claude -p` และการรันแบบ pipe ปล่อยบรรทัด shell `!` บางส่วนให้ Claude เป็นคนรัน** — คือบรรทัดใน skill และ command ที่ใช้ argument ซึ่ง pipe เข้ามา และเป็นมากกว่าคำธรรมดาคำเดียว · argument ที่คุณเชื่อถือให้ส่งใน prompt แทน
 
 ---
 
@@ -4846,6 +4887,11 @@ claude --plugin-dir ./my-plugin
 - **คำเตือนเมื่อลบ option หรือ secret ที่ plugin บันทึกไว้ไม่ได้** — ตอนลบ plugin marketplace หรือรัน `claude plugin prune`
 - **mod ไม่แสดงบรรทัด routine ใน transcript** — เช่น load และ reload · ความล้มเหลวยังแสดงอยู่
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **การอัปเดต marketplace ไม่ลบงานที่คุณแก้เองและยังไม่ได้ push** — การแก้ในโฟลเดอร์ของ marketplace จะถูกย้ายไป `~/.claude/plugins/.trash` ชั่วระยะหนึ่งแทนการลบ
+- **Mods: `ui.offer` ทำงานก่อนสร้าง prompt suggestion ด้วย** — mod จึงปฏิเสธได้ · ใช้ `place: "toast"` ถ้าต้องการรับเฉพาะ toast
+
 ---
 
 ## 19. Session Management
@@ -5302,6 +5348,8 @@ your-project/
 | `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | ตั้ง `0` เพื่อไม่ให้แสดงการเขียนไฟล์ยาวแบบทยอยขณะเขียน บน Bedrock ใน AWS GovCloud (เมื่อ `ANTHROPIC_BEDROCK_BASE_URL` อ้างถึง host นั้น) *(v2.1.346)* |
 | `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` | ตั้ง `1` เพื่อตัด beta header ทั้งหมดออกจาก request ไป Bedrock, Google Cloud และ Claude apps gateway ถ้า proxy ปฏิเสธ header ที่เพิ่มในเวอร์ชันนี้ *(v2.1.347)* |
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | เพิ่มค่าเพื่อรอ response แรกนานกว่า 5 นาที บน custom base URL, gateway, Bedrock, Vertex และ Foundry *(v2.1.347)* |
+| `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` | เมื่อตั้งค่านี้ `claude -p` จะกู้ `~/.claude.json` ที่เสียหายจาก backup ล่าสุดที่ยังใช้ได้ แทนที่จะจบการทำงาน *(v2.1.348)* |
+| `OTEL_LOG_TOOL_DETAILS` | ตั้ง `0` เพื่อไม่ให้ชื่อ plugin ของ third-party และ skill ของมันอยู่ในข้อมูล cost, token และ API request ของ OpenTelemetry เมื่อคุณ sign in กับ Claude *(v2.1.348)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |
@@ -6660,7 +6708,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.347`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.348`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

@@ -108,6 +108,10 @@ Or use `/memory` to toggle it.
 
 - **`modified` timestamp in memory frontmatter** — memory files now carry an ISO `modified` timestamp in their frontmatter.
 
+### New in v2.1.348
+
+- **`MEMORY.md` is no longer presented to Claude as instructions it must follow exactly** — put strict rules in `CLAUDE.md`.
+
 ---
 
 ---

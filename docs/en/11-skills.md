@@ -265,6 +265,10 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 - **`$N` is now one digit** — so prices such as `$20` in skills and commands are no longer overwritten by arguments; use `$ARGUMENTS[10]` for later ones.
 - **A `$N` written after one or two capitals stays as written** — such as `ID$1`; use `$ARGUMENTS[1]` instead.
 
+### New in v2.1.348
+
+- **`claude -p` and piped runs leave some `!` shell lines for Claude to run** — those in skills and commands that use piped arguments, beyond one plain word. Pass arguments you trust in the prompt instead.
+
 ---
 
 ---

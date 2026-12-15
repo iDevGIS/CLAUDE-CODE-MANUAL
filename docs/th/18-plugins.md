@@ -327,6 +327,11 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **คำเตือนเมื่อลบ option หรือ secret ที่ plugin บันทึกไว้ไม่ได้** — ตอนลบ plugin marketplace หรือรัน `claude plugin prune`
 - **mod ไม่แสดงบรรทัด routine ใน transcript** — เช่น load และ reload · ความล้มเหลวยังแสดงอยู่
 
+### 🆕 ใหม่ใน v2.1.348
+
+- **การอัปเดต marketplace ไม่ลบงานที่คุณแก้เองและยังไม่ได้ push** — การแก้ในโฟลเดอร์ของ marketplace จะถูกย้ายไป `~/.claude/plugins/.trash` ชั่วระยะหนึ่งแทนการลบ
+- **Mods: `ui.offer` ทำงานก่อนสร้าง prompt suggestion ด้วย** — mod จึงปฏิเสธได้ · ใช้ `place: "toast"` ถ้าต้องการรับเฉพาะ toast
+
 ---
 
 ---
