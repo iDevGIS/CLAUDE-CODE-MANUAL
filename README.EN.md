@@ -11,8 +11,8 @@ Covering **Hooks · Skills · MCP · Subagents · Plugins · Headless** and real
 
 [![Made with Claude Code](https://img.shields.io/badge/Made_with-Claude_Code-7B61FF?style=for-the-badge)](https://docs.claude.com/claude-code)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.348-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
-[![Manual](https://img.shields.io/badge/Manual-v1.126.0-22C55E?style=flat-square)](./CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.350-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
+[![Manual](https://img.shields.io/badge/Manual-v1.127.0-22C55E?style=flat-square)](./CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-TH_%2B_EN-3B82F6?style=flat-square)](./README.md)
 [![Obsidian Ready](https://img.shields.io/badge/Obsidian-Ready-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](./docs/en/README.md)
 [![Last commit](https://img.shields.io/github/last-commit/iDevGIS/CLAUDE-CODE-MANUAL?style=flat-square&color=orange)](https://github.com/iDevGIS/CLAUDE-CODE-MANUAL/commits)
@@ -33,7 +33,7 @@ Never used a command line? You can still follow along 👇
 
 ---
 
-## 🆕 What's new — synced to Claude Code `v2.1.348`
+## 🆕 What's new — synced to Claude Code `v2.1.350`
 
 > This manual tracks the latest Claude Code release — it already covers these 👇
 
@@ -195,8 +195,9 @@ Never used a command line? You can still follow along 👇
 | 🧭 **Resume workflows + `/changelog` + auto mode checks sandboxed Bash** | press `p` in `/workflows` to resume a failed or stopped workflow · `/release-notes` is now `/changelog` · `claude login` points to `claude auth login` · managed `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `sandbox.allowNewRepositories` · `sandbox.autoAllowBashIfSandboxed` no longer approves in auto mode · Workforce Identity/Entra ID in `/login` · fast mode draws from usage credits · `model` + `context_window` in hook input · `claude mcp get` hides secrets · `OTEL_LOG_SYSTEM_PROMPTS`, `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` (v2.1.346) |
 | 🧪 **`/eval-builder` + allow what auto mode blocked + `xargs` no longer covered by Bash rules** | `/eval-builder` (beta) tests `/code-review` on past pull requests · `ctrl+x y` / `ctrl+x o` allow an action auto mode blocked · check that refuses to `rm` your home folder, the whole disk or a system folder · `Bash(rm *)`-style rules no longer cover commands run by `xargs` (breaking) · `CLAUDE_CONFIG_DIR` stops loading `~/.claude` instructions (breaking) · TLS refuses non-CA certificates (breaking) · managed `inferenceIdpOidc` sign-in · MCP server skills on other clouds via `disableDirectMcpSkills` · `/remote-control <message>` · `/desktop` for API key/Console accounts · `$N` is one digit in skills · `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`, `CLAUDE_STREAM_IDLE_TIMEOUT_MS` (v2.1.347) |
 | 📎 **Hook `attachments` + config restore + sharper `/code-review`** | `attachments` in `UserPromptSubmit` hook input · `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` restores a damaged `~/.claude.json` in `claude -p` · stderr warning when a managed hook fails · `/code-review` looks for missed bugs and hides minor findings (`--include-nits`, `--include-pre-existing`) · `Shift+Left` / `Ctrl+]` select text and open links in fullscreen · commands with pipes can be allowed for the session after an auto mode block · Windows check that refuses an `rm` of your home folder in Git Bash · `MEMORY.md` is no longer strict instructions · OpenTelemetry names third-party plugins (`OTEL_LOG_TOOL_DETAILS=0` to keep them out) · Artifacts up to 23 MiB (v2.1.348) |
+| 🤖 **64 subagents at once + MCP server events + Claude Platform plugin** | up to 64 subagents run at once in a session (was 20; 32 with 4 GB of memory or less) · subscribe to events from MCP servers (opt-in beta) · Claude Platform plugin searches the Claude API docs · MCP sign-in prompt during a tool call · `CLAUDE_CODE_WEB_SEARCH_MODEL` picks the web search model · sandbox network prompt comes after the turn (`Ctrl+X O` / `Ctrl+X Y`) · long `sleep` commands are no longer blocked · `git status`/`diff`/`log` ask first when you trust only a folder inside the repository · uninstalled plugins in a project's `enabledPlugins` no longer load · OpenTelemetry `api_request` has one event per try (v2.1.349–350) |
 
-> 📋 Full per-version history in [`CHANGELOG.md`](./CHANGELOG.md) — manual references Claude Code `v2.1.348` (manual `v1.126.0`)
+> 📋 Full per-version history in [`CHANGELOG.md`](./CHANGELOG.md) — manual references Claude Code `v2.1.350` (manual `v1.127.0`)
 
 ---
 
@@ -219,7 +220,7 @@ Every topic in English and Thai — switch languages on any page
 <td width="33%" align="center" valign="top">
 
 ### 🔄 Always current
-Tracks Claude Code **v2.1.348** + the Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 lineup
+Tracks Claude Code **v2.1.350** + the Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 lineup
 
 </td>
 </tr>
@@ -279,7 +280,7 @@ This repo is a **Thai and English manual** for [Claude Code](https://docs.claude
 
 The total content spans **5,000+ lines** organized into **26 main topics + 15 bonus atomic notes** (Absolute-Beginners pack, 3 Deep Dives, 3-day Tutorial, Cookbook with 40+ recipes, Cost Management, Security, Use Cases, Tool Comparisons) with CLI examples, config snippets, and real working flows.
 
-> **Claude Code Version:** `2.1.348`
+> **Claude Code Version:** `2.1.350`
 > _The manual references this Claude Code version — some features/flags/commands may change in newer versions._
 
 📕 **Read the full guides:**

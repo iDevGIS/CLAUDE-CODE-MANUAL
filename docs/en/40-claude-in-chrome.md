@@ -130,6 +130,10 @@ For the full security playbook, see [[32-security-best-practices]].
 - **A project's settings files can no longer turn Claude in Chrome on** — use `--chrome`, `/chrome` or your user settings. See [[05-permissions]].
 - **`browser_batch` timeout raised to 90 seconds** — up from 60, before the call is reported as timed out.
 
+### New in v2.1.349
+
+- **Follows the session's permission mode in VS Code** — when Claude in Chrome is enabled by default, auto and bypass mode no longer ask before browser actions. See [[17-ide-integration]].
+
 ---
 
 ---

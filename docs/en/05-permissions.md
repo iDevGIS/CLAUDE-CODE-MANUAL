@@ -420,6 +420,15 @@ Skill(commit)                    # Specific skill
 - **`claude -p` and `dontAsk` mode run the program directly when a rule allows it but not through `xargs`** — instead of giving up.
 - **Note field on permission prompts in screen reader mode** — select an option, then press Tab.
 
+### New in v2.1.349
+
+- **Sandbox network prompt comes after the turn** — a command to a site you haven't allowed now fails at once, and a card asks after the turn. `Ctrl+X O` allows the site for this session, `Ctrl+X Y` always, and Claude retries.
+- **`git status`, `git diff` and `git log` ask first when you trust only a folder inside the repository** — except in auto mode. Trust the repository's top folder, or use `--add-dir ~` if that is your home folder.
+- **Auto mode also asks you about a command it blocked in a subagent** — once the subagent has finished, when connected to Anthropic directly.
+- **Sandboxed sessions ask before a Bash command that sets a variable runs outside the sandbox** — if your shell reads a startup file like `.zshenv` for every command; `claude -p` refuses it.
+- **Sandbox paths that end in a space (macOS, Linux and WSL)** — `allowRead` and `allowWrite` open only that exact name, so remove stray spaces.
+- **Windows: auto mode assumes you have uncommitted work when `git` comes from Cygwin or MSYS2** — to let it check, put Git for Windows first on `PATH`.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

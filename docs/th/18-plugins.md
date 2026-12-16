@@ -332,6 +332,12 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **การอัปเดต marketplace ไม่ลบงานที่คุณแก้เองและยังไม่ได้ push** — การแก้ในโฟลเดอร์ของ marketplace จะถูกย้ายไป `~/.claude/plugins/.trash` ชั่วระยะหนึ่งแทนการลบ
 - **Mods: `ui.offer` ทำงานก่อนสร้าง prompt suggestion ด้วย** — mod จึงปฏิเสธได้ · ใช้ `place: "toast"` ถ้าต้องการรับเฉพาะ toast
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **Claude Platform เป็น plugin ที่มากับระบบ** — ค้นเอกสาร Claude API ให้ระหว่างที่คุณพัฒนา บน Pro, Max และ Ultra ใน session แบบ interactive ใน terminal · ปิดได้ใน `/plugin`
+- **session แบบ interactive ไม่โหลด plugin ที่ยังไม่ได้ติดตั้งจาก `enabledPlugins` ของโปรเจกต์แล้ว** — เมื่อตั้งค่า `extraKnownMarketplaces` ของโปรเจกต์ · ให้ติดตั้ง plugin หรือรัน `/reload-plugins`
+- **ตอน startup จะไม่ดาวน์โหลด plugin บางตัวจาก `enabledPlugins` ของคุณเองแล้ว** — เมื่อมีแค่โปรเจกต์ที่ประกาศ marketplace ของ plugin นั้น หรือโปรเจกต์ตั้ง environment variable เอง · ให้รัน `claude plugin install`
+
 ---
 
 ---

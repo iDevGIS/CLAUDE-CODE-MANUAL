@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.348         │
+│ Welcome to Claude Code v2.1.350         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -1204,7 +1204,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.348
+- run: npm install -g @anthropic-ai/claude-code@2.1.350
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1250,6 +1250,12 @@ claude -p "..."              # ถามเร็ว ๆ
 - **`claude -p` กู้คืน `~/.claude.json` ที่เสียหายได้** — ตั้ง `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` แล้วจะกู้ไฟล์จาก backup ล่าสุดที่ยังใช้ได้ แทนที่จะจบการทำงาน
 - **`claude -p` เตือนบน stderr เมื่อทำงานต่อทั้งที่ managed hook ล้มเหลว** — คือ hook รันไม่ได้, timeout หรือคืน JSON ที่ไม่ถูกต้อง (บน Windows เฉพาะเมื่อใช้ text output ใน terminal)
 - **`claude -p` และ VS Code หยุดก่อนที่บทสนทนาของ Claude plan จะทำต่อด้วย Console API key** — ถ้าจะไปต่อ ใช้ `--fork-session` หรือ `--allow-account-switch` กับ `claude -p` หรือใช้ `/fork` ใน VS Code
+
+### 🆕 ใหม่ใน v2.1.349
+
+- **คำสั่ง background ที่ครบขีดจำกัดสองชั่วโมง** — ใน session แบบ cloud, `claude -p` และ Agent SDK ตอนนี้ Claude รองานที่รันนานต่อได้ หรือสั่งให้งานทำต่อได้
+- **Self-hosted runner: agent ใน repository ที่ชื่อซ้ำกับ agent ที่มากับระบบจะถูกเมินเมื่อไม่มี workspace trust (breaking)** — เช่น `Explore` รวมถึงขีดจำกัด tool และ turn ของมัน · ให้เปลี่ยนชื่อ agent
+- **Self-hosted runner: `--release-idle-session-min` ปล่อย session ที่ค้างรอ permission prompt ของ subagent ที่ซ้อนอยู่ด้วย** — ให้บันทึกงานที่ยังไม่ commit ใน hook `post-session`
 
 ---
 
@@ -2181,6 +2187,15 @@ Skill(commit)                    # Skill เฉพาะ
 - **`claude -p` และโหมด `dontAsk` รันโปรแกรมโดยตรงเมื่อ rule อนุญาตโปรแกรมนั้นแต่ไม่อนุญาตผ่าน `xargs`** — แทนที่จะเลิกทำ
 - **ช่อง note ใน permission prompt ของโหมด screen reader** — เลือกตัวเลือกแล้วกด Tab
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **sandbox ถามเรื่อง network หลังจบ turn** — คำสั่งที่ติดต่อเว็บไซต์ซึ่งยังไม่ได้อนุญาตจะล้มเหลวทันที แล้วมี card ถามหลังจบ turn · `Ctrl+X O` อนุญาตเว็บไซต์นั้นใน session นี้ `Ctrl+X Y` อนุญาตตลอด แล้ว Claude จะลองใหม่
+- **`git status`, `git diff` และ `git log` จะถามก่อน เมื่อคุณ trust แค่โฟลเดอร์ย่อยใน repository** — ยกเว้นใน auto mode · ให้ trust โฟลเดอร์บนสุดของ repository หรือใช้ `--add-dir ~` ถ้าโฟลเดอร์นั้นคือ home
+- **auto mode ถามคุณเรื่องคำสั่งที่มันบล็อกใน subagent ด้วย** — หลังจาก subagent ทำงานเสร็จ เมื่อเชื่อมต่อกับ Anthropic โดยตรง
+- **session แบบ sandbox จะถามก่อนรันคำสั่ง Bash ที่ตั้งค่าตัวแปรนอก sandbox** — ถ้า shell ของคุณอ่านไฟล์ startup อย่าง `.zshenv` ทุกคำสั่ง · ส่วน `claude -p` จะปฏิเสธ
+- **path ของ sandbox ที่ลงท้ายด้วยช่องว่าง (macOS, Linux และ WSL)** — `allowRead` และ `allowWrite` เปิดเฉพาะชื่อที่ตรงกันทุกตัวอักษร ให้ลบช่องว่างที่ติดมาโดยไม่ตั้งใจ
+- **Windows: auto mode ถือว่าคุณมีงานที่ยังไม่ commit เมื่อ `git` มาจาก Cygwin หรือ MSYS2** — ถ้าต้องการให้ตรวจได้ ให้วาง Git for Windows ไว้เป็นอันดับแรกใน `PATH`
+
 ---
 
 ## 6. การตั้งค่า (Configuration)
@@ -2700,6 +2715,14 @@ Skill(commit)                    # Skill เฉพาะ
 - **sign out ใน container ที่ mount `.credentials.json` จะ sign out เครื่อง host ด้วย** — และลบ secret ของ plugin ที่ host บันทึกไว้
 - **diff view ไม่แสดงเนื้อหาของไฟล์ที่ git filter ของ repository เองเปลี่ยน** — เช่น notebook ที่ใช้ `nbstripout` ใน session แบบ sandbox, cloud และ Remote Control
 - **Artifact tool เผยแพร่หน้าและไฟล์ได้สูงสุด 23 MiB** — จากเดิม 16 MiB สำหรับหน้าและไฟล์ข้อความ และ 15 MiB สำหรับไฟล์อื่น
+
+### 🆕 ใหม่ใน v2.1.349
+
+- **เลือก model สำหรับค้นเว็บได้** — `CLAUDE_CODE_WEB_SEARCH_MODEL` กำหนด model ที่ใช้ค้นเว็บและสรุปผลลัพธ์
+- **คำสั่งที่มี `sleep` นาน ๆ รันได้แทนที่จะถูกบล็อก** — ใช้กับทุก provider แล้ว · คำสั่งจะย้ายไป background เมื่อครบ timeout หรือเมื่อคุณส่งข้อความ
+- **session แบบ sandbox รันไฟล์ startup ของ shell ในโฟลเดอร์ว่าง (macOS และ Linux)** — alias และ function ที่มีเฉพาะในโปรเจกต์จะไม่โหลด รวมถึงตัวแปรใน Claude Desktop (ให้ตั้ง `env` ใน settings แทน)
+- **OpenTelemetry `api_request`: หนึ่ง event ต่อการลองหนึ่งครั้ง** — `cost_usd` ไม่รวมการลองครั้งก่อนหน้าแล้ว ถ้าต้องการยอดรวมให้บวกทุก event · `request_status` บอกว่าคำตอบใดจบก่อนกำหนด
+- **prompt suggestion น้อยลงระหว่างที่คุณไม่อยู่** — ใน session แบบ cloud, desktop app และ VS Code จะแสดงน้อยลงหลังจากมี 8 turn ติดกันที่เริ่มโดย background task
 
 ---
 
@@ -3229,6 +3252,11 @@ claude --mcp-config ./mcp.json
 - **MCP tasks ใช้ได้ในที่มากขึ้น** — MCP tasks (tool call ที่รันนาน) ใช้ได้ใน fork, ใน subagent บน VS Code และ Claude Desktop และในทั้งสองแอปบน Bedrock, Vertex, Foundry · `CLAUDE_CODE_DISABLE_MCP_TASKS=1` ใช้ปิด
 - **logout ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — `/logout` และ `claude auth logout` ทำเท่าที่ทำได้ (บาง server จะ sign out คุณจากเครื่องอื่นด้วย) และเตือนพร้อมชื่อ login ของ MCP server ที่เพิกถอนไม่ได้
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **subscribe event จาก MCP server ได้ (beta แบบ opt-in)** — บน Pro, Max และ Ultra · ดู [เอกสาร MCP](https://code.claude.com/docs/en/mcp)
+- **prompt ให้ sign in ระหว่าง tool call** — แสดงเมื่อ MCP server หรือ connector ของ claude.ai ขอการยืนยันตัวตน
+
 ---
 
 ## 10. Hooks (ระบบ Event Handler)
@@ -3538,6 +3566,10 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **`attachments` ใน input ของ hook `UserPromptSubmit`** — รูปภาพและเอกสารที่ส่งมากับ prompt พร้อม path ของไฟล์สำหรับแต่ละรูป
 - **`claude -p` เตือนบน stderr เมื่อทำงานต่อทั้งที่ managed hook ล้มเหลว** — คือ hook รันไม่ได้, timeout หรือคืน JSON ที่ไม่ถูกต้อง (บน Windows เฉพาะเมื่อใช้ text output ใน terminal)
+
+### 🆕 ใหม่ใน v2.1.349
+
+- **hook `PostToolUse` ได้ output น้อยมากหรือไม่ได้เลยจากคำสั่ง `sleep` ที่ย้ายไป background** — `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` เลี่ยงปัญหานี้ได้ แต่จะปิด background task ทั้งหมด
 
 ---
 
@@ -4076,6 +4108,10 @@ subagent สามารถ spawn subagent ของตัวเองได้�
 
 - **plan mode ให้ Claude ตัดสินใจเรื่อง Explore และ Plan agent เอง** — Claude เลือกเองว่าจะใช้หรือไม่ และจะแนะนำ plan mode เฉพาะเมื่อยังไม่ชัดว่าควรใช้แนวทางไหน
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **subagent รันพร้อมกันได้สูงสุด 64 ตัวต่อ session** — จาก default เดิม 20 ตัว · เครื่องที่มีหน่วยความจำไม่เกิน 4 GB ได้ 32 ตัว · ตั้ง `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ถ้าต้องการค่าอื่น
+
 ---
 
 ## 13. Agent Teams (ทีม AI)
@@ -4556,6 +4592,11 @@ cat src/*.ts | claude -p "หา Bug"
 - **argument `prompt` ของคำสั่ง "Open in Side Bar" (VS Code)** — สำหรับ keybinding และ extension
 - **Move up / Move down ในเมนูของ session group (VS Code)**
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **ตัวเลือก `full` ของ `claudeCode.transcriptWidth` (VS Code)** — ให้แชตกว้างเต็ม panel ในหน้าตาแบบใหม่ · แท็บ plan ก็ทำตาม setting นี้แล้ว
+- **Claude in Chrome ทำตาม permission mode ของ session (VS Code)** — เมื่อเปิดใช้เป็นค่า default อยู่ โหมด auto และ bypass จะไม่ถามก่อนทำ action ในเบราว์เซอร์แล้ว
+
 ### JetBrains IDEs
 
 **ติดตั้ง:**
@@ -4891,6 +4932,12 @@ claude --plugin-dir ./my-plugin
 
 - **การอัปเดต marketplace ไม่ลบงานที่คุณแก้เองและยังไม่ได้ push** — การแก้ในโฟลเดอร์ของ marketplace จะถูกย้ายไป `~/.claude/plugins/.trash` ชั่วระยะหนึ่งแทนการลบ
 - **Mods: `ui.offer` ทำงานก่อนสร้าง prompt suggestion ด้วย** — mod จึงปฏิเสธได้ · ใช้ `place: "toast"` ถ้าต้องการรับเฉพาะ toast
+
+### 🆕 ใหม่ใน v2.1.349
+
+- **Claude Platform เป็น plugin ที่มากับระบบ** — ค้นเอกสาร Claude API ให้ระหว่างที่คุณพัฒนา บน Pro, Max และ Ultra ใน session แบบ interactive ใน terminal · ปิดได้ใน `/plugin`
+- **session แบบ interactive ไม่โหลด plugin ที่ยังไม่ได้ติดตั้งจาก `enabledPlugins` ของโปรเจกต์แล้ว** — เมื่อตั้งค่า `extraKnownMarketplaces` ของโปรเจกต์ · ให้ติดตั้ง plugin หรือรัน `/reload-plugins`
+- **ตอน startup จะไม่ดาวน์โหลด plugin บางตัวจาก `enabledPlugins` ของคุณเองแล้ว** — เมื่อมีแค่โปรเจกต์ที่ประกาศ marketplace ของ plugin นั้น หรือโปรเจกต์ตั้ง environment variable เอง · ให้รัน `claude plugin install`
 
 ---
 
@@ -5284,7 +5331,7 @@ your-project/
 | `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` | เพดานจำนวน subagent ที่ spawn ได้ต่อ session; `/clear` รีเซ็ตโควตา — ค่า default 200 ถูกถอดออกใน v2.1.224 แล้ว session ที่รันยาวจึงไม่ปฏิเสธ agent ใหม่ (เพดานจำนวนที่รันพร้อมกันและความลึกยังมีผล) *(v2.1.212, เปลี่ยน v2.1.224)* |
 | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` | ระยะเวลา (ms) ก่อนที่ MCP tool call ที่รันนานจะถูกย้ายไป background อัตโนมัติ (default 2 นาที); ใช้ปิดพฤติกรรมนี้ได้ด้วย *(v2.1.212)* |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | เพดานการตัดข้อความ (default 60 KB) ของ content attribute ใน OpenTelemetry *(v2.1.214)* |
-| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | เพดานจำนวน subagent ที่รันพร้อมกัน (default 20) กันไม่ให้ข้อความเดียว fan out background agent แบบไม่จำกัด *(v2.1.217)* |
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | เพดานจำนวน subagent ที่รันพร้อมกัน (default 64 หรือ 32 เมื่อมีหน่วยความจำไม่เกิน 4 GB · ก่อน v2.1.349 คือ 20) กันไม่ให้ข้อความเดียว fan out background agent แบบไม่จำกัด *(v2.1.217, เปลี่ยนใน v2.1.349)* |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | เพดานความลึกของ subagent ที่ spawn ซ้อนกัน — default 3 ตั้งแต่ v2.1.219 (ช่วง v2.1.217–218 ปิดเป็นค่าเริ่มต้น); ตั้ง `1` เพื่อปิดการซ้อน *(v2.1.217, เปลี่ยน v2.1.219)* |
 | `FORCE_HYPERLINK` | ลิงก์ PR badge ที่ footer เป็น hyperlink คลิกได้แม้ตรวจไม่พบว่า terminal รองรับ (เช่นผ่าน ssh/tmux); ตั้ง `0` เพื่อปิด *(v2.1.217)* · ค่า `false`, `no` และ `off` ตอนนี้ปิด hyperlink แทนที่จะเปิด *(v2.1.314)* |
 | `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` | การ auto-resume ของ turn ที่ถูกขัดจังหวะ; ตั้ง `0` เพื่อปิด — ค่าที่เป็น falsy มีผลจริงตั้งแต่ v2.1.221 *(v2.1.221)* |
@@ -5350,6 +5397,7 @@ your-project/
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | เพิ่มค่าเพื่อรอ response แรกนานกว่า 5 นาที บน custom base URL, gateway, Bedrock, Vertex และ Foundry *(v2.1.347)* |
 | `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` | เมื่อตั้งค่านี้ `claude -p` จะกู้ `~/.claude.json` ที่เสียหายจาก backup ล่าสุดที่ยังใช้ได้ แทนที่จะจบการทำงาน *(v2.1.348)* |
 | `OTEL_LOG_TOOL_DETAILS` | ตั้ง `0` เพื่อไม่ให้ชื่อ plugin ของ third-party และ skill ของมันอยู่ในข้อมูล cost, token และ API request ของ OpenTelemetry เมื่อคุณ sign in กับ Claude *(v2.1.348)* |
+| `CLAUDE_CODE_WEB_SEARCH_MODEL` | model ที่ใช้ค้นเว็บและสรุปผลลัพธ์ *(v2.1.349)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | ตั้ง `1` เพื่อให้ `claude ultrareview` รันได้โดยไม่ต้องผ่าน workspace trust check (เหมือนใส่ `--trust-workspace`) *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | บน Bedrock, Mantle, Vertex และ Foundry ตัว Claude Code จะโหลด model settings จากไฟล์ที่ลงลายเซ็นบน downloads.claude.ai · ตั้ง `off` เพื่อปิด *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | บน Bedrock, Vertex, Foundry และ Mantle ชื่อโมเดลที่ Claude Code ไม่รู้จัก (เช่นชื่อ custom deployment, inference profile ARN) จะใช้ system prompt แบบสั้น แม้ด้านหลังเป็น Sonnet หรือ Haiku · ตั้ง `0` เพื่อคง prompt เต็ม *(v2.1.312)* |
@@ -6708,7 +6756,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.348`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.350`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

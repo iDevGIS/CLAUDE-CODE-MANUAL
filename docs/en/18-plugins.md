@@ -332,6 +332,12 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **Marketplace updates keep your own unpushed changes** — changes in the marketplace's folder go to `~/.claude/plugins/.trash` for a while instead of being deleted.
 - **Mods: `ui.offer` also fires before a prompt suggestion is generated** — so that a mod can decline it; match `place: "toast"` to hear only toasts.
 
+### New in v2.1.349
+
+- **Claude Platform, a built-in plugin** — searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in `/plugin`.
+- **Interactive sessions no longer load uninstalled plugins from a project's `enabledPlugins`** — when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`.
+- **Startup no longer downloads some plugins from your own `enabledPlugins`** — when only the project declares the plugin's marketplace, or the project sets custom environment variables; run `claude plugin install`.
+
 ---
 
 ---

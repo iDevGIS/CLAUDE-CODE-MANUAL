@@ -274,6 +274,10 @@ subagent สามารถ spawn subagent ของตัวเองได้�
 
 - **plan mode ให้ Claude ตัดสินใจเรื่อง Explore และ Plan agent เอง** — Claude เลือกเองว่าจะใช้หรือไม่ และจะแนะนำ plan mode เฉพาะเมื่อยังไม่ชัดว่าควรใช้แนวทางไหน
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **subagent รันพร้อมกันได้สูงสุด 64 ตัวต่อ session** — จาก default เดิม 20 ตัว · เครื่องที่มีหน่วยความจำไม่เกิน 4 GB ได้ 32 ตัว · ตั้ง `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ถ้าต้องการค่าอื่น
+
 ---
 
 ---

@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.348         │
+│ Welcome to Claude Code v2.1.350         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -783,6 +783,12 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 - **`claude -p` เตือนบน stderr เมื่อทำงานต่อทั้งที่ managed hook ล้มเหลว** — คือ hook รันไม่ได้, timeout หรือคืน JSON ที่ไม่ถูกต้อง (บน Windows เฉพาะเมื่อใช้ text output ใน terminal)
 - **`claude -p` และ VS Code หยุดก่อนที่บทสนทนาของ Claude plan จะทำต่อด้วย Console API key** — ถ้าจะไปต่อ ใช้ `--fork-session` หรือ `--allow-account-switch` กับ `claude -p` หรือใช้ `/fork` ใน VS Code
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **คำสั่ง background ที่ครบขีดจำกัดสองชั่วโมง** — ใน session แบบ cloud, `claude -p` และ Agent SDK ตอนนี้ Claude รองานที่รันนานต่อได้ หรือสั่งให้งานทำต่อได้
+- **Self-hosted runner: agent ใน repository ที่ชื่อซ้ำกับ agent ที่มากับระบบจะถูกเมินเมื่อไม่มี workspace trust (breaking)** — เช่น `Explore` รวมถึงขีดจำกัด tool และ turn ของมัน · ให้เปลี่ยนชื่อ agent
+- **Self-hosted runner: `--release-idle-session-min` ปล่อย session ที่ค้างรอ permission prompt ของ subagent ที่ซ้อนอยู่ด้วย** — ให้บันทึกงานที่ยังไม่ commit ใน hook `post-session`
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1154,7 +1160,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.348
+- run: npm install -g @anthropic-ai/claude-code@2.1.350
 ```
 
 ---

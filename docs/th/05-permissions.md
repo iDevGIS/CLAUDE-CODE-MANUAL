@@ -449,6 +449,15 @@ Skill(commit)                    # Skill เฉพาะ
 - **`claude -p` และโหมด `dontAsk` รันโปรแกรมโดยตรงเมื่อ rule อนุญาตโปรแกรมนั้นแต่ไม่อนุญาตผ่าน `xargs`** — แทนที่จะเลิกทำ
 - **ช่อง note ใน permission prompt ของโหมด screen reader** — เลือกตัวเลือกแล้วกด Tab
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **sandbox ถามเรื่อง network หลังจบ turn** — คำสั่งที่ติดต่อเว็บไซต์ซึ่งยังไม่ได้อนุญาตจะล้มเหลวทันที แล้วมี card ถามหลังจบ turn · `Ctrl+X O` อนุญาตเว็บไซต์นั้นใน session นี้ `Ctrl+X Y` อนุญาตตลอด แล้ว Claude จะลองใหม่
+- **`git status`, `git diff` และ `git log` จะถามก่อน เมื่อคุณ trust แค่โฟลเดอร์ย่อยใน repository** — ยกเว้นใน auto mode · ให้ trust โฟลเดอร์บนสุดของ repository หรือใช้ `--add-dir ~` ถ้าโฟลเดอร์นั้นคือ home
+- **auto mode ถามคุณเรื่องคำสั่งที่มันบล็อกใน subagent ด้วย** — หลังจาก subagent ทำงานเสร็จ เมื่อเชื่อมต่อกับ Anthropic โดยตรง
+- **session แบบ sandbox จะถามก่อนรันคำสั่ง Bash ที่ตั้งค่าตัวแปรนอก sandbox** — ถ้า shell ของคุณอ่านไฟล์ startup อย่าง `.zshenv` ทุกคำสั่ง · ส่วน `claude -p` จะปฏิเสธ
+- **path ของ sandbox ที่ลงท้ายด้วยช่องว่าง (macOS, Linux และ WSL)** — `allowRead` และ `allowWrite` เปิดเฉพาะชื่อที่ตรงกันทุกตัวอักษร ให้ลบช่องว่างที่ติดมาโดยไม่ตั้งใจ
+- **Windows: auto mode ถือว่าคุณมีงานที่ยังไม่ commit เมื่อ `git` มาจาก Cygwin หรือ MSYS2** — ถ้าต้องการให้ตรวจได้ ให้วาง Git for Windows ไว้เป็นอันดับแรกใน `PATH`
+
 ---
 
 ---

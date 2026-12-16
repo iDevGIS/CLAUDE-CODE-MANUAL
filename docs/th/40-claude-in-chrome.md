@@ -128,6 +128,10 @@ Claude in Chrome คือการเชื่อม Claude Code เข้า�
 - **ไฟล์ settings ของโปรเจกต์เปิด Claude in Chrome ไม่ได้แล้ว** — ให้ใช้ `--chrome`, `/chrome` หรือ user settings แทน ดู [[05-permissions]]
 - **timeout ของ `browser_batch` เพิ่มเป็น 90 วินาที** — จากเดิม 60 วินาที ก่อนถูกรายงานว่า timeout
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **ทำตาม permission mode ของ session ใน VS Code** — เมื่อเปิด Claude in Chrome เป็นค่า default อยู่ โหมด auto และ bypass จะไม่ถามก่อนทำ action ในเบราว์เซอร์แล้ว ดู [[17-ide-integration]]
+
 ---
 
 ---

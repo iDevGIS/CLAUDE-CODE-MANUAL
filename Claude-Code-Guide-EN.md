@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.348         │
+│ Welcome to Claude Code v2.1.350         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.348
+- run: npm install -g @anthropic-ai/claude-code@2.1.350
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1257,6 +1257,12 @@ claude -p "..."              # quick question
 - **`claude -p` can restore a damaged `~/.claude.json`** — set `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` and it restores the file from its newest good backup instead of exiting.
 - **`claude -p` warns on stderr when it continues although a managed hook failed** — the hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal).
 - **`claude -p` and VS Code stop before a Claude plan's chat continues on a Console API key** — to go on, use `--fork-session` or `--allow-account-switch` with `claude -p`, or `/fork` in VS Code.
+
+### New in v2.1.349
+
+- **Background commands that reach the two-hour limit** — in cloud, `claude -p` and Agent SDK sessions, Claude can now keep waiting for a long job, or resume it.
+- **Self-hosted runner: a repository's agent named like a built-in one is ignored without workspace trust (breaking)** — such as `Explore`, along with its tool and turn limits; rename the agent.
+- **Self-hosted runner: `--release-idle-session-min` also releases a session that waits at a nested subagent's permission prompt** — save uncommitted changes in a `post-session` hook.
 
 ---
 
@@ -2187,6 +2193,15 @@ Skill(commit)                    # Specific skill
 - **`claude -p` and `dontAsk` mode run the program directly when a rule allows it but not through `xargs`** — instead of giving up.
 - **Note field on permission prompts in screen reader mode** — select an option, then press Tab.
 
+### New in v2.1.349
+
+- **Sandbox network prompt comes after the turn** — a command to a site you haven't allowed now fails at once, and a card asks after the turn. `Ctrl+X O` allows the site for this session, `Ctrl+X Y` always, and Claude retries.
+- **`git status`, `git diff` and `git log` ask first when you trust only a folder inside the repository** — except in auto mode. Trust the repository's top folder, or use `--add-dir ~` if that is your home folder.
+- **Auto mode also asks you about a command it blocked in a subagent** — once the subagent has finished, when connected to Anthropic directly.
+- **Sandboxed sessions ask before a Bash command that sets a variable runs outside the sandbox** — if your shell reads a startup file like `.zshenv` for every command; `claude -p` refuses it.
+- **Sandbox paths that end in a space (macOS, Linux and WSL)** — `allowRead` and `allowWrite` open only that exact name, so remove stray spaces.
+- **Windows: auto mode assumes you have uncommitted work when `git` comes from Cygwin or MSYS2** — to let it check, put Git for Windows first on `PATH`.
+
 ---
 
 ## 6. Configuration
@@ -2706,6 +2721,14 @@ Skill(commit)                    # Specific skill
 - **Signing out in a container that mounts `.credentials.json` also signs out the host** — and erases its saved plugin secrets.
 - **Diff views show no content for files that the repository's own git filters change** — such as notebooks under `nbstripout`, in sandboxed, cloud and Remote Control sessions.
 - **The Artifact tool publishes pages and files of up to 23 MiB** — up from 16 MiB for pages and text files and 15 MiB for others.
+
+### New in v2.1.349
+
+- **Choose the model for web searches** — `CLAUDE_CODE_WEB_SEARCH_MODEL` sets the model that runs web searches and summarizes the results.
+- **Commands with a long `sleep` run instead of being blocked** — now on every provider; they move to the background at their timeout, or when you send a message.
+- **Sandboxed sessions run shell startup files in an empty folder (macOS and Linux)** — project-only aliases and functions don't load, nor do variables in Claude Desktop (set `env` in settings instead).
+- **OpenTelemetry `api_request`: one event per try** — `cost_usd` no longer includes earlier tries, so add up every event for a total; `request_status` marks a reply that ended early.
+- **Fewer prompt suggestions while you're away** — in cloud sessions, the desktop app and VS Code they appear less often after 8 turns in a row started by background tasks.
 
 ---
 
@@ -3236,6 +3259,11 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **MCP tasks in more places** — MCP tasks (long-running tool calls) now work in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off.
 - **Logging out asks MCP servers to revoke recently used logins** — `/logout` and `claude auth logout` do this where possible (some servers also sign you out on your other computers), and warn with the names of the MCP server logins that could not be revoked.
 
+### New in v2.1.349
+
+- **Subscribe to events from MCP servers (opt-in beta)** — on Pro, Max and Ultra; see the [MCP docs](https://code.claude.com/docs/en/mcp).
+- **Sign-in prompt during a tool call** — shown when an MCP server or a claude.ai connector asks for authentication.
+
 ---
 
 ## 10. Hooks (Event Handler System)
@@ -3482,6 +3510,10 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 
 - **`attachments` in the input of `UserPromptSubmit` hooks** — the images and documents sent with the prompt, with a file path for each image.
 - **`claude -p` warns on stderr when it continues although a managed hook failed** — the hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal).
+
+### New in v2.1.349
+
+- **`PostToolUse` hooks get little or no output from a `sleep` command that moves to the background** — `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this, but turns off all background tasks.
 
 ### Configuring Hooks
 
@@ -4083,6 +4115,10 @@ Subagents can now spawn their **own** subagents, up to **5 levels deep** (foregr
 
 - **Plan mode decides on Explore and Plan agents** — Claude now decides whether to use them, and suggests plan mode only when the right approach is unclear.
 
+### New in v2.1.349
+
+- **Up to 64 subagents run at once in a session** — the default limit was 20; it is 32 on machines with 4 GB of memory or less. Set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another.
+
 ---
 
 ## 13. Agent Teams
@@ -4567,6 +4603,11 @@ cat src/*.ts | claude -p "find bugs"
 - **A `prompt` argument for "Open in Side Bar" (VS Code)** — for keybindings and extensions.
 - **Move up and Move down in a session group's menu (VS Code).**
 
+### New in v2.1.349
+
+- **`full` option for `claudeCode.transcriptWidth` (VS Code)** — lets the chat fill the panel in the new look; the plan tab now follows this setting too.
+- **Claude in Chrome follows the session's permission mode (VS Code)** — when it's enabled by default, auto and bypass mode no longer ask before browser actions.
+
 ### JetBrains IDEs
 
 **Install:**
@@ -4902,6 +4943,12 @@ claude --plugin-dir ./my-plugin
 
 - **Marketplace updates keep your own unpushed changes** — changes in the marketplace's folder go to `~/.claude/plugins/.trash` for a while instead of being deleted.
 - **Mods: `ui.offer` also fires before a prompt suggestion is generated** — so that a mod can decline it; match `place: "toast"` to hear only toasts.
+
+### New in v2.1.349
+
+- **Claude Platform, a built-in plugin** — searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in `/plugin`.
+- **Interactive sessions no longer load uninstalled plugins from a project's `enabledPlugins`** — when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`.
+- **Startup no longer downloads some plugins from your own `enabledPlugins`** — when only the project declares the plugin's marketplace, or the project sets custom environment variables; run `claude plugin install`.
 
 ---
 
@@ -5295,7 +5342,7 @@ your-project/
 | `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` | Per-session cap on subagent spawns; `/clear` resets the budget. The default cap of 200 was removed in v2.1.224 — long sessions no longer refuse new agents (concurrency and depth limits still apply). *(v2.1.212, changed v2.1.224)* |
 | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` | Threshold (ms) before a long-running MCP tool call moves to the background automatically (default 2 minutes); also disables the behavior. *(v2.1.212)* |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | Truncation limit (default 60 KB) for OpenTelemetry content attributes. *(v2.1.214)* |
-| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Cap on concurrently-running subagents (default 20), so one message can't fan out unbounded background agents. *(v2.1.217)* |
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Cap on concurrently-running subagents (default 64, or 32 with 4 GB of memory or less; 20 before v2.1.349), so one message can't fan out unbounded background agents. *(v2.1.217, changed v2.1.349)* |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | Cap on nested-subagent spawn depth — default 3 since v2.1.219 (nesting was off by default in v2.1.217–218); set `1` to disable nesting. *(v2.1.217, changed v2.1.219)* |
 | `FORCE_HYPERLINK` | Footer PR badge links render as clickable hyperlinks even when terminal support can't be detected (e.g. over ssh/tmux); set `0` to opt out. *(v2.1.217)* `false`, `no` and `off` now turn hyperlinks off instead of on. *(v2.1.314)* |
 | `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` | Auto-resume of an interrupted turn; set `0` to disable — falsy values are honored since v2.1.221. *(v2.1.221)* |
@@ -5361,6 +5408,7 @@ your-project/
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Raise it to wait longer than 5 minutes for a first response on custom base URLs, gateways, Bedrock, Vertex and Foundry. *(v2.1.347)* |
 | `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` | When set, `claude -p` restores a damaged `~/.claude.json` from its newest good backup instead of exiting. *(v2.1.348)* |
 | `OTEL_LOG_TOOL_DETAILS` | Set `0` to keep the names of third-party plugins and their skills out of OpenTelemetry cost, token and API request data when you're signed in to Claude. *(v2.1.348)* |
+| `CLAUDE_CODE_WEB_SEARCH_MODEL` | Model that runs web searches and summarizes the results. *(v2.1.349)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |
@@ -6722,7 +6770,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.348`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.350`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

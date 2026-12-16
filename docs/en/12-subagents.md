@@ -274,6 +274,10 @@ Subagents can now spawn their **own** subagents, up to **5 levels deep** (foregr
 
 - **Plan mode decides on Explore and Plan agents** — Claude now decides whether to use them, and suggests plan mode only when the right approach is unclear.
 
+### New in v2.1.349
+
+- **Up to 64 subagents run at once in a session** — the default limit was 20; it is 32 on machines with 4 GB of memory or less. Set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another.
+
 ---
 
 ---

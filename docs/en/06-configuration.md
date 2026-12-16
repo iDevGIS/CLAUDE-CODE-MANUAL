@@ -545,6 +545,14 @@ Set the `model` key to any of these (newest → cheapest):
 - **Diff views show no content for files that the repository's own git filters change** — such as notebooks under `nbstripout`, in sandboxed, cloud and Remote Control sessions.
 - **The Artifact tool publishes pages and files of up to 23 MiB** — up from 16 MiB for pages and text files and 15 MiB for others.
 
+### New in v2.1.349
+
+- **Choose the model for web searches** — `CLAUDE_CODE_WEB_SEARCH_MODEL` sets the model that runs web searches and summarizes the results.
+- **Commands with a long `sleep` run instead of being blocked** — now on every provider; they move to the background at their timeout, or when you send a message.
+- **Sandboxed sessions run shell startup files in an empty folder (macOS and Linux)** — project-only aliases and functions don't load, nor do variables in Claude Desktop (set `env` in settings instead).
+- **OpenTelemetry `api_request`: one event per try** — `cost_usd` no longer includes earlier tries, so add up every event for a total; `request_status` marks a reply that ended early.
+- **Fewer prompt suggestions while you're away** — in cloud sessions, the desktop app and VS Code they appear less often after 8 turns in a row started by background tasks.
+
 ---
 
 ---

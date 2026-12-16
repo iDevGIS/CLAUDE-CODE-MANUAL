@@ -110,6 +110,11 @@ related:
 - **A `prompt` argument for "Open in Side Bar" (VS Code)** — for keybindings and extensions.
 - **Move up and Move down in a session group's menu (VS Code).**
 
+### New in v2.1.349
+
+- **`full` option for `claudeCode.transcriptWidth` (VS Code)** — lets the chat fill the panel in the new look; the plan tab now follows this setting too.
+- **Claude in Chrome follows the session's permission mode (VS Code)** — when it's enabled by default, auto and bypass mode no longer ask before browser actions.
+
 ### JetBrains IDEs
 
 **Install:**

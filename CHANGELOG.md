@@ -25,6 +25,32 @@
 
 ---
 
+## [1.127.0] — 2026-12-17
+
+### Compatibility
+- **Claude Code:** `v2.1.350+` (ครอบคลุม delta ของ 2.1.349 และ 2.1.350 — 2.1.350 มีแต่ bug fix)
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.349": Claude รอหรือทำงาน background ที่ครบขีดจำกัดสองชั่วโมงต่อได้ใน cloud / `claude -p` / Agent SDK · self-hosted runner เมิน agent ที่ชื่อซ้ำกับ agent ที่มากับระบบเมื่อไม่มี workspace trust (breaking) · `--release-idle-session-min` ครอบคลุม permission prompt ของ subagent ที่ซ้อนอยู่
+- **ch.05 Permissions** — section "New in v2.1.349": sandbox ถามเรื่อง network หลังจบ turn · `git status` / `diff` / `log` ถามก่อนเมื่อ trust แค่โฟลเดอร์ย่อยของ repository · auto mode ถามเรื่องคำสั่งที่บล็อกใน subagent · คำสั่งที่ตั้งตัวแปรนอก sandbox · path ของ sandbox ที่ลงท้ายด้วยช่องว่าง · `git` จาก Cygwin/MSYS2 บน Windows
+- **ch.06 Configuration** — section "New in v2.1.349": `CLAUDE_CODE_WEB_SEARCH_MODEL` · คำสั่ง `sleep` นาน ๆ ไม่ถูกบล็อก · ไฟล์ startup ของ shell รันในโฟลเดอร์ว่างใน sandbox · OpenTelemetry `api_request` หนึ่ง event ต่อการลองหนึ่งครั้ง · prompt suggestion น้อยลงระหว่าง background task
+- **ch.09 MCP** — section "New in v2.1.349": subscribe event จาก MCP server (beta แบบ opt-in) · prompt ให้ sign in ระหว่าง tool call
+- **ch.10 Hooks** — section "New in v2.1.349": `PostToolUse` ได้ output น้อยมากหรือไม่ได้เลยจากคำสั่ง `sleep` ที่ย้ายไป background
+- **ch.12 Subagents** — section "New in v2.1.349": จำนวน subagent ที่รันพร้อมกันเพิ่มจาก 20 เป็น 64 (32 เมื่อมีหน่วยความจำไม่เกิน 4 GB)
+- **ch.17 IDE Integration** — section "New in v2.1.349": ตัวเลือก `full` ของ `claudeCode.transcriptWidth` · Claude in Chrome ทำตาม permission mode ของ session ใน VS Code (มีใน atomic ch.40 ด้วย)
+- **ch.18 Plugins** — section "New in v2.1.349": plugin Claude Platform · การโหลดและดาวน์โหลด plugin จาก `enabledPlugins` ที่เปลี่ยนไป
+- **ch.23 Environment Variables** — แถวใหม่ `CLAUDE_CODE_WEB_SEARCH_MODEL`
+- README / README.EN — แถว What's-new (v2.1.349–350)
+
+### Changed
+- **ch.23 Environment Variables** — ค่า default ของ `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` จาก 20 เป็น 64 (หรือ 32)
+- Version strings `2.1.348` → `2.1.350` (welcome banner, npm pin, badges, tutorial, ProjectEx2 compatibility)
+
+### Why
+- Sync กับ Claude Code `v2.1.350` — เพดาน subagent ใหม่, event จาก MCP server, พฤติกรรมใหม่ของ sandbox และการโหลด plugin (ส่วนที่เหลือเป็น bug fix / UI polish · การถอด `/design-login`, `/design consent`, `/design revoke` และการเปลี่ยน `/design-sync` ไม่กระทบคู่มือเพราะไม่ได้เขียนถึงไว้)
+
+---
+
 ## [1.126.0] — 2026-12-16
 
 ### Compatibility
@@ -2841,6 +2867,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.127.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.126.0...v1.127.0
 [1.126.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.125.0...v1.126.0
 [1.125.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.124.0...v1.125.0
 [1.124.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.123.0...v1.124.0

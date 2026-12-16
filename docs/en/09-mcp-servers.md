@@ -310,6 +310,11 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **MCP tasks in more places** — MCP tasks (long-running tool calls) now work in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off.
 - **Logging out asks MCP servers to revoke recently used logins** — `/logout` and `claude auth logout` do this where possible (some servers also sign you out on your other computers), and warn with the names of the MCP server logins that could not be revoked.
 
+### New in v2.1.349
+
+- **Subscribe to events from MCP servers (opt-in beta)** — on Pro, Max and Ultra; see the [MCP docs](https://code.claude.com/docs/en/mcp).
+- **Sign-in prompt during a tool call** — shown when an MCP server or a claude.ai connector asks for authentication.
+
 ---
 
 ---

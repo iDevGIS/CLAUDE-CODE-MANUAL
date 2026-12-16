@@ -545,6 +545,14 @@ related:
 - **diff view ไม่แสดงเนื้อหาของไฟล์ที่ git filter ของ repository เองเปลี่ยน** — เช่น notebook ที่ใช้ `nbstripout` ใน session แบบ sandbox, cloud และ Remote Control
 - **Artifact tool เผยแพร่หน้าและไฟล์ได้สูงสุด 23 MiB** — จากเดิม 16 MiB สำหรับหน้าและไฟล์ข้อความ และ 15 MiB สำหรับไฟล์อื่น
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **เลือก model สำหรับค้นเว็บได้** — `CLAUDE_CODE_WEB_SEARCH_MODEL` กำหนด model ที่ใช้ค้นเว็บและสรุปผลลัพธ์
+- **คำสั่งที่มี `sleep` นาน ๆ รันได้แทนที่จะถูกบล็อก** — ใช้กับทุก provider แล้ว · คำสั่งจะย้ายไป background เมื่อครบ timeout หรือเมื่อคุณส่งข้อความ
+- **session แบบ sandbox รันไฟล์ startup ของ shell ในโฟลเดอร์ว่าง (macOS และ Linux)** — alias และ function ที่มีเฉพาะในโปรเจกต์จะไม่โหลด รวมถึงตัวแปรใน Claude Desktop (ให้ตั้ง `env` ใน settings แทน)
+- **OpenTelemetry `api_request`: หนึ่ง event ต่อการลองหนึ่งครั้ง** — `cost_usd` ไม่รวมการลองครั้งก่อนหน้าแล้ว ถ้าต้องการยอดรวมให้บวกทุก event · `request_status` บอกว่าคำตอบใดจบก่อนกำหนด
+- **prompt suggestion น้อยลงระหว่างที่คุณไม่อยู่** — ใน session แบบ cloud, desktop app และ VS Code จะแสดงน้อยลงหลังจากมี 8 turn ติดกันที่เริ่มโดย background task
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

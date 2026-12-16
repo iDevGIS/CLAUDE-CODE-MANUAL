@@ -63,7 +63,7 @@ related:
 | `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` | Per-session cap on subagent spawns; `/clear` resets the budget. The default cap of 200 was removed in v2.1.224 — long sessions no longer refuse new agents (concurrency and depth limits still apply). *(v2.1.212, changed v2.1.224)* |
 | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` | Threshold (ms) before a long-running MCP tool call moves to the background automatically (default 2 minutes); also disables the behavior. *(v2.1.212)* |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | Truncation limit (default 60 KB) for OpenTelemetry content attributes. *(v2.1.214)* |
-| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Cap on concurrently-running subagents (default 20), so one message can't fan out unbounded background agents. *(v2.1.217)* |
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Cap on concurrently-running subagents (default 64, or 32 with 4 GB of memory or less; 20 before v2.1.349), so one message can't fan out unbounded background agents. *(v2.1.217, changed v2.1.349)* |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | Cap on nested-subagent spawn depth — default 3 since v2.1.219 (nesting was off by default in v2.1.217–218); set `1` to disable nesting. *(v2.1.217, changed v2.1.219)* |
 | `FORCE_HYPERLINK` | Footer PR badge links render as clickable hyperlinks even when terminal support can't be detected (e.g. over ssh/tmux); set `0` to opt out. *(v2.1.217)* `false`, `no` and `off` now turn hyperlinks off instead of on. *(v2.1.314)* |
 | `CLAUDE_CODE_RESUME_INTERRUPTED_TURN` | Auto-resume of an interrupted turn; set `0` to disable — falsy values are honored since v2.1.221. *(v2.1.221)* |
@@ -129,6 +129,7 @@ related:
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Raise it to wait longer than 5 minutes for a first response on custom base URLs, gateways, Bedrock, Vertex and Foundry. *(v2.1.347)* |
 | `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` | When set, `claude -p` restores a damaged `~/.claude.json` from its newest good backup instead of exiting. *(v2.1.348)* |
 | `OTEL_LOG_TOOL_DETAILS` | Set `0` to keep the names of third-party plugins and their skills out of OpenTelemetry cost, token and API request data when you're signed in to Claude. *(v2.1.348)* |
+| `CLAUDE_CODE_WEB_SEARCH_MODEL` | Model that runs web searches and summarizes the results. *(v2.1.349)* |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set `1` to let `claude ultrareview` run without the workspace trust check (same as passing `--trust-workspace`). See [[02-cli-commands]]. *(v2.1.309)* |
 | `CLAUDE_CODE_MODEL_CATALOG` | On Bedrock, Mantle, Vertex and Foundry, Claude Code loads model settings from a signed file on downloads.claude.ai; set `off` to turn this off. *(v2.1.311)* |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | On Bedrock, Vertex, Foundry and Mantle, model names Claude Code doesn't recognize (custom deployment names, inference profile ARNs) use the shorter system prompt even when they front Sonnet or Haiku; set `0` to keep the full prompt. *(v2.1.312)* |

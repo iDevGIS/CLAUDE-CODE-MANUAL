@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.348         │
+│ Welcome to Claude Code v2.1.350         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -783,6 +783,12 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 - **`claude -p` warns on stderr when it continues although a managed hook failed** — the hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal).
 - **`claude -p` and VS Code stop before a Claude plan's chat continues on a Console API key** — to go on, use `--fork-session` or `--allow-account-switch` with `claude -p`, or `/fork` in VS Code.
 
+### New in v2.1.349
+
+- **Background commands that reach the two-hour limit** — in cloud, `claude -p` and Agent SDK sessions, Claude can now keep waiting for a long job, or resume it.
+- **Self-hosted runner: a repository's agent named like a built-in one is ignored without workspace trust (breaking)** — such as `Explore`, along with its tool and turn limits; rename the agent.
+- **Self-hosted runner: `--release-idle-session-min` also releases a session that waits at a nested subagent's permission prompt** — save uncommitted changes in a `post-session` hook.
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1154,7 +1160,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.348
+- run: npm install -g @anthropic-ai/claude-code@2.1.350
 ```
 
 ---

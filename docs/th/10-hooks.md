@@ -325,6 +325,10 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 - **`attachments` ใน input ของ hook `UserPromptSubmit`** — รูปภาพและเอกสารที่ส่งมากับ prompt พร้อม path ของไฟล์สำหรับแต่ละรูป
 - **`claude -p` เตือนบน stderr เมื่อทำงานต่อทั้งที่ managed hook ล้มเหลว** — คือ hook รันไม่ได้, timeout หรือคืน JSON ที่ไม่ถูกต้อง (บน Windows เฉพาะเมื่อใช้ text output ใน terminal)
 
+#### 🆕 ใหม่ใน v2.1.349
+
+- **hook `PostToolUse` ได้ output น้อยมากหรือไม่ได้เลยจากคำสั่ง `sleep` ที่ย้ายไป background** — `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` เลี่ยงปัญหานี้ได้ แต่จะปิด background task ทั้งหมด
+
 ---
 
 ---

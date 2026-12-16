@@ -310,6 +310,11 @@ claude --mcp-config ./mcp.json
 - **MCP tasks ใช้ได้ในที่มากขึ้น** — MCP tasks (tool call ที่รันนาน) ใช้ได้ใน fork, ใน subagent บน VS Code และ Claude Desktop และในทั้งสองแอปบน Bedrock, Vertex, Foundry · `CLAUDE_CODE_DISABLE_MCP_TASKS=1` ใช้ปิด
 - **logout ขอให้ MCP server เพิกถอน login ที่เพิ่งใช้** — `/logout` และ `claude auth logout` ทำเท่าที่ทำได้ (บาง server จะ sign out คุณจากเครื่องอื่นด้วย) และเตือนพร้อมชื่อ login ของ MCP server ที่เพิกถอนไม่ได้
 
+### 🆕 ใหม่ใน v2.1.349
+
+- **subscribe event จาก MCP server ได้ (beta แบบ opt-in)** — บน Pro, Max และ Ultra · ดู [เอกสาร MCP](https://code.claude.com/docs/en/mcp)
+- **prompt ให้ sign in ระหว่าง tool call** — แสดงเมื่อ MCP server หรือ connector ของ claude.ai ขอการยืนยันตัวตน
+
 ---
 
 ---
