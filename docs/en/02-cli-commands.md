@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.351         │
+│ Welcome to Claude Code v2.1.352         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -789,6 +789,11 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 - **Self-hosted runner: a repository's agent named like a built-in one is ignored without workspace trust (breaking)** — such as `Explore`, along with its tool and turn limits; rename the agent.
 - **Self-hosted runner: `--release-idle-session-min` also releases a session that waits at a nested subagent's permission prompt** — save uncommitted changes in a `post-session` hook.
 
+### New in v2.1.352
+
+- **Folder trust in `claude remote-control` and `claude ultrareview`** — the question is now a menu that starts on No.
+- **Self-hosted runner (breaking)** — log text changed: `may be severed` and `NOT reaching the child` are gone; look for `WARNING` lines with `NOT delivered` or `never acked`. `EnterWorktree`, with workspace trust, refuses a submodule or a repository the session didn't start with; use `cd`, or add `--add-dir <path>` in your wrapper. New log warnings cover a broken `managed-mcp.json`, invalid managed settings, `mcpServers` in `settings.json` (ignored there), and a host's MCP server that fails or needs a sign-in.
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1160,7 +1165,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.351
+- run: npm install -g @anthropic-ai/claude-code@2.1.352
 ```
 
 ---

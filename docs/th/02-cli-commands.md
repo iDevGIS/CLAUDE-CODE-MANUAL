@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.351         │
+│ Welcome to Claude Code v2.1.352         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -789,6 +789,11 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 - **Self-hosted runner: agent ใน repository ที่ชื่อซ้ำกับ agent ที่มากับระบบจะถูกเมินเมื่อไม่มี workspace trust (breaking)** — เช่น `Explore` รวมถึงขีดจำกัด tool และ turn ของมัน · ให้เปลี่ยนชื่อ agent
 - **Self-hosted runner: `--release-idle-session-min` ปล่อย session ที่ค้างรอ permission prompt ของ subagent ที่ซ้อนอยู่ด้วย** — ให้บันทึกงานที่ยังไม่ commit ใน hook `post-session`
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **คำถาม folder trust ของ `claude remote-control` และ `claude ultrareview`** — เปลี่ยนเป็นเมนูที่เริ่มต้นที่ No
+- **Self-hosted runner (breaking)** — ข้อความ log เปลี่ยน: `may be severed` และ `NOT reaching the child` หายไปแล้ว ให้ดูบรรทัด `WARNING` ที่มี `NOT delivered` หรือ `never acked` แทน · `EnterWorktree` (เมื่อมี workspace trust) ปฏิเสธ submodule หรือ repository ที่ session ไม่ได้เริ่มด้วย ให้ใช้ `cd` หรือเพิ่ม `--add-dir <path>` ใน wrapper · มี log warning ใหม่สำหรับ `managed-mcp.json` ที่พัง, managed settings ที่ไม่ถูกต้อง, `mcpServers` ใน `settings.json` (ถูกเมินที่นั่น) และ MCP server ของ host ที่ล้มหรือต้อง sign-in
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1160,7 +1165,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.351
+- run: npm install -g @anthropic-ai/claude-code@2.1.352
 ```
 
 ---

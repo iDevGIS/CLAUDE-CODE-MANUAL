@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.351         │
+│ Welcome to Claude Code v2.1.352         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -1204,7 +1204,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.351
+- run: npm install -g @anthropic-ai/claude-code@2.1.352
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1256,6 +1256,11 @@ claude -p "..."              # ถามเร็ว ๆ
 - **คำสั่ง background ที่ครบขีดจำกัดสองชั่วโมง** — ใน session แบบ cloud, `claude -p` และ Agent SDK ตอนนี้ Claude รองานที่รันนานต่อได้ หรือสั่งให้งานทำต่อได้
 - **Self-hosted runner: agent ใน repository ที่ชื่อซ้ำกับ agent ที่มากับระบบจะถูกเมินเมื่อไม่มี workspace trust (breaking)** — เช่น `Explore` รวมถึงขีดจำกัด tool และ turn ของมัน · ให้เปลี่ยนชื่อ agent
 - **Self-hosted runner: `--release-idle-session-min` ปล่อย session ที่ค้างรอ permission prompt ของ subagent ที่ซ้อนอยู่ด้วย** — ให้บันทึกงานที่ยังไม่ commit ใน hook `post-session`
+
+### 🆕 ใหม่ใน v2.1.352
+
+- **คำถาม folder trust ของ `claude remote-control` และ `claude ultrareview`** — เปลี่ยนเป็นเมนูที่เริ่มต้นที่ No
+- **Self-hosted runner (breaking)** — ข้อความ log เปลี่ยน: `may be severed` และ `NOT reaching the child` หายไปแล้ว ให้ดูบรรทัด `WARNING` ที่มี `NOT delivered` หรือ `never acked` แทน · `EnterWorktree` (เมื่อมี workspace trust) ปฏิเสธ submodule หรือ repository ที่ session ไม่ได้เริ่มด้วย ให้ใช้ `cd` หรือเพิ่ม `--add-dir <path>` ใน wrapper · มี log warning ใหม่สำหรับ `managed-mcp.json` ที่พัง, managed settings ที่ไม่ถูกต้อง, `mcpServers` ใน `settings.json` (ถูกเมินที่นั่น) และ MCP server ของ host ที่ล้มหรือต้อง sign-in
 
 ---
 
@@ -1619,6 +1624,13 @@ claude -p "..."              # ถามเร็ว ๆ
 
 - **`/code-review` มองหา bug ที่หลุดรอด และซ่อน finding เล็กน้อย** — ใน terminal และ cloud บน Opus 5.5 และ Fable ที่ effort ต่ำกว่า max · ใช้ `--include-nits` หรือ `--include-pre-existing` เพื่อแสดง
 
+### 🆕 ใหม่ใน v2.1.352
+- **`/code-review --stack`** — รีวิว branch พร้อม branch ที่มันซ้อนอยู่ในรันเดียว จัดกลุ่ม finding ตาม branch · ใช้คู่ `--comment` แต่ละ finding จะไปลง pull request ของ branch นั้น ๆ
+- **`/code-review` ใน `claude -p` และ VS Code** — บน Opus 5.5 และ Fable ที่ effort ต่ำกว่า max จะเน้นหาบั๊กที่หลุดและซ่อน finding เล็ก ๆ · ใช้ `--include-nits` หรือ `--include-pre-existing` เพื่อแสดง
+- **`/diff` มีแท็บแยกตาม repository** — แท็บละ repo ของ session (เช่น repo ที่เพิ่มด้วย `/add-dir`) และใช้ได้กับ session ที่เริ่มในโฟลเดอร์ที่มีหลาย repository
+- **`/mcp` แสดง server ใน `.mcp.json` ที่รออนุมัติหรือถูกปฏิเสธ** — พร้อมบอกว่าต้องทำอะไรกับแต่ละตัว
+- **warning ใหม่ใน `/doctor` และ `claude doctor`** — เมื่อบริการ file-watching ของ macOS ใช้ memory มากเกินไป หรือ shell เริ่มช้าแม้ไม่มีไฟล์ startup
+
 ---
 
 ## 4. คีย์ลัด (Keyboard Shortcuts)
@@ -1747,6 +1759,13 @@ claude -p "..."              # ถามเร็ว ๆ
 ### 🆕 ใหม่ใน v2.1.348
 
 - **เลือกข้อความและเปิด link ด้วยคีย์บอร์ดในโหมด fullscreen** — กด `Shift+Left` ตอน prompt ว่างเพื่อแสดง cursor สำหรับเลือกข้อความ และ `Ctrl+]` เพื่อเปิด link ที่อยู่ใต้ cursor
+
+### 🆕 ใหม่ใน v2.1.352
+
+- **กฎ deny และ ask ระดับ parameter เดียวของ MCP tool** — ไฟล์ settings รับกฎแบบ `mcp__github__create_pull_request(repo:acme*)` ได้แล้ว
+- **`sandbox.network.allowLocalPorts`** — ให้คำสั่งใน sandbox บน macOS ต่อ localhost port ที่ระบุได้
+- **auto mode บล็อก recursive delete ที่ safety check ติดธงแม้มี ask rule ครอบอยู่** — ในที่ที่คุณอนุญาตคำสั่งที่ถูกบล็อกได้ prompt ของ rule จะเปิดขึ้นเมื่อคุณอนุญาตให้ลองใหม่
+- **`fetch` และ `https` ของ Node ใน sandbox (macOS และ Linux)** — ถ้าต่อ host ที่อนุญาตไม่ได้ Claude จะถูกบอกให้ลองใหม่ด้วย `NODE_USE_ENV_PROXY=1` ซึ่ง sandbox auto-allow ยอมรับแล้ว
 
 ---
 
@@ -2724,6 +2743,16 @@ Skill(commit)                    # Skill เฉพาะ
 - **OpenTelemetry `api_request`: หนึ่ง event ต่อการลองหนึ่งครั้ง** — `cost_usd` ไม่รวมการลองครั้งก่อนหน้าแล้ว ถ้าต้องการยอดรวมให้บวกทุก event · `request_status` บอกว่าคำตอบใดจบก่อนกำหนด
 - **prompt suggestion น้อยลงระหว่างที่คุณไม่อยู่** — ใน session แบบ cloud, desktop app และ VS Code จะแสดงน้อยลงหลังจากมี 8 turn ติดกันที่เริ่มโดย background task
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **managed setting `pluginRedirects`** — องค์กรย้ายผู้ใช้จาก plugin หนึ่งไปยังสำเนาที่ตรวจแล้วใน marketplace ที่องค์กรดูแลได้ โดยคงสถานะเปิดใช้งานและ option ที่ไม่ใช่ความลับไว้
+- **Fast mode (`/fast`) บน Claude Models on Google Cloud (Anthropic managed)** — สำหรับ Opus 5.5 และ Fable ตัวใหม่สุด ยกเว้นใน Claude Desktop · ถ้าถูกปฏิเสธจะกลับไปความเร็วปกติ
+- **`wheelScrollAccelerationEnabled` ปิดเป็นค่าเริ่มต้นใน Terminal.app, Ghostty และ Rex** — ตั้งเป็น `true` เพื่อเปิด scroll acceleration ใน fullscreen กลับมา
+- **กฎ proxy ควร match prefix `/v1/messages`** — session Pro, Max และ Ultra ที่ตั้ง certificate หรือ TLS เองจะส่ง request ของ model บางส่วนไปที่ path ใต้ `/v1/messages/` แล้ว · ตั้งแต่ 5 มกราคม 2027 หรือหลังจากนั้น subscription แบบเสียเงินทั้งหมดที่อยู่หลัง proxy หรือ custom CA จะเป็นแบบนี้
+- **Claude apps gateway ใช้ Opus และ Sonnet ใหม่สุดที่ gateway มี** — `/model` แสดงเวอร์ชัน Opus, Sonnet และ Haiku ที่ gateway มีให้ · ถ้าจะอยู่กับรุ่นเก่า ให้ตั้ง `ANTHROPIC_DEFAULT_OPUS_MODEL` หรือ `ANTHROPIC_DEFAULT_SONNET_MODEL`
+- **แท็บ Claude ใน Claude Desktop บน third-party provider** — auto-compact ที่ window 500K บน Sonnet 5.5 และ Haiku 5.5 (เดิม 1M) · admin ตั้ง `autoCompactWindow` เพื่อเปลี่ยนได้
+- **warning ตอนเริ่มเมื่อ `CLAUDE_CONFIG_DIR` ขึ้นต้นด้วย `~`** — มันไม่ถูก expand ทำให้แต่ละโปรเจกต์ได้โฟลเดอร์ config แยกของตัวเอง
+
 ---
 
 ## 7. CLAUDE.md - คำสั่งถาวรสำหรับโปรเจกต์
@@ -3257,6 +3286,14 @@ claude --mcp-config ./mcp.json
 - **subscribe event จาก MCP server ได้ (beta แบบ opt-in)** — บน Pro, Max และ Ultra · ดู [เอกสาร MCP](https://code.claude.com/docs/en/mcp)
 - **prompt ให้ sign in ระหว่าง tool call** — แสดงเมื่อ MCP server หรือ connector ของ claude.ai ขอการยืนยันตัวตน
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **กฎ deny และ ask ระดับ parameter เดียวของ MCP tool** — เช่น `mcp__github__create_pull_request(repo:acme*)` ในไฟล์ settings
+- **`/mcp` แสดง server ใน `.mcp.json` ของโปรเจกต์ที่รออนุมัติหรือถูกปฏิเสธ** — พร้อมบอกว่าต้องทำอะไรกับแต่ละตัว
+- **การ subscribe event จาก MCP server ไม่หมดอายุหลัง 30 นาทีแล้ว** — ใน session Remote Control, VS Code และ Claude Desktop
+- **ถอด sign-in แบบ XAA (experimental)** — `CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa` และ `xaaIdp` ถูกถอดแล้ว · server เหล่านี้ใช้ OAuth sign-in ปกติใน `/mcp`
+- **`OTEL_LOG_TOOL_NAMES`** — log ชื่อ MCP, skill และ plugin (ไม่รวม input ของ tool) ใน event tool, `skill_activated` และ `plugin_loaded` ของ OpenTelemetry
+
 ---
 
 ## 10. Hooks (ระบบ Event Handler)
@@ -3571,6 +3608,10 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **hook `PostToolUse` ได้ output น้อยมากหรือไม่ได้เลยจากคำสั่ง `sleep` ที่ย้ายไป background** — `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` เลี่ยงปัญหานี้ได้ แต่จะปิด background task ทั้งหมด
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **`PostToolUse` เห็นผลสำเร็จว่าง ๆ สำหรับคำสั่งที่ถูกย้ายไปเบื้องหลัง** — คำสั่งที่รันเกินหนึ่งนาทีจะย้ายไปเบื้องหลังเมื่อ subagent มีข้อความ (Bedrock, Vertex, Foundry หรือเมื่อปิด telemetry) แล้ว hook `PostToolUse` จะเห็นผลสำเร็จที่ไม่มี output · `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` เลี่ยงได้แต่จะปิด background task ทั้งหมด
+
 ---
 
 ## 11. Skills (คำสั่งที่สร้างเอง)
@@ -3827,6 +3868,10 @@ my-skill/
 ### 🆕 ใหม่ใน v2.1.348
 
 - **`claude -p` และการรันแบบ pipe ปล่อยบรรทัด shell `!` บางส่วนให้ Claude เป็นคนรัน** — คือบรรทัดใน skill และ command ที่ใช้ argument ซึ่ง pipe เข้ามา และเป็นมากกว่าคำธรรมดาคำเดียว · argument ที่คุณเชื่อถือให้ส่งใน prompt แทน
+
+### 🆕 ใหม่ใน v2.1.352
+
+- **skill `/claude-api` รองรับ Rust** — ในโปรเจกต์ Rust Claude จะใช้ Anthropic SDK for Rust แทนการแนะนำ cURL
 
 ---
 
@@ -4111,6 +4156,11 @@ subagent สามารถ spawn subagent ของตัวเองได้�
 ### 🆕 ใหม่ใน v2.1.349
 
 - **subagent รันพร้อมกันได้สูงสุด 64 ตัวต่อ session** — จาก default เดิม 20 ตัว · เครื่องที่มีหน่วยความจำไม่เกิน 4 GB ได้ 32 ตัว · ตั้ง `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ถ้าต้องการค่าอื่น
+
+### 🆕 ใหม่ใน v2.1.352
+
+- **คำสั่งที่รันนานย้ายไปเบื้องหลังเมื่อ subagent มีข้อความ** — คำสั่งที่รันเกินหนึ่งนาทีจะย้ายบน Bedrock, Vertex และ Foundry หรือเมื่อปิด telemetry (ไม่ใช่ใน `claude -p` หรือบน self-hosted runner)
+- **safety check ของ auto mode ต่อการกระทำของ subagent อ่านข้อความล่าสุดของคุณด้วย** — บน Bedrock, Vertex, Foundry และ gateway
 
 ---
 
@@ -4939,6 +4989,11 @@ claude --plugin-dir ./my-plugin
 - **session แบบ interactive ไม่โหลด plugin ที่ยังไม่ได้ติดตั้งจาก `enabledPlugins` ของโปรเจกต์แล้ว** — เมื่อตั้งค่า `extraKnownMarketplaces` ของโปรเจกต์ · ให้ติดตั้ง plugin หรือรัน `/reload-plugins`
 - **ตอน startup จะไม่ดาวน์โหลด plugin บางตัวจาก `enabledPlugins` ของคุณเองแล้ว** — เมื่อมีแค่โปรเจกต์ที่ประกาศ marketplace ของ plugin นั้น หรือโปรเจกต์ตั้ง environment variable เอง · ให้รัน `claude plugin install`
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **managed setting `pluginRedirects`** — องค์กรย้ายผู้ใช้จาก plugin หนึ่งไปยังสำเนาที่ตรวจแล้วใน marketplace ที่องค์กรดูแลได้ โดยคงสถานะเปิดใช้งานและ option ที่ไม่ใช่ความลับไว้
+- **`claude plugin list --json` แสดง placeholder `${user_config.*}` ของ server `.mcpb` หรือ `.dxt` ของ plugin** — เหมือนที่ทำกับ plugin server อื่น
+
 ---
 
 ## 19. Session Management
@@ -5367,6 +5422,7 @@ your-project/
 | `CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT` | ตั้ง `1` เพื่อให้ `rm` แบบ recursive ที่เป้าหมายมีแค่ผลของ command substitution (เช่น `"$(pwd)"`) รันได้โดยไม่ต้องถาม ซึ่งปกติตอนนี้จะถามใน auto mode และ `--dangerously-skip-permissions` *(v2.1.281)* |
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | ตั้ง `1` เพื่อปิด timeout 2 นาทีของ prompt `rm` อันตรายใน `--dangerously-skip-permissions` และ auto mode (ค่าเริ่มต้นคือหมดเวลาแล้วปฏิเสธคำสั่งพร้อมคำแนะนำให้เขียนใหม่) *(v2.1.281)* |
 | `OTEL_LOG_TOOL_CONTENT` | ตั้ง `1` เพื่อใส่เนื้อหาของ tool ลงใน span event `tool.output` ของ OpenTelemetry · ตั้งแต่ v2.1.283 ครอบผลลัพธ์ของ MCP tool, WebFetch และ WebSearch ด้วย *(เปลี่ยน v2.1.283)* |
+| `OTEL_LOG_TOOL_NAMES` | ตั้งเพื่อ log ชื่อ MCP, skill และ plugin (ไม่รวม input ของ tool) ใน event tool, `skill_activated` และ `plugin_loaded` ของ OpenTelemetry *(v2.1.352)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | ตั้ง `1` เพื่อปิด tool WebFetch *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | จำกัดจำนวนครั้งที่ส่ง request แบบ non-streaming fallback ซ้ำเมื่อหมดเวลา *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | screen reader mode เขียนบรรทัดใหม่หรือบรรทัดที่เปลี่ยนโดยไม่หยุดพักให้ cursor ไปรอที่ต้นบรรทัดก่อนแล้ว · ตั้ง `50` เพื่อให้กลับมาหยุดพักเหมือนเดิม *(v2.1.287)* |
@@ -6756,7 +6812,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.351`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.352`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

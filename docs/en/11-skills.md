@@ -269,6 +269,10 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 
 - **`claude -p` and piped runs leave some `!` shell lines for Claude to run** — those in skills and commands that use piped arguments, beyond one plain word. Pass arguments you trust in the prompt instead.
 
+### New in v2.1.352
+
+- **`/claude-api` skill supports Rust** — in Rust projects, Claude now uses the Anthropic SDK for Rust instead of suggesting cURL.
+
 ---
 
 ---

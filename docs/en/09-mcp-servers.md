@@ -315,6 +315,14 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **Subscribe to events from MCP servers (opt-in beta)** — on Pro, Max and Ultra; see the [MCP docs](https://code.claude.com/docs/en/mcp).
 - **Sign-in prompt during a tool call** — shown when an MCP server or a claude.ai connector asks for authentication.
 
+### New in v2.1.352
+
+- **Deny and ask rules on one MCP tool parameter** — for example `mcp__github__create_pull_request(repo:acme*)` in settings files.
+- **`/mcp` lists a project's `.mcp.json` servers that are pending approval or were rejected** — with what to do about each.
+- **Subscriptions to MCP server events no longer end after 30 minutes** — in Remote Control, VS Code and Claude Desktop sessions.
+- **Experimental XAA sign-in removed** — `CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa` and `xaaIdp` are gone; these servers now use normal OAuth sign-in in `/mcp`.
+- **`OTEL_LOG_TOOL_NAMES`** — logs MCP, skill and plugin names, without tool inputs, in OpenTelemetry's tool, `skill_activated` and `plugin_loaded` events.
+
 ---
 
 ---

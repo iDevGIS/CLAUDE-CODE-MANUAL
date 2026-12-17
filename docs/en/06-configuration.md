@@ -553,6 +553,16 @@ Set the `model` key to any of these (newest → cheapest):
 - **OpenTelemetry `api_request`: one event per try** — `cost_usd` no longer includes earlier tries, so add up every event for a total; `request_status` marks a reply that ended early.
 - **Fewer prompt suggestions while you're away** — in cloud sessions, the desktop app and VS Code they appear less often after 8 turns in a row started by background tasks.
 
+### New in v2.1.352
+
+- **`pluginRedirects` managed setting** — organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options.
+- **Fast mode (`/fast`) on Claude Models on Google Cloud (Anthropic managed)** — for Opus 5.5 and the newest Fable, except in Claude Desktop; it falls back to standard speed if refused.
+- **`wheelScrollAccelerationEnabled` is off by default in Terminal.app, Ghostty and Rex** — set it to `true` to turn fullscreen scroll acceleration back on.
+- **Proxy rules should match the `/v1/messages` prefix** — Pro, Max and Ultra sessions with custom certificate or TLS settings now send some model requests to paths under `/v1/messages/`; from January 5, 2027 or later, all paid subscriptions behind a proxy or custom CA will.
+- **Claude apps gateway uses the newest Opus and Sonnet it offers** — `/model` shows the Opus, Sonnet and Haiku versions the gateway offers; to stay on an older one, set `ANTHROPIC_DEFAULT_OPUS_MODEL` or `ANTHROPIC_DEFAULT_SONNET_MODEL`.
+- **Claude Desktop's Claude tab on third-party providers** — auto-compacts at a 500K window on Sonnet 5.5 and Haiku 5.5 (was 1M); admins can set `autoCompactWindow` to change it.
+- **Startup warning when `CLAUDE_CONFIG_DIR` starts with `~`** — it isn't expanded, so each project gets its own config folder.
+
 ---
 
 ---

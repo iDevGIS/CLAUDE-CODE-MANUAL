@@ -374,6 +374,13 @@ related:
 
 - **`/code-review` มองหา bug ที่หลุดรอด และซ่อน finding เล็กน้อย** — ใน terminal และ cloud บน Opus 5.5 และ Fable ที่ effort ต่ำกว่า max · ใช้ `--include-nits` หรือ `--include-pre-existing` เพื่อแสดง
 
+### 🆕 ใหม่ใน v2.1.352
+- **`/code-review --stack`** — รีวิว branch พร้อม branch ที่มันซ้อนอยู่ในรันเดียว จัดกลุ่ม finding ตาม branch · ใช้คู่ `--comment` แต่ละ finding จะไปลง pull request ของ branch นั้น ๆ
+- **`/code-review` ใน `claude -p` และ VS Code** — บน Opus 5.5 และ Fable ที่ effort ต่ำกว่า max จะเน้นหาบั๊กที่หลุดและซ่อน finding เล็ก ๆ · ใช้ `--include-nits` หรือ `--include-pre-existing` เพื่อแสดง
+- **`/diff` มีแท็บแยกตาม repository** — แท็บละ repo ของ session (เช่น repo ที่เพิ่มด้วย `/add-dir`) และใช้ได้กับ session ที่เริ่มในโฟลเดอร์ที่มีหลาย repository
+- **`/mcp` แสดง server ใน `.mcp.json` ที่รออนุมัติหรือถูกปฏิเสธ** — พร้อมบอกว่าต้องทำอะไรกับแต่ละตัว
+- **warning ใหม่ใน `/doctor` และ `claude doctor`** — เมื่อบริการ file-watching ของ macOS ใช้ memory มากเกินไป หรือ shell เริ่มช้าแม้ไม่มีไฟล์ startup
+
 ---
 
 ---

@@ -315,6 +315,14 @@ claude --mcp-config ./mcp.json
 - **subscribe event จาก MCP server ได้ (beta แบบ opt-in)** — บน Pro, Max และ Ultra · ดู [เอกสาร MCP](https://code.claude.com/docs/en/mcp)
 - **prompt ให้ sign in ระหว่าง tool call** — แสดงเมื่อ MCP server หรือ connector ของ claude.ai ขอการยืนยันตัวตน
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **กฎ deny และ ask ระดับ parameter เดียวของ MCP tool** — เช่น `mcp__github__create_pull_request(repo:acme*)` ในไฟล์ settings
+- **`/mcp` แสดง server ใน `.mcp.json` ของโปรเจกต์ที่รออนุมัติหรือถูกปฏิเสธ** — พร้อมบอกว่าต้องทำอะไรกับแต่ละตัว
+- **การ subscribe event จาก MCP server ไม่หมดอายุหลัง 30 นาทีแล้ว** — ใน session Remote Control, VS Code และ Claude Desktop
+- **ถอด sign-in แบบ XAA (experimental)** — `CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa` และ `xaaIdp` ถูกถอดแล้ว · server เหล่านี้ใช้ OAuth sign-in ปกติใน `/mcp`
+- **`OTEL_LOG_TOOL_NAMES`** — log ชื่อ MCP, skill และ plugin (ไม่รวม input ของ tool) ใน event tool, `skill_activated` และ `plugin_loaded` ของ OpenTelemetry
+
 ---
 
 ---

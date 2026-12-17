@@ -188,6 +188,10 @@ session ที่**รอ input** หรือ**ทำงานเสร็จ**
 - **background session และ demo mode (`IS_DEMO`) ถามเรื่อง folder trust** — ถ้าจะข้าม ให้ตั้ง `projects["<path>"].hasTrustDialogAccepted` เป็น `true` ใน `~/.claude.json` (ใช้ `/` ใน path ของ Windows)
 - **agents view เก็บ agent ที่ทำเสร็จแล้วให้พร้อมใช้นานขึ้น** — ระหว่างที่เปิดอยู่ ปกติได้ถึง 4 ชั่วโมงแทน 1 ชั่วโมง
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **คำสั่งที่รันนานย้ายไปเบื้องหลังเมื่อ subagent มีข้อความ** — คำสั่งที่รันเกินหนึ่งนาทีจะย้ายบน Bedrock, Vertex และ Foundry หรือเมื่อปิด telemetry (ไม่ใช่ใน `claude -p` หรือบน self-hosted runner)
+
 ---
 
 ---

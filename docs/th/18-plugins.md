@@ -338,6 +338,11 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **session แบบ interactive ไม่โหลด plugin ที่ยังไม่ได้ติดตั้งจาก `enabledPlugins` ของโปรเจกต์แล้ว** — เมื่อตั้งค่า `extraKnownMarketplaces` ของโปรเจกต์ · ให้ติดตั้ง plugin หรือรัน `/reload-plugins`
 - **ตอน startup จะไม่ดาวน์โหลด plugin บางตัวจาก `enabledPlugins` ของคุณเองแล้ว** — เมื่อมีแค่โปรเจกต์ที่ประกาศ marketplace ของ plugin นั้น หรือโปรเจกต์ตั้ง environment variable เอง · ให้รัน `claude plugin install`
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **managed setting `pluginRedirects`** — องค์กรย้ายผู้ใช้จาก plugin หนึ่งไปยังสำเนาที่ตรวจแล้วใน marketplace ที่องค์กรดูแลได้ โดยคงสถานะเปิดใช้งานและ option ที่ไม่ใช่ความลับไว้
+- **`claude plugin list --json` แสดง placeholder `${user_config.*}` ของ server `.mcpb` หรือ `.dxt` ของ plugin** — เหมือนที่ทำกับ plugin server อื่น
+
 ---
 
 ---

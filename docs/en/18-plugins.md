@@ -338,6 +338,11 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **Interactive sessions no longer load uninstalled plugins from a project's `enabledPlugins`** — when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`.
 - **Startup no longer downloads some plugins from your own `enabledPlugins`** — when only the project declares the plugin's marketplace, or the project sets custom environment variables; run `claude plugin install`.
 
+### New in v2.1.352
+
+- **`pluginRedirects` managed setting** — organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options.
+- **`claude plugin list --json` shows `${user_config.*}` placeholders for a plugin's `.mcpb` or `.dxt` server** — as it does for other plugin servers.
+
 ---
 
 ---

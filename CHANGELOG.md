@@ -25,6 +25,32 @@
 
 ---
 
+## [1.129.0] — 2026-12-18
+
+### Compatibility
+- **Claude Code:** `v2.1.352+`
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.352": คำถาม folder trust ของ `claude remote-control` / `claude ultrareview` เป็นเมนูเริ่มที่ No · self-hosted runner (breaking): ข้อความ log ใหม่ (`NOT delivered` / `never acked`), `EnterWorktree` ปฏิเสธ submodule หรือ repo ที่ไม่ได้เริ่มด้วย, log warning ใหม่ของ managed config
+- **ch.03 Slash Commands** — section "New in v2.1.352": `/code-review --stack` · `/code-review` ใน `claude -p` และ VS Code ซ่อน finding เล็ก (`--include-nits` / `--include-pre-existing`) · `/diff` แยกแท็บตาม repository · `/mcp` แสดง server ใน `.mcp.json` ที่รออนุมัติ/ถูกปฏิเสธ · warning ใหม่ของ `/doctor`
+- **ch.05 Permissions** — section "New in v2.1.352": กฎ deny/ask ระดับ parameter ของ MCP tool · `sandbox.network.allowLocalPorts` · auto mode บล็อก recursive delete ที่ติดธงแม้มี ask rule · `NODE_USE_ENV_PROXY=1` ใน sandbox
+- **ch.06 Configuration** — section "New in v2.1.352": managed setting `pluginRedirects` · fast mode บน Claude Models on Google Cloud · `wheelScrollAccelerationEnabled` ปิดเป็นค่าเริ่มต้นใน Terminal.app/Ghostty/Rex · proxy ควร match prefix `/v1/messages` · default ของ Claude apps gateway · auto-compact 500K ใน Claude Desktop บน third-party provider · warning `CLAUDE_CONFIG_DIR` ที่ขึ้นต้นด้วย `~`
+- **ch.09 MCP** — section "New in v2.1.352": กฎระดับ parameter · `/mcp` แสดง server ที่รออนุมัติ · subscribe event ไม่หมดอายุหลัง 30 นาที · ถอด XAA sign-in · `OTEL_LOG_TOOL_NAMES`
+- **ch.10 Hooks** — section "New in v2.1.352": `PostToolUse` เห็นผลสำเร็จว่างสำหรับคำสั่งที่ถูกย้ายไปเบื้องหลัง
+- **ch.11 Skills** — section "New in v2.1.352": `/claude-api` รองรับ Rust
+- **ch.12 Subagents + ch.41 Background Agents (atomic)** — section "New in v2.1.352": คำสั่งที่รันเกินหนึ่งนาทีย้ายไปเบื้องหลังเมื่อ subagent มีข้อความ · safety check ของ auto mode อ่านข้อความล่าสุด (เฉพาะ ch.12)
+- **ch.18 Plugins** — section "New in v2.1.352": `pluginRedirects` · `claude plugin list --json` แสดง placeholder `${user_config.*}` ของ server `.mcpb` / `.dxt`
+- **ch.23 Environment Variables** — แถวใหม่ `OTEL_LOG_TOOL_NAMES`
+- README / README.EN — แถว What's-new (v2.1.352)
+
+### Changed
+- Version strings bump `2.1.351` → `2.1.352` (welcome banner, npm pin, ตัวอย่างใน tutorial, compatibility ของ ProjectEx2, badge/version ใน README.md + README.EN.md) — heading "New in" และ version stamp ประวัติคงไว้ตามเดิม
+
+### Why
+- Claude Code `v2.1.352` เพิ่มคำสั่ง/flag/setting/env var หลายตัว (`/code-review --stack`, กฎ MCP ระดับ parameter, `pluginRedirects`, `sandbox.network.allowLocalPorts`, `OTEL_LOG_TOOL_NAMES`) และถอด XAA sign-in ของ MCP — ข้าม bug fix, UI polish, รายการเฉพาะ VS Code / web / Claude Tag / Code Review
+
+---
+
 ## [1.128.0] — 2026-12-17
 
 ### Compatibility
@@ -2880,6 +2906,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.129.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.128.0...v1.129.0
 [1.128.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.127.0...v1.128.0
 [1.127.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.126.0...v1.127.0
 [1.126.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.125.0...v1.126.0

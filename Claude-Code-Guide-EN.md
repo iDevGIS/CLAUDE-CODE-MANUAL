@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.351         │
+│ Welcome to Claude Code v2.1.352         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.351
+- run: npm install -g @anthropic-ai/claude-code@2.1.352
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1263,6 +1263,11 @@ claude -p "..."              # quick question
 - **Background commands that reach the two-hour limit** — in cloud, `claude -p` and Agent SDK sessions, Claude can now keep waiting for a long job, or resume it.
 - **Self-hosted runner: a repository's agent named like a built-in one is ignored without workspace trust (breaking)** — such as `Explore`, along with its tool and turn limits; rename the agent.
 - **Self-hosted runner: `--release-idle-session-min` also releases a session that waits at a nested subagent's permission prompt** — save uncommitted changes in a `post-session` hook.
+
+### New in v2.1.352
+
+- **Folder trust in `claude remote-control` and `claude ultrareview`** — the question is now a menu that starts on No.
+- **Self-hosted runner (breaking)** — log text changed: `may be severed` and `NOT reaching the child` are gone; look for `WARNING` lines with `NOT delivered` or `never acked`. `EnterWorktree`, with workspace trust, refuses a submodule or a repository the session didn't start with; use `cd`, or add `--add-dir <path>` in your wrapper. New log warnings cover a broken `managed-mcp.json`, invalid managed settings, `mcpServers` in `settings.json` (ignored there), and a host's MCP server that fails or needs a sign-in.
 
 ---
 
@@ -1624,6 +1629,13 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 ### New in v2.1.348
 
 - **`/code-review` looks for missed bugs and hides minor findings** — in the terminal and cloud, on Opus 5.5 and Fable below max effort. `--include-nits` or `--include-pre-existing` shows them.
+
+### New in v2.1.352
+- **`/code-review --stack`** — reviews a branch and those it is stacked on in one run, with findings grouped by branch; with `--comment`, each finding goes to its own branch's pull request.
+- **`/code-review` in `claude -p` and VS Code** — on Opus 5.5 and Fable below max effort, it looks for missed bugs and hides minor findings; `--include-nits` or `--include-pre-existing` shows them.
+- **`/diff` tabs per repository** — one tab for each of your session's repositories (such as one added with `/add-dir`), and `/diff` works in sessions started in a folder that holds several repositories.
+- **`/mcp` lists pending and rejected `.mcp.json` servers** — with what to do about each.
+- **`/doctor` and `claude doctor` warnings** — when macOS's file-watching service uses too much memory, or your shell is slow to start even without its startup files.
 
 ---
 
@@ -2202,6 +2214,13 @@ Skill(commit)                    # Specific skill
 - **Sandbox paths that end in a space (macOS, Linux and WSL)** — `allowRead` and `allowWrite` open only that exact name, so remove stray spaces.
 - **Windows: auto mode assumes you have uncommitted work when `git` comes from Cygwin or MSYS2** — to let it check, put Git for Windows first on `PATH`.
 
+### New in v2.1.352
+
+- **Deny and ask rules on one parameter of an MCP tool** — settings files accept rules such as `mcp__github__create_pull_request(repo:acme*)`.
+- **`sandbox.network.allowLocalPorts`** — lets sandboxed commands on macOS connect to specific localhost ports.
+- **Auto mode blocks a flagged recursive delete even if an ask rule covers it** — where you can allow a blocked command, the rule's prompt opens once you allow a retry.
+- **Node's `fetch` and `https` in the sandbox (macOS and Linux)** — when they can't reach an allowed host, Claude is told to retry with `NODE_USE_ENV_PROXY=1`, which sandbox auto-allow now accepts.
+
 ---
 
 ## 6. Configuration
@@ -2729,6 +2748,16 @@ Skill(commit)                    # Specific skill
 - **Sandboxed sessions run shell startup files in an empty folder (macOS and Linux)** — project-only aliases and functions don't load, nor do variables in Claude Desktop (set `env` in settings instead).
 - **OpenTelemetry `api_request`: one event per try** — `cost_usd` no longer includes earlier tries, so add up every event for a total; `request_status` marks a reply that ended early.
 - **Fewer prompt suggestions while you're away** — in cloud sessions, the desktop app and VS Code they appear less often after 8 turns in a row started by background tasks.
+
+### New in v2.1.352
+
+- **`pluginRedirects` managed setting** — organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options.
+- **Fast mode (`/fast`) on Claude Models on Google Cloud (Anthropic managed)** — for Opus 5.5 and the newest Fable, except in Claude Desktop; it falls back to standard speed if refused.
+- **`wheelScrollAccelerationEnabled` is off by default in Terminal.app, Ghostty and Rex** — set it to `true` to turn fullscreen scroll acceleration back on.
+- **Proxy rules should match the `/v1/messages` prefix** — Pro, Max and Ultra sessions with custom certificate or TLS settings now send some model requests to paths under `/v1/messages/`; from January 5, 2027 or later, all paid subscriptions behind a proxy or custom CA will.
+- **Claude apps gateway uses the newest Opus and Sonnet it offers** — `/model` shows the Opus, Sonnet and Haiku versions the gateway offers; to stay on an older one, set `ANTHROPIC_DEFAULT_OPUS_MODEL` or `ANTHROPIC_DEFAULT_SONNET_MODEL`.
+- **Claude Desktop's Claude tab on third-party providers** — auto-compacts at a 500K window on Sonnet 5.5 and Haiku 5.5 (was 1M); admins can set `autoCompactWindow` to change it.
+- **Startup warning when `CLAUDE_CONFIG_DIR` starts with `~`** — it isn't expanded, so each project gets its own config folder.
 
 ---
 
@@ -3264,6 +3293,14 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **Subscribe to events from MCP servers (opt-in beta)** — on Pro, Max and Ultra; see the [MCP docs](https://code.claude.com/docs/en/mcp).
 - **Sign-in prompt during a tool call** — shown when an MCP server or a claude.ai connector asks for authentication.
 
+### New in v2.1.352
+
+- **Deny and ask rules on one MCP tool parameter** — for example `mcp__github__create_pull_request(repo:acme*)` in settings files.
+- **`/mcp` lists a project's `.mcp.json` servers that are pending approval or were rejected** — with what to do about each.
+- **Subscriptions to MCP server events no longer end after 30 minutes** — in Remote Control, VS Code and Claude Desktop sessions.
+- **Experimental XAA sign-in removed** — `CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa` and `xaaIdp` are gone; these servers now use normal OAuth sign-in in `/mcp`.
+- **`OTEL_LOG_TOOL_NAMES`** — logs MCP, skill and plugin names, without tool inputs, in OpenTelemetry's tool, `skill_activated` and `plugin_loaded` events.
+
 ---
 
 ## 10. Hooks (Event Handler System)
@@ -3514,6 +3551,10 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 ### New in v2.1.349
 
 - **`PostToolUse` hooks get little or no output from a `sleep` command that moves to the background** — `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this, but turns off all background tasks.
+
+### New in v2.1.352
+
+- **`PostToolUse` sees an empty success for a command moved to the background** — commands over a minute old now move to the background when a subagent has a message (Bedrock, Vertex, Foundry, or telemetry off); `PostToolUse` hooks then see an empty success with no output. `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this but turns off all background tasks.
 
 ### Configuring Hooks
 
@@ -3835,6 +3876,10 @@ Reference inside SKILL.md: `See examples in [examples.md](examples.md)`
 
 - **`claude -p` and piped runs leave some `!` shell lines for Claude to run** — those in skills and commands that use piped arguments, beyond one plain word. Pass arguments you trust in the prompt instead.
 
+### New in v2.1.352
+
+- **`/claude-api` skill supports Rust** — in Rust projects, Claude now uses the Anthropic SDK for Rust instead of suggesting cURL.
+
 ---
 
 ## 12. Subagents (Specialized Helpers)
@@ -4118,6 +4163,11 @@ Subagents can now spawn their **own** subagents, up to **5 levels deep** (foregr
 ### New in v2.1.349
 
 - **Up to 64 subagents run at once in a session** — the default limit was 20; it is 32 on machines with 4 GB of memory or less. Set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another.
+
+### New in v2.1.352
+
+- **Long commands move to the background when a subagent has a message** — commands over a minute old do this on Bedrock, Vertex and Foundry, or with telemetry off (not in `claude -p` or on self-hosted runners).
+- **Auto mode's safety check of a subagent's actions reads your recent messages** — on Bedrock, Vertex, Foundry and gateways.
 
 ---
 
@@ -4950,6 +5000,11 @@ claude --plugin-dir ./my-plugin
 - **Interactive sessions no longer load uninstalled plugins from a project's `enabledPlugins`** — when its `extraKnownMarketplaces` are set up. Install them, or run `/reload-plugins`.
 - **Startup no longer downloads some plugins from your own `enabledPlugins`** — when only the project declares the plugin's marketplace, or the project sets custom environment variables; run `claude plugin install`.
 
+### New in v2.1.352
+
+- **`pluginRedirects` managed setting** — organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options.
+- **`claude plugin list --json` shows `${user_config.*}` placeholders for a plugin's `.mcpb` or `.dxt` server** — as it does for other plugin servers.
+
 ---
 
 ## 19. Session Management
@@ -5378,6 +5433,7 @@ your-project/
 | `CLAUDE_CODE_DISABLE_SUBSTITUTION_RM_PROMPT` | Set `1` to let a recursive `rm` whose only target is command-substitution output (e.g. `"$(pwd)"`) run without the prompt it now gets in auto mode and `--dangerously-skip-permissions`. *(v2.1.281)* |
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | Set `1` to turn off the 2-minute timeout on the dangerous `rm` prompt in `--dangerously-skip-permissions` and auto mode (by default it then denies the command with a rewrite hint). *(v2.1.281)* |
 | `OTEL_LOG_TOOL_CONTENT` | Set `1` to include tool content in the `tool.output` OpenTelemetry span event; since v2.1.283 this also covers MCP tool, WebFetch and WebSearch outputs. *(changed v2.1.283)* |
+| `OTEL_LOG_TOOL_NAMES` | Set to log MCP, skill and plugin names, without tool inputs, in OpenTelemetry's tool, `skill_activated` and `plugin_loaded` events. *(v2.1.352)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | Set `1` to turn off the WebFetch tool. *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | Caps how many times a non-streaming fallback request that timed out is re-sent. *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | Screen reader mode now writes new or changed lines without first pausing with the cursor at the start of the line; set `50` to restore the pause. *(v2.1.287)* |
@@ -6770,7 +6826,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.351`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.352`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

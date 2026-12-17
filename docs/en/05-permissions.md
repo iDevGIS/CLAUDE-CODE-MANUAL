@@ -429,6 +429,13 @@ Skill(commit)                    # Specific skill
 - **Sandbox paths that end in a space (macOS, Linux and WSL)** — `allowRead` and `allowWrite` open only that exact name, so remove stray spaces.
 - **Windows: auto mode assumes you have uncommitted work when `git` comes from Cygwin or MSYS2** — to let it check, put Git for Windows first on `PATH`.
 
+### New in v2.1.352
+
+- **Deny and ask rules on one parameter of an MCP tool** — settings files accept rules such as `mcp__github__create_pull_request(repo:acme*)`.
+- **`sandbox.network.allowLocalPorts`** — lets sandboxed commands on macOS connect to specific localhost ports.
+- **Auto mode blocks a flagged recursive delete even if an ask rule covers it** — where you can allow a blocked command, the rule's prompt opens once you allow a retry.
+- **Node's `fetch` and `https` in the sandbox (macOS and Linux)** — when they can't reach an allowed host, Claude is told to retry with `NODE_USE_ENV_PROXY=1`, which sandbox auto-allow now accepts.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

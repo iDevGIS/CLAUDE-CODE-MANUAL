@@ -553,6 +553,16 @@ related:
 - **OpenTelemetry `api_request`: หนึ่ง event ต่อการลองหนึ่งครั้ง** — `cost_usd` ไม่รวมการลองครั้งก่อนหน้าแล้ว ถ้าต้องการยอดรวมให้บวกทุก event · `request_status` บอกว่าคำตอบใดจบก่อนกำหนด
 - **prompt suggestion น้อยลงระหว่างที่คุณไม่อยู่** — ใน session แบบ cloud, desktop app และ VS Code จะแสดงน้อยลงหลังจากมี 8 turn ติดกันที่เริ่มโดย background task
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **managed setting `pluginRedirects`** — องค์กรย้ายผู้ใช้จาก plugin หนึ่งไปยังสำเนาที่ตรวจแล้วใน marketplace ที่องค์กรดูแลได้ โดยคงสถานะเปิดใช้งานและ option ที่ไม่ใช่ความลับไว้
+- **Fast mode (`/fast`) บน Claude Models on Google Cloud (Anthropic managed)** — สำหรับ Opus 5.5 และ Fable ตัวใหม่สุด ยกเว้นใน Claude Desktop · ถ้าถูกปฏิเสธจะกลับไปความเร็วปกติ
+- **`wheelScrollAccelerationEnabled` ปิดเป็นค่าเริ่มต้นใน Terminal.app, Ghostty และ Rex** — ตั้งเป็น `true` เพื่อเปิด scroll acceleration ใน fullscreen กลับมา
+- **กฎ proxy ควร match prefix `/v1/messages`** — session Pro, Max และ Ultra ที่ตั้ง certificate หรือ TLS เองจะส่ง request ของ model บางส่วนไปที่ path ใต้ `/v1/messages/` แล้ว · ตั้งแต่ 5 มกราคม 2027 หรือหลังจากนั้น subscription แบบเสียเงินทั้งหมดที่อยู่หลัง proxy หรือ custom CA จะเป็นแบบนี้
+- **Claude apps gateway ใช้ Opus และ Sonnet ใหม่สุดที่ gateway มี** — `/model` แสดงเวอร์ชัน Opus, Sonnet และ Haiku ที่ gateway มีให้ · ถ้าจะอยู่กับรุ่นเก่า ให้ตั้ง `ANTHROPIC_DEFAULT_OPUS_MODEL` หรือ `ANTHROPIC_DEFAULT_SONNET_MODEL`
+- **แท็บ Claude ใน Claude Desktop บน third-party provider** — auto-compact ที่ window 500K บน Sonnet 5.5 และ Haiku 5.5 (เดิม 1M) · admin ตั้ง `autoCompactWindow` เพื่อเปลี่ยนได้
+- **warning ตอนเริ่มเมื่อ `CLAUDE_CONFIG_DIR` ขึ้นต้นด้วย `~`** — มันไม่ถูก expand ทำให้แต่ละโปรเจกต์ได้โฟลเดอร์ config แยกของตัวเอง
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.

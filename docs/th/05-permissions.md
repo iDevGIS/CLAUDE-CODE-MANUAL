@@ -458,6 +458,13 @@ Skill(commit)                    # Skill เฉพาะ
 - **path ของ sandbox ที่ลงท้ายด้วยช่องว่าง (macOS, Linux และ WSL)** — `allowRead` และ `allowWrite` เปิดเฉพาะชื่อที่ตรงกันทุกตัวอักษร ให้ลบช่องว่างที่ติดมาโดยไม่ตั้งใจ
 - **Windows: auto mode ถือว่าคุณมีงานที่ยังไม่ commit เมื่อ `git` มาจาก Cygwin หรือ MSYS2** — ถ้าต้องการให้ตรวจได้ ให้วาง Git for Windows ไว้เป็นอันดับแรกใน `PATH`
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **กฎ deny และ ask ระดับ parameter เดียวของ MCP tool** — ไฟล์ settings รับกฎแบบ `mcp__github__create_pull_request(repo:acme*)` ได้แล้ว
+- **`sandbox.network.allowLocalPorts`** — ให้คำสั่งใน sandbox บน macOS ต่อ localhost port ที่ระบุได้
+- **auto mode บล็อก recursive delete ที่ safety check ติดธงแม้มี ask rule ครอบอยู่** — ในที่ที่คุณอนุญาตคำสั่งที่ถูกบล็อกได้ prompt ของ rule จะเปิดขึ้นเมื่อคุณอนุญาตให้ลองใหม่
+- **`fetch` และ `https` ของ Node ใน sandbox (macOS และ Linux)** — ถ้าต่อ host ที่อนุญาตไม่ได้ Claude จะถูกบอกให้ลองใหม่ด้วย `NODE_USE_ENV_PROXY=1` ซึ่ง sandbox auto-allow ยอมรับแล้ว
+
 ---
 
 ---

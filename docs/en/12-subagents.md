@@ -278,6 +278,11 @@ Subagents can now spawn their **own** subagents, up to **5 levels deep** (foregr
 
 - **Up to 64 subagents run at once in a session** — the default limit was 20; it is 32 on machines with 4 GB of memory or less. Set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another.
 
+### New in v2.1.352
+
+- **Long commands move to the background when a subagent has a message** — commands over a minute old do this on Bedrock, Vertex and Foundry, or with telemetry off (not in `claude -p` or on self-hosted runners).
+- **Auto mode's safety check of a subagent's actions reads your recent messages** — on Bedrock, Vertex, Foundry and gateways.
+
 ---
 
 ---

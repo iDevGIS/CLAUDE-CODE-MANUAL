@@ -269,6 +269,10 @@ my-skill/
 
 - **`claude -p` และการรันแบบ pipe ปล่อยบรรทัด shell `!` บางส่วนให้ Claude เป็นคนรัน** — คือบรรทัดใน skill และ command ที่ใช้ argument ซึ่ง pipe เข้ามา และเป็นมากกว่าคำธรรมดาคำเดียว · argument ที่คุณเชื่อถือให้ส่งใน prompt แทน
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **skill `/claude-api` รองรับ Rust** — ในโปรเจกต์ Rust Claude จะใช้ Anthropic SDK for Rust แทนการแนะนำ cURL
+
 ---
 
 ---

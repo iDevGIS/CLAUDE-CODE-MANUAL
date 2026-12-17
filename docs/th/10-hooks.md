@@ -329,6 +329,10 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 
 - **hook `PostToolUse` ได้ output น้อยมากหรือไม่ได้เลยจากคำสั่ง `sleep` ที่ย้ายไป background** — `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` เลี่ยงปัญหานี้ได้ แต่จะปิด background task ทั้งหมด
 
+#### 🆕 ใหม่ใน v2.1.352
+
+- **`PostToolUse` เห็นผลสำเร็จว่าง ๆ สำหรับคำสั่งที่ถูกย้ายไปเบื้องหลัง** — คำสั่งที่รันเกินหนึ่งนาทีจะย้ายไปเบื้องหลังเมื่อ subagent มีข้อความ (Bedrock, Vertex, Foundry หรือเมื่อปิด telemetry) แล้ว hook `PostToolUse` จะเห็นผลสำเร็จที่ไม่มี output · `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` เลี่ยงได้แต่จะปิด background task ทั้งหมด
+
 ---
 
 ---

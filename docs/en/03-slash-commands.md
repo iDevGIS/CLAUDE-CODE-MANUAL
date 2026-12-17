@@ -373,6 +373,13 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 
 - **`/code-review` looks for missed bugs and hides minor findings** — in the terminal and cloud, on Opus 5.5 and Fable below max effort. `--include-nits` or `--include-pre-existing` shows them.
 
+### New in v2.1.352
+- **`/code-review --stack`** — reviews a branch and those it is stacked on in one run, with findings grouped by branch; with `--comment`, each finding goes to its own branch's pull request.
+- **`/code-review` in `claude -p` and VS Code** — on Opus 5.5 and Fable below max effort, it looks for missed bugs and hides minor findings; `--include-nits` or `--include-pre-existing` shows them.
+- **`/diff` tabs per repository** — one tab for each of your session's repositories (such as one added with `/add-dir`), and `/diff` works in sessions started in a folder that holds several repositories.
+- **`/mcp` lists pending and rejected `.mcp.json` servers** — with what to do about each.
+- **`/doctor` and `claude doctor` warnings** — when macOS's file-watching service uses too much memory, or your shell is slow to start even without its startup files.
+
 ---
 
 ---

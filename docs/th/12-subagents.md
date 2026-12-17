@@ -278,6 +278,11 @@ subagent สามารถ spawn subagent ของตัวเองได้�
 
 - **subagent รันพร้อมกันได้สูงสุด 64 ตัวต่อ session** — จาก default เดิม 20 ตัว · เครื่องที่มีหน่วยความจำไม่เกิน 4 GB ได้ 32 ตัว · ตั้ง `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ถ้าต้องการค่าอื่น
 
+### 🆕 ใหม่ใน v2.1.352
+
+- **คำสั่งที่รันนานย้ายไปเบื้องหลังเมื่อ subagent มีข้อความ** — คำสั่งที่รันเกินหนึ่งนาทีจะย้ายบน Bedrock, Vertex และ Foundry หรือเมื่อปิด telemetry (ไม่ใช่ใน `claude -p` หรือบน self-hosted runner)
+- **safety check ของ auto mode ต่อการกระทำของ subagent อ่านข้อความล่าสุดของคุณด้วย** — บน Bedrock, Vertex, Foundry และ gateway
+
 ---
 
 ---

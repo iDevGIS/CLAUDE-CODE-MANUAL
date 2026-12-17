@@ -188,6 +188,10 @@ Sessions that **need input** or **finish** fire the `Notification` hook with the
 - **Background sessions and demo mode (`IS_DEMO`) ask for folder trust** — to skip it, set `projects["<path>"].hasTrustDialogAccepted` to `true` in `~/.claude.json` (use `/` in Windows paths).
 - **The agents view keeps finished agents ready longer** — while it is open, usually up to 4 hours instead of one.
 
+### New in v2.1.352
+
+- **Long commands move to the background when a subagent has a message** — commands over a minute old do this on Bedrock, Vertex and Foundry, or with telemetry off (not in `claude -p` or on self-hosted runners).
+
 ---
 
 ---
