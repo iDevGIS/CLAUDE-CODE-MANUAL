@@ -436,6 +436,15 @@ Skill(commit)                    # Specific skill
 - **Auto mode blocks a flagged recursive delete even if an ask rule covers it** — where you can allow a blocked command, the rule's prompt opens once you allow a retry.
 - **Node's `fetch` and `https` in the sandbox (macOS and Linux)** — when they can't reach an allowed host, Claude is told to retry with `NODE_USE_ENV_PROXY=1`, which sandbox auto-allow now accepts.
 
+### New in v2.1.353
+
+- **`ctrl+x d` denies a blocked site or command** — and goes on to the next prompt.
+- **Auto mode is shown your block rules** — Claude sees `permissions.deny`, `autoMode.soft_deny` and `autoMode.hard_deny` from your settings, on every provider, so it runs into them less often; the long notice the first time you switch to auto mode is removed.
+- **Shorter folder trust dialog at launch** — shows only the folder or repository being trusted, one warning and a docs link, in place of lists of its rules, hooks and settings files.
+- **Sandbox network prompts** — a blocked site shows as two short lines under the blocked call, with a green line confirming a site you allowed; a site's "always allow" ends as soon as you delete its rule in `/permissions`, with no restart, in foreground sessions; `/background` asks first when a running sandboxed command would lose its network access.
+- **Approval for gateway-managed `sandbox.autoAllowBashIfSandboxed`** — Claude Code asks before a gateway's managed settings turn it on.
+- **`find` with both `-prune` and `-delete` is refused** — in the Bash tool on macOS and Linux, since such commands could delete files in the pruned folder.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

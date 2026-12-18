@@ -165,6 +165,10 @@ log(`Done — ${results.filter((r) => r && r.confirmed).length} confirmed issues
 
 - **Resume failed or stopped workflows** — press `p` in `/workflows`; agents that had finished don't run again.
 
+### New in v2.1.353
+
+- **Workflows continue after a restart in cloud and Remote Control sessions** — and a resumed one no longer reruns agents that had finished out of order.
+
 ---
 
 ---

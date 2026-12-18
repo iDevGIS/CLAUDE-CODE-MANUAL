@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.352         │
+│ Welcome to Claude Code v2.1.353         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.352
+- run: npm install -g @anthropic-ai/claude-code@2.1.353
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1268,6 +1268,14 @@ claude -p "..."              # quick question
 
 - **Folder trust in `claude remote-control` and `claude ultrareview`** — the question is now a menu that starts on No.
 - **Self-hosted runner (breaking)** — log text changed: `may be severed` and `NOT reaching the child` are gone; look for `WARNING` lines with `NOT delivered` or `never acked`. `EnterWorktree`, with workspace trust, refuses a submodule or a repository the session didn't start with; use `cd`, or add `--add-dir <path>` in your wrapper. New log warnings cover a broken `managed-mcp.json`, invalid managed settings, `mcpServers` in `settings.json` (ignored there), and a host's MCP server that fails or needs a sign-in.
+
+### New in v2.1.353
+
+- **`earlier_results` in `claude -p --output-format json`** — the answers of earlier turns, when background work starts another turn.
+- **`claude doctor` checks more** — a Claude in Chrome section that shows when your organization's policy disables it and names the policy key; on macOS and Linux, warnings for Windows-style sandbox paths in your own settings and for a managed `sandbox.enabled: false` that turns off your own sandbox setting.
+- **`claude plugin disable --all` leaves default-on built-in plugins alone** — if an earlier run turned one off, run `claude plugin enable cc-plugin-<name>@builtin`.
+- **Native installs and channel rollbacks** — from January 6, 2027, native installs stay on their version when a release channel moves back to a release before 2.1.353; `claude install <version>` still installs it.
+- **Self-hosted runner** — `claude self-hosted-agent-proxy` supports Claude Tag configurations on self-hosted environments (public beta, Linux); `--hide-token-from-sandbox` (not on Windows) gives commands in the Bash sandbox a stand-in for the session token; (breaking) git reads without workspace trust fail on a split index (`git update-index --no-split-index` undoes it) and refuse to search submodules.
 
 ---
 
@@ -2221,6 +2229,15 @@ Skill(commit)                    # Specific skill
 - **Auto mode blocks a flagged recursive delete even if an ask rule covers it** — where you can allow a blocked command, the rule's prompt opens once you allow a retry.
 - **Node's `fetch` and `https` in the sandbox (macOS and Linux)** — when they can't reach an allowed host, Claude is told to retry with `NODE_USE_ENV_PROXY=1`, which sandbox auto-allow now accepts.
 
+### New in v2.1.353
+
+- **`ctrl+x d` denies a blocked site or command** — and goes on to the next prompt.
+- **Auto mode is shown your block rules** — Claude sees `permissions.deny`, `autoMode.soft_deny` and `autoMode.hard_deny` from your settings, on every provider, so it runs into them less often; the long notice the first time you switch to auto mode is removed.
+- **Shorter folder trust dialog at launch** — shows only the folder or repository being trusted, one warning and a docs link, in place of lists of its rules, hooks and settings files.
+- **Sandbox network prompts** — a blocked site shows as two short lines under the blocked call, with a green line confirming a site you allowed; a site's "always allow" ends as soon as you delete its rule in `/permissions`, with no restart, in foreground sessions; `/background` asks first when a running sandboxed command would lose its network access.
+- **Approval for gateway-managed `sandbox.autoAllowBashIfSandboxed`** — Claude Code asks before a gateway's managed settings turn it on.
+- **`find` with both `-prune` and `-delete` is refused** — in the Bash tool on macOS and Linux, since such commands could delete files in the pruned folder.
+
 ---
 
 ## 6. Configuration
@@ -2758,6 +2775,14 @@ Skill(commit)                    # Specific skill
 - **Claude apps gateway uses the newest Opus and Sonnet it offers** — `/model` shows the Opus, Sonnet and Haiku versions the gateway offers; to stay on an older one, set `ANTHROPIC_DEFAULT_OPUS_MODEL` or `ANTHROPIC_DEFAULT_SONNET_MODEL`.
 - **Claude Desktop's Claude tab on third-party providers** — auto-compacts at a 500K window on Sonnet 5.5 and Haiku 5.5 (was 1M); admins can set `autoCompactWindow` to change it.
 - **Startup warning when `CLAUDE_CONFIG_DIR` starts with `~`** — it isn't expanded, so each project gets its own config folder.
+
+### New in v2.1.353
+
+- **Claude Opus 4.1 retirement warnings** — it retires on Bedrock on January 8, 2027 and was retired on Vertex on September 14, 2026; use `/model` to switch.
+- **User settings win for three keys** — `disableAllHooks`, `disableSkillShellExecution` and `"skipWebFetchPreflight": false` in user settings now win over a project's `.claude/settings.json`, but not over `settings.local.json`.
+- **`x-api-key` with `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`** — only `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header sets it; set one if your proxy answers 401.
+- **New `/config` toggles** — "Reduce motion" (most animations hold still when your Mac's Reduce Motion setting is on) and "Show previews in local notifications" (desktop notifications on most claude.ai accounts now show the session's name and the start of Claude's reply).
+- **Fullscreen display (not on third-party providers)** — image thumbnails in the transcript in Ghostty and kitty (`CLAUDE_CODE_IMAGE_THUMBNAILS=0` turns them off), dialogs such as `/model` dim the transcript (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`), and invisible characters show as `U+` codes that copied text includes (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`).
 
 ---
 
@@ -3301,6 +3326,12 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **Experimental XAA sign-in removed** — `CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa` and `xaaIdp` are gone; these servers now use normal OAuth sign-in in `/mcp`.
 - **`OTEL_LOG_TOOL_NAMES`** — logs MCP, skill and plugin names, without tool inputs, in OpenTelemetry's tool, `skill_activated` and `plugin_loaded` events.
 
+### New in v2.1.353
+
+- **Skills from MCP servers are generally available.**
+- **MCP sign-in from a link Claude gives you** — after you finish in your browser, Claude Code asks you to confirm, with No selected; sessions that can't ask are sent to `/mcp`.
+- **`mcp_tool` hooks and lost connections** — in some cases they now block the action they guard when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead.
+
 ---
 
 ## 10. Hooks (Event Handler System)
@@ -3555,6 +3586,12 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 ### New in v2.1.352
 
 - **`PostToolUse` sees an empty success for a command moved to the background** — commands over a minute old now move to the background when a subagent has a message (Bedrock, Vertex, Foundry, or telemetry off); `PostToolUse` hooks then see an empty success with no output. `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this but turns off all background tasks.
+
+### New in v2.1.353
+
+- **`mcp_tool` hooks can block when their server is lost** — in some cases they block the action they guard when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead.
+- **`SubagentStop` can block a subagent that reports through `SubagentHandback`** — up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times; `last_assistant_message` now holds that report.
+- **`disableAllHooks` in user settings wins over a project's `.claude/settings.json`** — but not over `settings.local.json`.
 
 ### Configuring Hooks
 
@@ -5005,6 +5042,12 @@ claude --plugin-dir ./my-plugin
 - **`pluginRedirects` managed setting** — organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options.
 - **`claude plugin list --json` shows `${user_config.*}` placeholders for a plugin's `.mcpb` or `.dxt` server** — as it does for other plugin servers.
 
+### New in v2.1.353
+
+- **Mods: `{ asApp: true }` option on `$.mcp.call`** — calls MCP tools marked app-only (`_meta.ui.visibility: ["app"]`), which stay hidden from the model.
+- **`claude plugin disable --all` leaves default-on built-in plugins alone** — if an earlier run turned one off, run `claude plugin enable cc-plugin-<name>@builtin`.
+- **VS Code: `/plugin install <plugin>@<marketplace>` and `/plugin install <plugin> --marketplace <source>`** — open that plugin's install step.
+
 ---
 
 ## 19. Session Management
@@ -5434,6 +5477,9 @@ your-project/
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | Set `1` to turn off the 2-minute timeout on the dangerous `rm` prompt in `--dangerously-skip-permissions` and auto mode (by default it then denies the command with a rewrite hint). *(v2.1.281)* |
 | `OTEL_LOG_TOOL_CONTENT` | Set `1` to include tool content in the `tool.output` OpenTelemetry span event; since v2.1.283 this also covers MCP tool, WebFetch and WebSearch outputs. *(changed v2.1.283)* |
 | `OTEL_LOG_TOOL_NAMES` | Set to log MCP, skill and plugin names, without tool inputs, in OpenTelemetry's tool, `skill_activated` and `plugin_loaded` events. *(v2.1.352)* |
+| `CLAUDE_CODE_IMAGE_THUMBNAILS` | Set to `0` to turn off image thumbnails in the fullscreen transcript (Ghostty and kitty; not on third-party providers). *(v2.1.353)* |
+| `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | Set to `0` to stop dialogs such as `/model` dimming the transcript in fullscreen (not on third-party providers). *(v2.1.353)* |
+| `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | Set to `0` to stop invisible characters showing as `U+` codes, which copied text includes (not on third-party providers). *(v2.1.353)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | Set `1` to turn off the WebFetch tool. *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | Caps how many times a non-streaming fallback request that timed out is re-sent. *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | Screen reader mode now writes new or changed lines without first pausing with the cursor at the start of the line; set `50` to restore the pause. *(v2.1.287)* |
@@ -6826,7 +6872,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.352`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.353`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

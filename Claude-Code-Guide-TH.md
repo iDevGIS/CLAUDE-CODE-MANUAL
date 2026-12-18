@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.352         │
+│ Welcome to Claude Code v2.1.353         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -1204,7 +1204,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.352
+- run: npm install -g @anthropic-ai/claude-code@2.1.353
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1261,6 +1261,14 @@ claude -p "..."              # ถามเร็ว ๆ
 
 - **คำถาม folder trust ของ `claude remote-control` และ `claude ultrareview`** — เปลี่ยนเป็นเมนูที่เริ่มต้นที่ No
 - **Self-hosted runner (breaking)** — ข้อความ log เปลี่ยน: `may be severed` และ `NOT reaching the child` หายไปแล้ว ให้ดูบรรทัด `WARNING` ที่มี `NOT delivered` หรือ `never acked` แทน · `EnterWorktree` (เมื่อมี workspace trust) ปฏิเสธ submodule หรือ repository ที่ session ไม่ได้เริ่มด้วย ให้ใช้ `cd` หรือเพิ่ม `--add-dir <path>` ใน wrapper · มี log warning ใหม่สำหรับ `managed-mcp.json` ที่พัง, managed settings ที่ไม่ถูกต้อง, `mcpServers` ใน `settings.json` (ถูกเมินที่นั่น) และ MCP server ของ host ที่ล้มหรือต้อง sign-in
+
+### 🆕 ใหม่ใน v2.1.353
+
+- **`earlier_results` ใน `claude -p --output-format json`** — คำตอบของ turn ก่อนหน้า เมื่องานเบื้องหลังเริ่ม turn ใหม่
+- **`claude doctor` ตรวจเพิ่ม** — มีส่วน Claude in Chrome ที่บอกเมื่อนโยบายองค์กรปิดใช้งานพร้อมชื่อ policy key; บน macOS และ Linux เตือนเมื่อ settings ของคุณมี path sandbox แบบ Windows และเมื่อ managed `sandbox.enabled: false` ปิดค่า sandbox ของคุณเอง
+- **`claude plugin disable --all` ไม่แตะ built-in plugin ที่เปิดเป็นค่าเริ่มต้น** — ถ้ารอบก่อนปิดไปแล้ว ให้รัน `claude plugin enable cc-plugin-<name>@builtin`
+- **native install กับ release channel ที่ถอยเวอร์ชัน** — ตั้งแต่ 6 มกราคม 2027 native install จะคงเวอร์ชันเดิมไว้เมื่อ release channel ถอยกลับไปเวอร์ชันก่อน 2.1.353; `claude install <version>` ยังติดตั้งเวอร์ชันนั้นได้
+- **Self-hosted runner** — `claude self-hosted-agent-proxy` รองรับ Claude Tag configuration บน self-hosted environment (public beta, Linux); `--hide-token-from-sandbox` (ไม่มีบน Windows) ให้คำสั่งใน Bash sandbox ได้ token ตัวแทนแทน session token จริง; (breaking) การอ่าน git โดยไม่มี workspace trust จะล้มเหลวเมื่อเจอ split index (แก้ด้วย `git update-index --no-split-index`) และไม่ค้นใน submodule
 
 ---
 
@@ -2215,6 +2223,15 @@ Skill(commit)                    # Skill เฉพาะ
 - **path ของ sandbox ที่ลงท้ายด้วยช่องว่าง (macOS, Linux และ WSL)** — `allowRead` และ `allowWrite` เปิดเฉพาะชื่อที่ตรงกันทุกตัวอักษร ให้ลบช่องว่างที่ติดมาโดยไม่ตั้งใจ
 - **Windows: auto mode ถือว่าคุณมีงานที่ยังไม่ commit เมื่อ `git` มาจาก Cygwin หรือ MSYS2** — ถ้าต้องการให้ตรวจได้ ให้วาง Git for Windows ไว้เป็นอันดับแรกใน `PATH`
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **`ctrl+x d` ปฏิเสธ site หรือคำสั่งที่ถูกบล็อก** — แล้วไปคำถามถัดไปเลย
+- **auto mode เห็นกฎบล็อกของคุณ** — Claude ได้เห็น `permissions.deny`, `autoMode.soft_deny` และ `autoMode.hard_deny` จาก settings ทุก provider จึงชนกฎน้อยลง; ถอดข้อความยาวที่ขึ้นครั้งแรกเมื่อสลับเข้า auto mode
+- **dialog folder trust ตอนเปิดสั้นลง** — แสดงแค่โฟลเดอร์หรือ repository ที่จะ trust, คำเตือนเดียว และลิงก์ docs แทนรายการ rules, hooks และไฟล์ settings
+- **คำถาม network ของ sandbox** — site ที่ถูกบล็อกแสดงเป็นสองบรรทัดสั้นใต้ call ที่ถูกบล็อก และมีบรรทัดสีเขียวยืนยัน site ที่คุณอนุญาต; "always allow" ของ site สิ้นสุดทันทีเมื่อลบ rule ใน `/permissions` โดยไม่ต้อง restart (session foreground); `/background` ถามก่อนเมื่อคำสั่ง sandbox ที่รันอยู่จะเสีย network access
+- **ต้องอนุมัติเมื่อ gateway เปิด `sandbox.autoAllowBashIfSandboxed`** — Claude Code ถามก่อนเมื่อ managed settings ของ gateway เปิดค่านี้
+- **ปฏิเสธ `find` ที่ใช้ทั้ง `-prune` และ `-delete`** — ใน Bash tool บน macOS และ Linux เพราะคำสั่งแบบนี้อาจลบไฟล์ในโฟลเดอร์ที่ prune ไว้
+
 ---
 
 ## 6. การตั้งค่า (Configuration)
@@ -2752,6 +2769,14 @@ Skill(commit)                    # Skill เฉพาะ
 - **Claude apps gateway ใช้ Opus และ Sonnet ใหม่สุดที่ gateway มี** — `/model` แสดงเวอร์ชัน Opus, Sonnet และ Haiku ที่ gateway มีให้ · ถ้าจะอยู่กับรุ่นเก่า ให้ตั้ง `ANTHROPIC_DEFAULT_OPUS_MODEL` หรือ `ANTHROPIC_DEFAULT_SONNET_MODEL`
 - **แท็บ Claude ใน Claude Desktop บน third-party provider** — auto-compact ที่ window 500K บน Sonnet 5.5 และ Haiku 5.5 (เดิม 1M) · admin ตั้ง `autoCompactWindow` เพื่อเปลี่ยนได้
 - **warning ตอนเริ่มเมื่อ `CLAUDE_CONFIG_DIR` ขึ้นต้นด้วย `~`** — มันไม่ถูก expand ทำให้แต่ละโปรเจกต์ได้โฟลเดอร์ config แยกของตัวเอง
+
+### 🆕 ใหม่ใน v2.1.353
+
+- **คำเตือนการปลดระวาง Claude Opus 4.1** — ปลดระวางบน Bedrock 8 มกราคม 2027 และปลดบน Vertex ไปแล้วเมื่อ 14 กันยายน 2026; ใช้ `/model` เพื่อเปลี่ยน
+- **user settings ชนะสำหรับ 3 key** — `disableAllHooks`, `disableSkillShellExecution` และ `"skipWebFetchPreflight": false` ใน user settings ชนะ `.claude/settings.json` ของโปรเจกต์ แต่ไม่ชนะ `settings.local.json`
+- **`x-api-key` เมื่อใช้ `ANTHROPIC_AUTH_TOKEN` กับ `ANTHROPIC_BASE_URL` แบบกำหนดเอง** — มีแค่ `ANTHROPIC_API_KEY`, `apiKeyHelper` หรือ custom header ที่ตั้งค่านี้; ตั้งอย่างใดอย่างหนึ่งถ้า proxy ตอบ 401
+- **toggle ใหม่ใน `/config`** — "Reduce motion" (animation ส่วนใหญ่หยุดนิ่งเมื่อเปิด Reduce Motion ของ Mac) และ "Show previews in local notifications" (desktop notification ของบัญชี claude.ai ส่วนใหญ่แสดงชื่อ session และต้นคำตอบของ Claude)
+- **การแสดงผล fullscreen (ไม่รวม third-party provider)** — thumbnail รูปใน transcript บน Ghostty และ kitty (ปิดด้วย `CLAUDE_CODE_IMAGE_THUMBNAILS=0`), dialog เช่น `/model` ทำให้ transcript มืดลง (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`) และตัวอักษรที่มองไม่เห็นแสดงเป็นรหัส `U+` ซึ่งติดไปกับข้อความที่ copy ด้วย (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`)
 
 ---
 
@@ -3294,6 +3319,12 @@ claude --mcp-config ./mcp.json
 - **ถอด sign-in แบบ XAA (experimental)** — `CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa` และ `xaaIdp` ถูกถอดแล้ว · server เหล่านี้ใช้ OAuth sign-in ปกติใน `/mcp`
 - **`OTEL_LOG_TOOL_NAMES`** — log ชื่อ MCP, skill และ plugin (ไม่รวม input ของ tool) ใน event tool, `skill_activated` และ `plugin_loaded` ของ OpenTelemetry
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **Skills จาก MCP server เป็น GA แล้ว**
+- **sign-in MCP จากลิงก์ที่ Claude ให้** — หลังทำเสร็จในเบราว์เซอร์ Claude Code จะถามยืนยันโดยเลือก No ไว้ก่อน; session ที่ถามไม่ได้จะถูกส่งไป `/mcp`
+- **`mcp_tool` hook เมื่อการเชื่อมต่อหลุด** — บางกรณีจะบล็อก action ที่ hook คุมอยู่เมื่อ connection หรือ session ของ server หลุด; ตั้ง `"onFailure": "continue"` ใน hook เพื่อให้ action ไปต่อ
+
 ---
 
 ## 10. Hooks (ระบบ Event Handler)
@@ -3611,6 +3642,12 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 ### 🆕 ใหม่ใน v2.1.352
 
 - **`PostToolUse` เห็นผลสำเร็จว่าง ๆ สำหรับคำสั่งที่ถูกย้ายไปเบื้องหลัง** — คำสั่งที่รันเกินหนึ่งนาทีจะย้ายไปเบื้องหลังเมื่อ subagent มีข้อความ (Bedrock, Vertex, Foundry หรือเมื่อปิด telemetry) แล้ว hook `PostToolUse` จะเห็นผลสำเร็จที่ไม่มี output · `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` เลี่ยงได้แต่จะปิด background task ทั้งหมด
+
+### 🆕 ใหม่ใน v2.1.353
+
+- **`mcp_tool` hook บล็อกได้เมื่อ server หลุด** — บางกรณีจะบล็อก action ที่ hook คุมอยู่เมื่อ connection หรือ session ของ server หลุด; ตั้ง `"onFailure": "continue"` ใน hook เพื่อให้ action ไปต่อ
+- **`SubagentStop` บล็อก subagent ที่รายงานผ่าน `SubagentHandback` ได้** — สูงสุด `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` ครั้ง; `last_assistant_message` เก็บรายงานนั้น
+- **`disableAllHooks` ใน user settings ชนะ `.claude/settings.json` ของโปรเจกต์** — แต่ไม่ชนะ `settings.local.json`
 
 ---
 
@@ -4994,6 +5031,12 @@ claude --plugin-dir ./my-plugin
 - **managed setting `pluginRedirects`** — องค์กรย้ายผู้ใช้จาก plugin หนึ่งไปยังสำเนาที่ตรวจแล้วใน marketplace ที่องค์กรดูแลได้ โดยคงสถานะเปิดใช้งานและ option ที่ไม่ใช่ความลับไว้
 - **`claude plugin list --json` แสดง placeholder `${user_config.*}` ของ server `.mcpb` หรือ `.dxt` ของ plugin** — เหมือนที่ทำกับ plugin server อื่น
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **Mods: option `{ asApp: true }` ของ `$.mcp.call`** — เรียก MCP tool ที่ติดป้าย app-only (`_meta.ui.visibility: ["app"]`) ซึ่งซ่อนจากโมเดล
+- **`claude plugin disable --all` ไม่แตะ built-in plugin ที่เปิดเป็นค่าเริ่มต้น** — ถ้ารอบก่อนปิดไปแล้ว ให้รัน `claude plugin enable cc-plugin-<name>@builtin`
+- **VS Code: `/plugin install <plugin>@<marketplace>` และ `/plugin install <plugin> --marketplace <source>`** — เปิดขั้นติดตั้งของ plugin นั้น
+
 ---
 
 ## 19. Session Management
@@ -5423,6 +5466,9 @@ your-project/
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | ตั้ง `1` เพื่อปิด timeout 2 นาทีของ prompt `rm` อันตรายใน `--dangerously-skip-permissions` และ auto mode (ค่าเริ่มต้นคือหมดเวลาแล้วปฏิเสธคำสั่งพร้อมคำแนะนำให้เขียนใหม่) *(v2.1.281)* |
 | `OTEL_LOG_TOOL_CONTENT` | ตั้ง `1` เพื่อใส่เนื้อหาของ tool ลงใน span event `tool.output` ของ OpenTelemetry · ตั้งแต่ v2.1.283 ครอบผลลัพธ์ของ MCP tool, WebFetch และ WebSearch ด้วย *(เปลี่ยน v2.1.283)* |
 | `OTEL_LOG_TOOL_NAMES` | ตั้งเพื่อ log ชื่อ MCP, skill และ plugin (ไม่รวม input ของ tool) ใน event tool, `skill_activated` และ `plugin_loaded` ของ OpenTelemetry *(v2.1.352)* |
+| `CLAUDE_CODE_IMAGE_THUMBNAILS` | ตั้งเป็น `0` เพื่อปิด thumbnail รูปใน transcript แบบ fullscreen (Ghostty และ kitty; ไม่รวม third-party provider) *(v2.1.353)* |
+| `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | ตั้งเป็น `0` เพื่อไม่ให้ dialog เช่น `/model` ทำ transcript มืดลงใน fullscreen (ไม่รวม third-party provider) *(v2.1.353)* |
+| `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | ตั้งเป็น `0` เพื่อไม่ให้ตัวอักษรที่มองไม่เห็นแสดงเป็นรหัส `U+` ซึ่งติดไปกับข้อความที่ copy (ไม่รวม third-party provider) *(v2.1.353)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | ตั้ง `1` เพื่อปิด tool WebFetch *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | จำกัดจำนวนครั้งที่ส่ง request แบบ non-streaming fallback ซ้ำเมื่อหมดเวลา *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | screen reader mode เขียนบรรทัดใหม่หรือบรรทัดที่เปลี่ยนโดยไม่หยุดพักให้ cursor ไปรอที่ต้นบรรทัดก่อนแล้ว · ตั้ง `50` เพื่อให้กลับมาหยุดพักเหมือนเดิม *(v2.1.287)* |
@@ -6812,7 +6858,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.352`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.353`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 

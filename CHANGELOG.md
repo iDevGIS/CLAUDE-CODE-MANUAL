@@ -25,6 +25,30 @@
 
 ---
 
+## [1.130.0] — 2026-12-19
+
+### Compatibility
+- **Claude Code:** `v2.1.353+`
+
+### Added
+- **ch.02 CLI** — section "New in v2.1.353": `earlier_results` ใน `claude -p --output-format json` · `claude doctor` มีส่วน Claude in Chrome + warning path sandbox แบบ Windows / managed `sandbox.enabled: false` · `claude plugin disable --all` ไม่แตะ built-in plugin ที่เปิดเป็นค่าเริ่มต้น · native install ไม่ถอยตาม release channel (ตั้งแต่ 6 ม.ค. 2027) · self-hosted runner: `claude self-hosted-agent-proxy`, `--hide-token-from-sandbox`, (breaking) git read บน split index / submodule
+- **ch.05 Permissions** — section "New in v2.1.353": `ctrl+x d` · auto mode เห็นกฎ `permissions.deny` / `autoMode.soft_deny` / `autoMode.hard_deny` · dialog folder trust สั้นลง · คำถาม network ของ sandbox แบบใหม่ + "always allow" จบทันทีเมื่อลบ rule · ขออนุมัติเมื่อ gateway เปิด `sandbox.autoAllowBashIfSandboxed` · ปฏิเสธ `find` ที่มีทั้ง `-prune` และ `-delete`
+- **ch.06 Configuration** — section "New in v2.1.353": คำเตือนปลดระวาง Claude Opus 4.1 · user settings ชนะ project settings สำหรับ `disableAllHooks` / `disableSkillShellExecution` / `skipWebFetchPreflight` · `x-api-key` กับ `ANTHROPIC_AUTH_TOKEN` · toggle "Reduce motion" และ "Show previews in local notifications" ใน `/config` · thumbnail / dim dialog / รหัส `U+` ใน fullscreen
+- **ch.09 MCP** — section "New in v2.1.353": Skills จาก MCP server เป็น GA · ยืนยัน sign-in MCP จากลิงก์ · `mcp_tool` hook กับ `"onFailure": "continue"`
+- **ch.10 Hooks** — section "New in v2.1.353": `mcp_tool` hook บล็อกเมื่อ server หลุด (`onFailure`) · `SubagentStop` บล็อก `SubagentHandback` ได้ · `disableAllHooks` ใน user settings ชนะ project settings
+- **ch.18 Plugins** — section "New in v2.1.353": Mods `$.mcp.call` option `{ asApp: true }` · `claude plugin disable --all` · VS Code `/plugin install <plugin>@<marketplace>`
+- **ch.39 Dynamic Workflows (atomic)** — section "New in v2.1.353": workflow ไปต่อเองหลัง restart ใน cloud / Remote Control
+- **ch.23 Environment Variables** — แถวใหม่ `CLAUDE_CODE_IMAGE_THUMBNAILS`, `CLAUDE_CODE_DIM_BEHIND_DIALOGS`, `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS`
+- README / README.EN — แถว What's-new (v2.1.353)
+
+### Changed
+- Version strings bump `2.1.352` → `2.1.353` (welcome banner, npm pin, ตัวอย่างใน tutorial, compatibility ของ ProjectEx2, badge/version ใน README.md + README.EN.md) — heading "New in" และ version stamp ประวัติคงไว้ตามเดิม
+
+### Why
+- Claude Code `v2.1.353` ทำให้ Skills จาก MCP server เป็น GA และเพิ่ม/เปลี่ยน flag, setting, env var หลายตัว (`earlier_results`, `ctrl+x d`, `onFailure` ของ `mcp_tool` hook, `$.mcp.call` `asApp`, env var แสดงผล fullscreen 3 ตัว) — ข้าม bug fix, UI polish, รายการเฉพาะ web / Code Review
+
+---
+
 ## [1.129.0] — 2026-12-18
 
 ### Compatibility
@@ -2906,6 +2930,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.130.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.129.0...v1.130.0
 [1.129.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.128.0...v1.129.0
 [1.128.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.127.0...v1.128.0
 [1.127.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.126.0...v1.127.0

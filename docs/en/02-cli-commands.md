@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.352         │
+│ Welcome to Claude Code v2.1.353         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -794,6 +794,14 @@ claude plugin prune        # Remove orphaned auto-installed plugin dependencies 
 - **Folder trust in `claude remote-control` and `claude ultrareview`** — the question is now a menu that starts on No.
 - **Self-hosted runner (breaking)** — log text changed: `may be severed` and `NOT reaching the child` are gone; look for `WARNING` lines with `NOT delivered` or `never acked`. `EnterWorktree`, with workspace trust, refuses a submodule or a repository the session didn't start with; use `cd`, or add `--add-dir <path>` in your wrapper. New log warnings cover a broken `managed-mcp.json`, invalid managed settings, `mcpServers` in `settings.json` (ignored there), and a host's MCP server that fails or needs a sign-in.
 
+### New in v2.1.353
+
+- **`earlier_results` in `claude -p --output-format json`** — the answers of earlier turns, when background work starts another turn.
+- **`claude doctor` checks more** — a Claude in Chrome section that shows when your organization's policy disables it and names the policy key; on macOS and Linux, warnings for Windows-style sandbox paths in your own settings and for a managed `sandbox.enabled: false` that turns off your own sandbox setting.
+- **`claude plugin disable --all` leaves default-on built-in plugins alone** — if an earlier run turned one off, run `claude plugin enable cc-plugin-<name>@builtin`.
+- **Native installs and channel rollbacks** — from January 6, 2027, native installs stay on their version when a release channel moves back to a release before 2.1.353; `claude install <version>` still installs it.
+- **Self-hosted runner** — `claude self-hosted-agent-proxy` supports Claude Tag configurations on self-hosted environments (public beta, Linux); `--hide-token-from-sandbox` (not on Windows) gives commands in the Bash sandbox a stand-in for the session token; (breaking) git reads without workspace trust fail on a split index (`git update-index --no-split-index` undoes it) and refuse to search submodules.
+
 ---
 
 ## 🎯 Real Examples (with Output)
@@ -1165,7 +1173,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.352
+- run: npm install -g @anthropic-ai/claude-code@2.1.353
 ```
 
 ---

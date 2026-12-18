@@ -465,6 +465,15 @@ Skill(commit)                    # Skill เฉพาะ
 - **auto mode บล็อก recursive delete ที่ safety check ติดธงแม้มี ask rule ครอบอยู่** — ในที่ที่คุณอนุญาตคำสั่งที่ถูกบล็อกได้ prompt ของ rule จะเปิดขึ้นเมื่อคุณอนุญาตให้ลองใหม่
 - **`fetch` และ `https` ของ Node ใน sandbox (macOS และ Linux)** — ถ้าต่อ host ที่อนุญาตไม่ได้ Claude จะถูกบอกให้ลองใหม่ด้วย `NODE_USE_ENV_PROXY=1` ซึ่ง sandbox auto-allow ยอมรับแล้ว
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **`ctrl+x d` ปฏิเสธ site หรือคำสั่งที่ถูกบล็อก** — แล้วไปคำถามถัดไปเลย
+- **auto mode เห็นกฎบล็อกของคุณ** — Claude ได้เห็น `permissions.deny`, `autoMode.soft_deny` และ `autoMode.hard_deny` จาก settings ทุก provider จึงชนกฎน้อยลง; ถอดข้อความยาวที่ขึ้นครั้งแรกเมื่อสลับเข้า auto mode
+- **dialog folder trust ตอนเปิดสั้นลง** — แสดงแค่โฟลเดอร์หรือ repository ที่จะ trust, คำเตือนเดียว และลิงก์ docs แทนรายการ rules, hooks และไฟล์ settings
+- **คำถาม network ของ sandbox** — site ที่ถูกบล็อกแสดงเป็นสองบรรทัดสั้นใต้ call ที่ถูกบล็อก และมีบรรทัดสีเขียวยืนยัน site ที่คุณอนุญาต; "always allow" ของ site สิ้นสุดทันทีเมื่อลบ rule ใน `/permissions` โดยไม่ต้อง restart (session foreground); `/background` ถามก่อนเมื่อคำสั่ง sandbox ที่รันอยู่จะเสีย network access
+- **ต้องอนุมัติเมื่อ gateway เปิด `sandbox.autoAllowBashIfSandboxed`** — Claude Code ถามก่อนเมื่อ managed settings ของ gateway เปิดค่านี้
+- **ปฏิเสธ `find` ที่ใช้ทั้ง `-prune` และ `-delete`** — ใน Bash tool บน macOS และ Linux เพราะคำสั่งแบบนี้อาจลบไฟล์ในโฟลเดอร์ที่ prune ไว้
+
 ---
 
 ---

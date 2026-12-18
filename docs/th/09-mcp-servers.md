@@ -323,6 +323,12 @@ claude --mcp-config ./mcp.json
 - **ถอด sign-in แบบ XAA (experimental)** — `CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa` และ `xaaIdp` ถูกถอดแล้ว · server เหล่านี้ใช้ OAuth sign-in ปกติใน `/mcp`
 - **`OTEL_LOG_TOOL_NAMES`** — log ชื่อ MCP, skill และ plugin (ไม่รวม input ของ tool) ใน event tool, `skill_activated` และ `plugin_loaded` ของ OpenTelemetry
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **Skills จาก MCP server เป็น GA แล้ว**
+- **sign-in MCP จากลิงก์ที่ Claude ให้** — หลังทำเสร็จในเบราว์เซอร์ Claude Code จะถามยืนยันโดยเลือก No ไว้ก่อน; session ที่ถามไม่ได้จะถูกส่งไป `/mcp`
+- **`mcp_tool` hook เมื่อการเชื่อมต่อหลุด** — บางกรณีจะบล็อก action ที่ hook คุมอยู่เมื่อ connection หรือ session ของ server หลุด; ตั้ง `"onFailure": "continue"` ใน hook เพื่อให้ action ไปต่อ
+
 ---
 
 ---

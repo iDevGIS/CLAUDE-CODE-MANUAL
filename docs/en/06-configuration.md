@@ -563,6 +563,14 @@ Set the `model` key to any of these (newest → cheapest):
 - **Claude Desktop's Claude tab on third-party providers** — auto-compacts at a 500K window on Sonnet 5.5 and Haiku 5.5 (was 1M); admins can set `autoCompactWindow` to change it.
 - **Startup warning when `CLAUDE_CONFIG_DIR` starts with `~`** — it isn't expanded, so each project gets its own config folder.
 
+### New in v2.1.353
+
+- **Claude Opus 4.1 retirement warnings** — it retires on Bedrock on January 8, 2027 and was retired on Vertex on September 14, 2026; use `/model` to switch.
+- **User settings win for three keys** — `disableAllHooks`, `disableSkillShellExecution` and `"skipWebFetchPreflight": false` in user settings now win over a project's `.claude/settings.json`, but not over `settings.local.json`.
+- **`x-api-key` with `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`** — only `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header sets it; set one if your proxy answers 401.
+- **New `/config` toggles** — "Reduce motion" (most animations hold still when your Mac's Reduce Motion setting is on) and "Show previews in local notifications" (desktop notifications on most claude.ai accounts now show the session's name and the start of Claude's reply).
+- **Fullscreen display (not on third-party providers)** — image thumbnails in the transcript in Ghostty and kitty (`CLAUDE_CODE_IMAGE_THUMBNAILS=0` turns them off), dialogs such as `/model` dim the transcript (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`), and invisible characters show as `U+` codes that copied text includes (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`).
+
 ---
 
 ---

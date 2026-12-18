@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.352         │
+│ Welcome to Claude Code v2.1.353         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -794,6 +794,14 @@ claude plugin prune        # ลบ plugin dependency ที่ค้าง (cla
 - **คำถาม folder trust ของ `claude remote-control` และ `claude ultrareview`** — เปลี่ยนเป็นเมนูที่เริ่มต้นที่ No
 - **Self-hosted runner (breaking)** — ข้อความ log เปลี่ยน: `may be severed` และ `NOT reaching the child` หายไปแล้ว ให้ดูบรรทัด `WARNING` ที่มี `NOT delivered` หรือ `never acked` แทน · `EnterWorktree` (เมื่อมี workspace trust) ปฏิเสธ submodule หรือ repository ที่ session ไม่ได้เริ่มด้วย ให้ใช้ `cd` หรือเพิ่ม `--add-dir <path>` ใน wrapper · มี log warning ใหม่สำหรับ `managed-mcp.json` ที่พัง, managed settings ที่ไม่ถูกต้อง, `mcpServers` ใน `settings.json` (ถูกเมินที่นั่น) และ MCP server ของ host ที่ล้มหรือต้อง sign-in
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **`earlier_results` ใน `claude -p --output-format json`** — คำตอบของ turn ก่อนหน้า เมื่องานเบื้องหลังเริ่ม turn ใหม่
+- **`claude doctor` ตรวจเพิ่ม** — มีส่วน Claude in Chrome ที่บอกเมื่อนโยบายองค์กรปิดใช้งานพร้อมชื่อ policy key; บน macOS และ Linux เตือนเมื่อ settings ของคุณมี path sandbox แบบ Windows และเมื่อ managed `sandbox.enabled: false` ปิดค่า sandbox ของคุณเอง
+- **`claude plugin disable --all` ไม่แตะ built-in plugin ที่เปิดเป็นค่าเริ่มต้น** — ถ้ารอบก่อนปิดไปแล้ว ให้รัน `claude plugin enable cc-plugin-<name>@builtin`
+- **native install กับ release channel ที่ถอยเวอร์ชัน** — ตั้งแต่ 6 มกราคม 2027 native install จะคงเวอร์ชันเดิมไว้เมื่อ release channel ถอยกลับไปเวอร์ชันก่อน 2.1.353; `claude install <version>` ยังติดตั้งเวอร์ชันนั้นได้
+- **Self-hosted runner** — `claude self-hosted-agent-proxy` รองรับ Claude Tag configuration บน self-hosted environment (public beta, Linux); `--hide-token-from-sandbox` (ไม่มีบน Windows) ให้คำสั่งใน Bash sandbox ได้ token ตัวแทนแทน session token จริง; (breaking) การอ่าน git โดยไม่มี workspace trust จะล้มเหลวเมื่อเจอ split index (แก้ด้วย `git update-index --no-split-index`) และไม่ค้นใน submodule
+
 ---
 
 ## 🎯 ตัวอย่างจริง (พร้อม Output)
@@ -1165,7 +1173,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.352
+- run: npm install -g @anthropic-ai/claude-code@2.1.353
 ```
 
 ---

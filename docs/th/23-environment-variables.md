@@ -100,6 +100,9 @@ related:
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | ตั้ง `1` เพื่อปิด timeout 2 นาทีของ prompt `rm` อันตรายใน `--dangerously-skip-permissions` และ auto mode (ค่าเริ่มต้นคือหมดเวลาแล้วปฏิเสธคำสั่งพร้อมคำแนะนำให้เขียนใหม่) *(v2.1.281)* |
 | `OTEL_LOG_TOOL_CONTENT` | ตั้ง `1` เพื่อใส่เนื้อหาของ tool ลงใน span event `tool.output` ของ OpenTelemetry · ตั้งแต่ v2.1.283 ครอบผลลัพธ์ของ MCP tool, WebFetch และ WebSearch ด้วย ดู [[09-mcp-servers]] *(เปลี่ยน v2.1.283)* |
 | `OTEL_LOG_TOOL_NAMES` | ตั้งเพื่อ log ชื่อ MCP, skill และ plugin (ไม่รวม input ของ tool) ใน event tool, `skill_activated` และ `plugin_loaded` ของ OpenTelemetry ดู [[09-mcp-servers]] *(v2.1.352)* |
+| `CLAUDE_CODE_IMAGE_THUMBNAILS` | ตั้งเป็น `0` เพื่อปิด thumbnail รูปใน transcript แบบ fullscreen (Ghostty และ kitty; ไม่รวม third-party provider) *(v2.1.353)* |
+| `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | ตั้งเป็น `0` เพื่อไม่ให้ dialog เช่น `/model` ทำ transcript มืดลงใน fullscreen (ไม่รวม third-party provider) *(v2.1.353)* |
+| `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | ตั้งเป็น `0` เพื่อไม่ให้ตัวอักษรที่มองไม่เห็นแสดงเป็นรหัส `U+` ซึ่งติดไปกับข้อความที่ copy (ไม่รวม third-party provider) *(v2.1.353)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | ตั้ง `1` เพื่อปิด tool WebFetch *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | จำกัดจำนวนครั้งที่ส่ง request แบบ non-streaming fallback ซ้ำเมื่อหมดเวลา *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | screen reader mode เขียนบรรทัดใหม่หรือบรรทัดที่เปลี่ยนโดยไม่หยุดพักให้ cursor ไปรอที่ต้นบรรทัดก่อนแล้ว · ตั้ง `50` เพื่อให้กลับมาหยุดพักเหมือนเดิม *(v2.1.287)* |

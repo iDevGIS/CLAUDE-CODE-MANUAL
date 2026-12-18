@@ -323,6 +323,12 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **Experimental XAA sign-in removed** — `CLAUDE_CODE_ENABLE_XAA`, `claude mcp xaa`, `--xaa`, `oauth.xaa` and `xaaIdp` are gone; these servers now use normal OAuth sign-in in `/mcp`.
 - **`OTEL_LOG_TOOL_NAMES`** — logs MCP, skill and plugin names, without tool inputs, in OpenTelemetry's tool, `skill_activated` and `plugin_loaded` events.
 
+### New in v2.1.353
+
+- **Skills from MCP servers are generally available.**
+- **MCP sign-in from a link Claude gives you** — after you finish in your browser, Claude Code asks you to confirm, with No selected; sessions that can't ask are sent to `/mcp`.
+- **`mcp_tool` hooks and lost connections** — in some cases they now block the action they guard when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead.
+
 ---
 
 ---

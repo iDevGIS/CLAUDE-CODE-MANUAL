@@ -343,6 +343,12 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **managed setting `pluginRedirects`** — องค์กรย้ายผู้ใช้จาก plugin หนึ่งไปยังสำเนาที่ตรวจแล้วใน marketplace ที่องค์กรดูแลได้ โดยคงสถานะเปิดใช้งานและ option ที่ไม่ใช่ความลับไว้
 - **`claude plugin list --json` แสดง placeholder `${user_config.*}` ของ server `.mcpb` หรือ `.dxt` ของ plugin** — เหมือนที่ทำกับ plugin server อื่น
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **Mods: option `{ asApp: true }` ของ `$.mcp.call`** — เรียก MCP tool ที่ติดป้าย app-only (`_meta.ui.visibility: ["app"]`) ซึ่งซ่อนจากโมเดล
+- **`claude plugin disable --all` ไม่แตะ built-in plugin ที่เปิดเป็นค่าเริ่มต้น** — ถ้ารอบก่อนปิดไปแล้ว ให้รัน `claude plugin enable cc-plugin-<name>@builtin`
+- **VS Code: `/plugin install <plugin>@<marketplace>` และ `/plugin install <plugin> --marketplace <source>`** — เปิดขั้นติดตั้งของ plugin นั้น
+
 ---
 
 ---

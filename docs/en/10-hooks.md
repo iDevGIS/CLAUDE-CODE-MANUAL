@@ -329,6 +329,12 @@ Event handlers that run shell commands automatically when events happen in Claud
 
 - **`PostToolUse` sees an empty success for a command moved to the background** — commands over a minute old now move to the background when a subagent has a message (Bedrock, Vertex, Foundry, or telemetry off); `PostToolUse` hooks then see an empty success with no output. `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids this but turns off all background tasks.
 
+### New in v2.1.353
+
+- **`mcp_tool` hooks can block when their server is lost** — in some cases they block the action they guard when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead.
+- **`SubagentStop` can block a subagent that reports through `SubagentHandback`** — up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times; `last_assistant_message` now holds that report.
+- **`disableAllHooks` in user settings wins over a project's `.claude/settings.json`** — but not over `settings.local.json`.
+
 ---
 
 ---

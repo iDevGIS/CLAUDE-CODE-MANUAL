@@ -343,6 +343,12 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **`pluginRedirects` managed setting** — organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options.
 - **`claude plugin list --json` shows `${user_config.*}` placeholders for a plugin's `.mcpb` or `.dxt` server** — as it does for other plugin servers.
 
+### New in v2.1.353
+
+- **Mods: `{ asApp: true }` option on `$.mcp.call`** — calls MCP tools marked app-only (`_meta.ui.visibility: ["app"]`), which stay hidden from the model.
+- **`claude plugin disable --all` leaves default-on built-in plugins alone** — if an earlier run turned one off, run `claude plugin enable cc-plugin-<name>@builtin`.
+- **VS Code: `/plugin install <plugin>@<marketplace>` and `/plugin install <plugin> --marketplace <source>`** — open that plugin's install step.
+
 ---
 
 ---

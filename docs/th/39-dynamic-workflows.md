@@ -165,6 +165,10 @@ log(`Done — ${results.filter((r) => r && r.confirmed).length} confirmed issues
 
 - **รัน workflow ที่ล้มเหลวหรือถูกหยุดต่อได้** — กด `p` ใน `/workflows` · agent ที่เสร็จไปแล้วจะไม่รันซ้ำ
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **workflow ไปต่อเองหลัง restart ใน cloud และ Remote Control session** — และ workflow ที่ resume จะไม่รัน agent ที่เสร็จไปแล้วแบบไม่เรียงลำดับซ้ำอีก
+
 ---
 
 ---

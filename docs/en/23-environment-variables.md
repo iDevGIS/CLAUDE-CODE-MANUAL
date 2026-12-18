@@ -100,6 +100,9 @@ related:
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | Set `1` to turn off the 2-minute timeout on the dangerous `rm` prompt in `--dangerously-skip-permissions` and auto mode (by default it then denies the command with a rewrite hint). *(v2.1.281)* |
 | `OTEL_LOG_TOOL_CONTENT` | Set `1` to include tool content in the `tool.output` OpenTelemetry span event; since v2.1.283 this also covers MCP tool, WebFetch and WebSearch outputs. See [[09-mcp-servers]]. *(changed v2.1.283)* |
 | `OTEL_LOG_TOOL_NAMES` | Set to log MCP, skill and plugin names, without tool inputs, in OpenTelemetry's tool, `skill_activated` and `plugin_loaded` events. See [[09-mcp-servers]]. *(v2.1.352)* |
+| `CLAUDE_CODE_IMAGE_THUMBNAILS` | Set to `0` to turn off image thumbnails in the fullscreen transcript (Ghostty and kitty; not on third-party providers). *(v2.1.353)* |
+| `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | Set to `0` to stop dialogs such as `/model` dimming the transcript in fullscreen (not on third-party providers). *(v2.1.353)* |
+| `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | Set to `0` to stop invisible characters showing as `U+` codes, which copied text includes (not on third-party providers). *(v2.1.353)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | Set `1` to turn off the WebFetch tool. *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | Caps how many times a non-streaming fallback request that timed out is re-sent. *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | Screen reader mode now writes new or changed lines without first pausing with the cursor at the start of the line; set `50` to restore the pause. *(v2.1.287)* |

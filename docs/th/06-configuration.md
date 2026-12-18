@@ -563,6 +563,14 @@ related:
 - **แท็บ Claude ใน Claude Desktop บน third-party provider** — auto-compact ที่ window 500K บน Sonnet 5.5 และ Haiku 5.5 (เดิม 1M) · admin ตั้ง `autoCompactWindow` เพื่อเปลี่ยนได้
 - **warning ตอนเริ่มเมื่อ `CLAUDE_CONFIG_DIR` ขึ้นต้นด้วย `~`** — มันไม่ถูก expand ทำให้แต่ละโปรเจกต์ได้โฟลเดอร์ config แยกของตัวเอง
 
+### 🆕 ใหม่ใน v2.1.353
+
+- **คำเตือนการปลดระวาง Claude Opus 4.1** — ปลดระวางบน Bedrock 8 มกราคม 2027 และปลดบน Vertex ไปแล้วเมื่อ 14 กันยายน 2026; ใช้ `/model` เพื่อเปลี่ยน
+- **user settings ชนะสำหรับ 3 key** — `disableAllHooks`, `disableSkillShellExecution` และ `"skipWebFetchPreflight": false` ใน user settings ชนะ `.claude/settings.json` ของโปรเจกต์ แต่ไม่ชนะ `settings.local.json`
+- **`x-api-key` เมื่อใช้ `ANTHROPIC_AUTH_TOKEN` กับ `ANTHROPIC_BASE_URL` แบบกำหนดเอง** — มีแค่ `ANTHROPIC_API_KEY`, `apiKeyHelper` หรือ custom header ที่ตั้งค่านี้; ตั้งอย่างใดอย่างหนึ่งถ้า proxy ตอบ 401
+- **toggle ใหม่ใน `/config`** — "Reduce motion" (animation ส่วนใหญ่หยุดนิ่งเมื่อเปิด Reduce Motion ของ Mac) และ "Show previews in local notifications" (desktop notification ของบัญชี claude.ai ส่วนใหญ่แสดงชื่อ session และต้นคำตอบของ Claude)
+- **การแสดงผล fullscreen (ไม่รวม third-party provider)** — thumbnail รูปใน transcript บน Ghostty และ kitty (ปิดด้วย `CLAUDE_CODE_IMAGE_THUMBNAILS=0`), dialog เช่น `/model` ทำให้ transcript มืดลง (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`) และตัวอักษรที่มองไม่เห็นแสดงเป็นรหัส `U+` ซึ่งติดไปกับข้อความที่ copy ด้วย (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`)
+
 ### การ Persist ของ `/config` และ `/model`
 
 การแก้ผ่าน `/config` จะ persist ลง `~/.claude/settings.json` และเข้าลำดับ override project/local/policy. `/model` เปลี่ยนเฉพาะ session ปัจจุบัน (กด `d` เพื่อตั้ง default) และจำเป็น default ของ session ใหม่. slider `/effort` ใช้ป้าย **Faster / Smarter**.
