@@ -339,6 +339,12 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 - **`SubagentStop` บล็อก subagent ที่รายงานผ่าน `SubagentHandback` ได้** — สูงสุด `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` ครั้ง; `last_assistant_message` เก็บรายงานนั้น
 - **`disableAllHooks` ใน user settings ชนะ `.claude/settings.json` ของโปรเจกต์** — แต่ไม่ชนะ `settings.local.json`
 
+#### 🆕 ใหม่ใน v2.1.354
+
+- **`mcp_tool` hook retry แทนการบล็อก** เมื่อ server restart หรือการเชื่อมต่อหลุดซ้ำ ๆ จึงอาจรันสองครั้ง · ตั้ง `"onFailure": "block"` เพื่อบล็อกถ้า retry ล้มเหลว
+- **managed `PostToolUse` hook เปลี่ยน tool call ที่ล้มเหลวให้เป็นสำเร็จไม่ได้** — เมื่อ rewrite output แล้วผลยังคงเป็น error
+- **ยกเลิก: `SubagentStop` กับ structured output** — การเปลี่ยนแปลงใน 2.1.353 ที่ให้ `SubagentStop` hook บล็อก structured output หรืออ่านใน `last_assistant_message` ถูก revert แล้ว · ใช้ `PreToolUse` hook บน `StructuredOutput` แทน
+
 ---
 
 ---

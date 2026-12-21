@@ -11,8 +11,8 @@ Covering **Hooks · Skills · MCP · Subagents · Plugins · Headless** and real
 
 [![Made with Claude Code](https://img.shields.io/badge/Made_with-Claude_Code-7B61FF?style=for-the-badge)](https://docs.claude.com/claude-code)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.353-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
-[![Manual](https://img.shields.io/badge/Manual-v1.130.0-22C55E?style=flat-square)](./CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.354-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
+[![Manual](https://img.shields.io/badge/Manual-v1.131.0-22C55E?style=flat-square)](./CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-TH_%2B_EN-3B82F6?style=flat-square)](./README.md)
 [![Obsidian Ready](https://img.shields.io/badge/Obsidian-Ready-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](./docs/en/README.md)
 [![Last commit](https://img.shields.io/github/last-commit/iDevGIS/CLAUDE-CODE-MANUAL?style=flat-square&color=orange)](https://github.com/iDevGIS/CLAUDE-CODE-MANUAL/commits)
@@ -33,14 +33,14 @@ Never used a command line? You can still follow along 👇
 
 ---
 
-## 🆕 What's new — synced to Claude Code `v2.1.353`
+## 🆕 What's new — synced to Claude Code `v2.1.354`
 
 > This manual tracks the latest Claude Code release — it already covers these 👇
 
 | 🔥 New | Details |
 |---|---|
-| 🚀 **Opus 5.5 model** | `claude-opus-5-5` — the **new default Opus** (v2.1.280), 1M context, $4/$20 per Mtok with $0.20/Mtok cache reads (previously `claude-opus-5` since v2.1.219) |
-| ✨ **Sonnet 5.5 model** | `claude-sonnet-5-5` — the **new default Sonnet** on the Anthropic API (v2.1.284), 1M context, $2/$10 per Mtok with $0.10/Mtok cache reads (previously `claude-sonnet-5` since v2.1.197) |
+| 🚀 **Opus 5.6 model** | `claude-opus-5-6` — the **new default Opus** on most plans and providers (v2.1.354), 1M context, $4/$20 per Mtok, effort starts at medium (previously `claude-opus-5-5` since v2.1.280 — still the Enterprise default for now) |
+| ✨ **Sonnet 5.6 model** | `claude-sonnet-5-6` — the **new default Sonnet** on most plans and providers (v2.1.354), 1M context, $2/$10 per Mtok, effort starts at medium (previously `claude-sonnet-5-5` since v2.1.284) |
 | 🧠 **Fable 5 model** | `claude-fable-5` — Mythos-class, **1M** context by default — the first Fable of the family (see Fable 5.1 below) |
 | ⚡ **Dynamic Workflows** | orchestrate tens–hundreds of agents from a script via the **`ultracode`** keyword |
 | ⌨️ **New commands** | `/rewind` · `/cd` · `claude mcp login` · `claude plugin init` |
@@ -198,8 +198,9 @@ Never used a command line? You can still follow along 👇
 | 🤖 **64 subagents at once + MCP server events + Claude Platform plugin** | up to 64 subagents run at once in a session (was 20; 32 with 4 GB of memory or less) · subscribe to events from MCP servers (opt-in beta) · Claude Platform plugin searches the Claude API docs · MCP sign-in prompt during a tool call · `CLAUDE_CODE_WEB_SEARCH_MODEL` picks the web search model · sandbox network prompt comes after the turn (`Ctrl+X O` / `Ctrl+X Y`) · long `sleep` commands are no longer blocked · `git status`/`diff`/`log` ask first when you trust only a folder inside the repository · uninstalled plugins in a project's `enabledPlugins` no longer load · OpenTelemetry `api_request` has one event per try (v2.1.349–350) |
 | 🥞 **`/code-review --stack` + per-parameter MCP rules + `pluginRedirects`** | `/code-review --stack` reviews stacked branches in one run · deny/ask rules such as `mcp__github__create_pull_request(repo:acme*)` · `pluginRedirects` managed setting · `/diff` tabs per repository · `sandbox.network.allowLocalPorts` · fast mode on Claude Models on Google Cloud · `OTEL_LOG_TOOL_NAMES` · experimental MCP XAA sign-in removed (v2.1.352) |
 | 🧩 **MCP server skills GA + `ctrl+x d` + `mcp_tool` hook `onFailure`** | Skills from MCP servers are generally available · `earlier_results` in `claude -p --output-format json` · `ctrl+x d` denies a blocked site or command · auto mode is shown your settings' block rules · `"onFailure": "continue"` on `mcp_tool` hooks · Mods `$.mcp.call` `{ asApp: true }` · Claude Opus 4.1 retirement warnings · `CLAUDE_CODE_IMAGE_THUMBNAILS` / `CLAUDE_CODE_DIM_BEHIND_DIALOGS` / `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` (v2.1.353) |
+| 🚀 **Opus 5.6 + Sonnet 5.6 by default + files to connectors** | `claude-opus-5-6` / `claude-sonnet-5-6` are the default Opus/Sonnet (effort starts at medium) · send local files to connectors and save files they offer in `connector-downloads` · `Shift+Up/Down` sets effort · `sandbox.filesystem.ask` · `/goal` takes up to 8,000 characters · `mcp_tool` hooks retry instead of blocking · `SubagentStop` structured-output blocking reverted · npm plugins need npm 7+ · `CLAUDE_CODE_HORIZONTAL_SCROLL` / `VERTEX_REGION_CLAUDE_5_6_OPUS` / `VERTEX_REGION_CLAUDE_5_6_SONNET` (v2.1.354) |
 
-> 📋 Full per-version history in [`CHANGELOG.md`](./CHANGELOG.md) — manual references Claude Code `v2.1.353` (manual `v1.130.0`)
+> 📋 Full per-version history in [`CHANGELOG.md`](./CHANGELOG.md) — manual references Claude Code `v2.1.354` (manual `v1.131.0`)
 
 ---
 
@@ -222,7 +223,7 @@ Every topic in English and Thai — switch languages on any page
 <td width="33%" align="center" valign="top">
 
 ### 🔄 Always current
-Tracks Claude Code **v2.1.353** + the Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 lineup
+Tracks Claude Code **v2.1.354** + the Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5 lineup
 
 </td>
 </tr>
@@ -282,7 +283,7 @@ This repo is a **Thai and English manual** for [Claude Code](https://docs.claude
 
 The total content spans **5,000+ lines** organized into **26 main topics + 15 bonus atomic notes** (Absolute-Beginners pack, 3 Deep Dives, 3-day Tutorial, Cookbook with 40+ recipes, Cost Management, Security, Use Cases, Tool Comparisons) with CLI examples, config snippets, and real working flows.
 
-> **Claude Code Version:** `2.1.353`
+> **Claude Code Version:** `2.1.354`
 > _The manual references this Claude Code version — some features/flags/commands may change in newer versions._
 
 📕 **Read the full guides:**

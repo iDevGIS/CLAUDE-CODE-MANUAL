@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.353         │
+│ Welcome to Claude Code v2.1.354         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -281,8 +281,8 @@ git checkout main
 **Example:**
 ```bash
 claude --model claude-fable-5-2  # Fable 5.2 — most capable, 1M context (new default Fable)
-claude --model opus              # Opus 5.5 (new default Opus, 1M context)
-claude --model sonnet            # Sonnet 5.5 (new default Sonnet, 1M context)
+claude --model opus              # Opus 5.6 (new default Opus, 1M context)
+claude --model sonnet            # Sonnet 5.6 (new default Sonnet, 1M context)
 claude --model haiku             # Haiku 5.5 (new default Haiku, 1M context)
 claude --model claude-opus-5     # Full name (specify exact version)
 ```
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.353
+- run: npm install -g @anthropic-ai/claude-code@2.1.354
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -1645,6 +1645,16 @@ Note: `!<cmd>` now makes Claude **respond to the command's output automatically*
 - **`/mcp` lists pending and rejected `.mcp.json` servers** — with what to do about each.
 - **`/doctor` and `claude doctor` warnings** — when macOS's file-watching service uses too much memory, or your shell is slow to start even without its startup files.
 
+### New in v2.1.354
+
+- **`Shift+Up/Down` sets effort** — Apple Terminal: `Ctrl+X` then `=` or `-`; on clouds, newest models only; not on the Claude apps gateway or the Claude API with telemetry off.
+- **Effort starts at medium on Opus 5.6 and Sonnet 5.6** — a level or auto-compact window saved for Opus 5.5 or Sonnet 5.5 doesn't carry over; set it again with `/effort` or `/autocompact`.
+- **`/goal` takes up to 8,000 characters** (was 4,000) — Claude stops sooner once the goal is met, and says when only a limit such as "or stop after 20 turns" ended the goal.
+- **`/rewind` keeps the current permission mode** when you pick a prompt from before a resume or `/branch`; a plan mode prompt still turns plan mode on.
+- **`/fast` on Google Cloud's Agent Platform** — in the terminal it switches to Opus 5.6 where that can run fast.
+- **`/doctor prompt-audit` checks saved memories** — and finds writing-style rules, such as "sacrifice grammar", that make Claude's writing worse.
+- **`/status` flags an oversized `MEMORY.md`** — a start-up warning and a `/status` line appear when auto memory's `MEMORY.md` is over its 200-line or 25KB load limit.
+
 ---
 
 ## 4. Keyboard Shortcuts
@@ -2238,6 +2248,14 @@ Skill(commit)                    # Specific skill
 - **Approval for gateway-managed `sandbox.autoAllowBashIfSandboxed`** — Claude Code asks before a gateway's managed settings turn it on.
 - **`find` with both `-prune` and `-delete` is refused** — in the Bash tool on macOS and Linux, since such commands could delete files in the pruned folder.
 
+### New in v2.1.354
+
+- **`sandbox.filesystem.ask`** — paths that sandboxed commands can't open until you allow them on a prompt.
+- **@-mentions leave out some symlinks that lead outside the project** — to attach one, add a `Read` allow rule for the file it leads to.
+- **"Sandbox blocked" line above the input removed** — blocked sites show under the command that was blocked, and the notice that a background command ended gives their number.
+- **Clickable sandbox prompts in fullscreen** — click a choice to answer, as well as pressing its keys.
+- **Auto mode for Bedrock sessions moved to Sonnet 5.6** — terminal and VS Code sessions start in auto mode if no mode is set; set `disableAutoMode` to `"disable"` to stop it.
+
 ---
 
 ## 6. Configuration
@@ -2783,6 +2801,21 @@ Skill(commit)                    # Specific skill
 - **`x-api-key` with `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`** — only `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header sets it; set one if your proxy answers 401.
 - **New `/config` toggles** — "Reduce motion" (most animations hold still when your Mac's Reduce Motion setting is on) and "Show previews in local notifications" (desktop notifications on most claude.ai accounts now show the session's name and the start of Claude's reply).
 - **Fullscreen display (not on third-party providers)** — image thumbnails in the transcript in Ghostty and kitty (`CLAUDE_CODE_IMAGE_THUMBNAILS=0` turns them off), dialogs such as `/model` dim the transcript (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`), and invisible characters show as `U+` codes that copied text includes (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`).
+
+### New in v2.1.354
+
+- **Claude Opus 5.6** (`claude-opus-5-6`) and **Claude Sonnet 5.6** (`claude-sonnet-5-6`) — the new **default Opus and Sonnet** on most plans and providers: 1M context, **$4/$20** and **$2/$10 per Mtok**; effort starts at medium.
+- **Saved 5.5 picks move to 5.6** — Opus 5.5 and Sonnet 5.5 picks saved to your account move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use `/model claude-opus-5-5`.
+- **Enterprise** — Opus 5.6 and Sonnet 5.6 are off at first and an admin can turn them on; `opus`, `sonnet` and saved 5.5 picks then use them, but the default stays on Opus 5.5 for now.
+- **Default Opus requires data retention** — unless your organization is confirmed for zero data retention with it; to stay on Opus 5.5, set `ANTHROPIC_DEFAULT_OPUS_MODEL`.
+- **Fast mode** — Opus 5.6 runs fast on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed); new terminal and VS Code sessions with fast mode on stay on Opus 5.5 where Opus 5.6 can't run fast. `"fastMode": true` in `--settings` now runs Opus 5.6 fast on Agent Platform at double the price (`global`, `us` and `eu` regions).
+- **Cloud providers** — Opus and Sonnet move to 5.6 on Agent Platform and most Bedrock regions (with no quota, requests fail or hang: set `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`); Microsoft Foundry defaults to Sonnet 5.6; Bedrock stays on an older Opus and Sonnet in the EU, Japan and Australia while they have no 5.6 profile (`ANTHROPIC_BEDROCK_REGION_PREFIX=global` moves all models to global profiles); 5.6 isn't on Bedrock's Mantle endpoint yet. Claude Platform on AWS, Claude Models on Google Cloud and Bedrock Mantle switch to an older Opus or Sonnet when your account lacks the new one.
+- **`sonnet` and `opusplan` on Bedrock and Claude Platform on AWS** now mean Sonnet 5.6 (was 4.5 / 4.6), which turns the to-do list off; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` keeps it.
+- **Skills and commands with `model: opus`, `sonnet` or `haiku`** on Bedrock, Agent Platform and Foundry use the session's version of that family.
+- **Claude apps gateway stays on the 5.5 models** — `auto_include_builtin_models` leaves out Opus 5.6 and Sonnet 5.6; they are refused until an admin lists them under `models`.
+- **`enforceAvailableModels`** keeps the previous default model when the list allows it but not the new one, instead of taking the first entry.
+- **Breaking: `sonnet` with `CLAUDE_CODE_EXTRA_BODY`** — Sonnet 5.6 gives an error if it sets thinking to `disabled` or `between_tools`; drop that setting, or pin Sonnet 5.5, which accepts `between_tools`.
+- **`forceLoginOrgUUID` with `forceRemoteSettingsRefresh`** — some sessions with a login from another organization no longer start; run `claude auth logout`, then `claude auth login`.
 
 ---
 
@@ -3332,6 +3365,13 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **MCP sign-in from a link Claude gives you** — after you finish in your browser, Claude Code asks you to confirm, with No selected; sessions that can't ask are sent to `/mcp`.
 - **`mcp_tool` hooks and lost connections** — in some cases they now block the action they guard when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead.
 
+### New in v2.1.354
+
+- **Send local files to connectors** that support it (terminal, VS Code, desktop app; not `-p`) — Claude asks before the first file to each one. On Team and Enterprise, an owner turns on File transfers.
+- **Save files that connectors offer** — they go in `connector-downloads` under `~/.claude/projects` (same surfaces; File transfers on Team and Enterprise).
+- **MCP sign-ins that Claude starts finish from your browser again** — without the second question in Claude Code that 2.1.353 added.
+- **Connectors with a reserved name are skipped** — cloud and Remote Control sessions skip a connector named, for example, `workspace` when the connector list updates; rename the connector to use it.
+
 ---
 
 ## 10. Hooks (Event Handler System)
@@ -3592,6 +3632,12 @@ Also: skills & slash commands can set `disallowed-tools` in their frontmatter.
 - **`mcp_tool` hooks can block when their server is lost** — in some cases they block the action they guard when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead.
 - **`SubagentStop` can block a subagent that reports through `SubagentHandback`** — up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times; `last_assistant_message` now holds that report.
 - **`disableAllHooks` in user settings wins over a project's `.claude/settings.json`** — but not over `settings.local.json`.
+
+### New in v2.1.354
+
+- **`mcp_tool` hooks retry instead of blocking** when their server restarts or its connection keeps dropping, so they may run twice; set `"onFailure": "block"` to block if the retry fails.
+- **Managed `PostToolUse` hooks can't turn a failed tool call into a success** — it stays an error when they rewrite its output.
+- **Reverted: `SubagentStop` and structured output** — the 2.1.353 change that let `SubagentStop` hooks block structured output or read it in `last_assistant_message` is undone; use a `PreToolUse` hook on `StructuredOutput` instead.
 
 ### Configuring Hooks
 
@@ -5048,6 +5094,10 @@ claude --plugin-dir ./my-plugin
 - **`claude plugin disable --all` leaves default-on built-in plugins alone** — if an earlier run turned one off, run `claude plugin enable cc-plugin-<name>@builtin`.
 - **VS Code: `/plugin install <plugin>@<marketplace>` and `/plugin install <plugin> --marketplace <source>`** — open that plugin's install step.
 
+### New in v2.1.354
+
+- **Plugins installed from npm need npm 7 or later** — a wrapper around `npm` has to pass on `NODE_OPTIONS` and stay in the same folder.
+
 ---
 
 ## 19. Session Management
@@ -5286,7 +5336,7 @@ Claude spends more time thinking on hard problems such as:
 
 Press `Meta+O` / `Alt+O`, or use `/fast`.
 
-Fast mode runs on **Opus 5 and Opus 4.8** (Opus 4.7 was removed in v2.1.219), with faster output. Fast mode for Opus 4.8 is deprecated and will be removed on November 30, 2026 — after that it returns an error instead of falling back; migrate to Opus 5.5. *(v2.1.316)* Fast mode also works on Vertex AI in the `global`, `us` and `eu` regions, falling back to standard speed if Vertex refuses it. *(v2.1.322)*
+Fast mode runs on **Opus 5 and Opus 4.8** (Opus 4.7 was removed in v2.1.219), with faster output. Fast mode for Opus 4.8 is deprecated and will be removed on November 30, 2026 — after that it returns an error instead of falling back; migrate to Opus 5.5. *(v2.1.316)* Fast mode also works on Vertex AI in the `global`, `us` and `eu` regions, falling back to standard speed if Vertex refuses it. *(v2.1.322)* Opus 5.6 also runs fast on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed); new fast-mode sessions stay on Opus 5.5 where Opus 5.6 can't run fast. *(v2.1.354)*
 
 ### Code Intelligence
 
@@ -5480,6 +5530,7 @@ your-project/
 | `CLAUDE_CODE_IMAGE_THUMBNAILS` | Set to `0` to turn off image thumbnails in the fullscreen transcript (Ghostty and kitty; not on third-party providers). *(v2.1.353)* |
 | `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | Set to `0` to stop dialogs such as `/model` dimming the transcript in fullscreen (not on third-party providers). *(v2.1.353)* |
 | `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | Set to `0` to stop invisible characters showing as `U+` codes, which copied text includes (not on third-party providers). *(v2.1.353)* |
+| `CLAUDE_CODE_HORIZONTAL_SCROLL` | Set to `0` to wrap wide tables and code blocks in fullscreen instead of scrolling them horizontally with the mouse (not on third-party providers). *(v2.1.354)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | Set `1` to turn off the WebFetch tool. *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | Caps how many times a non-streaming fallback request that timed out is re-sent. *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | Screen reader mode now writes new or changed lines without first pausing with the cursor at the start of the line; set `50` to restore the pause. *(v2.1.287)* |
@@ -5536,6 +5587,7 @@ your-project/
 | `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | Asks for uncompressed model responses, for use behind a proxy that cuts compressed ones off; not advised yet for self-hosted runners or Remote Control. *(v2.1.331)* |
 | `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` | Set `1` on a Claude apps gateway with `oidc.use_proxy: true`: sign-in requests hand the proxy an `https` IdP's hostname even with `NO_PROXY` set. *(v2.1.331)* |
 | `VERTEX_REGION_CLAUDE_5_5_SONNET` | Region that `sonnet` and background requests on Google Cloud's Agent Platform read; with only the `4_5` variable set they go to `CLOUD_ML_REGION` or `us-east5`. *(v2.1.332)* |
+| `VERTEX_REGION_CLAUDE_5_6_OPUS` / `VERTEX_REGION_CLAUDE_5_6_SONNET` | Region for Opus 5.6 / Sonnet 5.6 on Google Cloud's Agent Platform. Unset, the 5.6 models use the region set for 5.5 (and 5.5 stays if that region lacks them). *(v2.1.354)* |
 | `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` | Set `1` to stop a slow PowerShell parser before its retry starts, so the two don't run together. *(v2.1.333)* |
 | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | Changes how many times in a row an `asyncRewake` hook that keeps exiting with code 2 may wake Claude before wakes stop (default 8). *(v2.1.333)* |
 
@@ -5704,8 +5756,8 @@ claude --version  # check the version
 | Task | Recommended Model | Why |
 |------|-------------------|-----|
 | Hardest reasoning, huge context | Fable 5.2 | Most capable model, 1M context by default |
-| Architecture, complex bugs | Opus 5.5 | Deep thought, strong analysis |
-| General coding, ordinary bugs | Sonnet 5.5 | Fast, economical — the default |
+| Architecture, complex bugs | Opus 5.6 | Deep thought, strong analysis |
+| General coding, ordinary bugs | Sonnet 5.6 | Fast, economical — the default |
 | Boilerplate, data generation | Haiku 5.5 | Very fast and very cheap |
 
 ### Save Money
@@ -6872,7 +6924,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.353`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.354`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 
@@ -9154,4 +9206,4 @@ Claude Code is a feature-complete AI tool for developers:
 ---
 
 > **Document version:** Last updated June 25, 2026
-> **Applies to:** Latest Claude Code version (Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5)
+> **Applies to:** Latest Claude Code version (Claude Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5)

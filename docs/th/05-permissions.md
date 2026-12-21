@@ -474,6 +474,14 @@ Skill(commit)                    # Skill เฉพาะ
 - **ต้องอนุมัติเมื่อ gateway เปิด `sandbox.autoAllowBashIfSandboxed`** — Claude Code ถามก่อนเมื่อ managed settings ของ gateway เปิดค่านี้
 - **ปฏิเสธ `find` ที่ใช้ทั้ง `-prune` และ `-delete`** — ใน Bash tool บน macOS และ Linux เพราะคำสั่งแบบนี้อาจลบไฟล์ในโฟลเดอร์ที่ prune ไว้
 
+### 🆕 ใหม่ใน v2.1.354
+
+- **`sandbox.filesystem.ask`** — path ที่คำสั่งใน sandbox จะเปิดไม่ได้จนกว่าเราจะอนุญาตผ่าน prompt
+- **@-mention ไม่รวม symlink บางตัวที่ชี้ออกนอกโปรเจกต์** — ถ้าจะแนบ ให้เพิ่มกฎ `Read` allow ให้ไฟล์ปลายทางที่มันชี้ไป
+- **ถอดบรรทัด "Sandbox blocked" เหนือช่องพิมพ์** — site ที่ถูกบล็อกจะแสดงใต้คำสั่งที่ถูกบล็อก และข้อความแจ้งว่า background command จบแล้วจะบอกจำนวนให้
+- **prompt ของ sandbox ใน fullscreen คลิกได้** — คลิกตัวเลือกเพื่อตอบได้ นอกเหนือจากกดปุ่ม
+- **auto mode สำหรับ session บน Bedrock ที่ย้ายไป Sonnet 5.6** — session ใน terminal และ VS Code จะเริ่มใน auto mode ถ้าไม่ได้ตั้ง mode ไว้ · ตั้ง `disableAutoMode` เป็น `"disable"` เพื่อปิด
+
 ---
 
 ---

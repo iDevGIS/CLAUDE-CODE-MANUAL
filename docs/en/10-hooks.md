@@ -335,6 +335,12 @@ Event handlers that run shell commands automatically when events happen in Claud
 - **`SubagentStop` can block a subagent that reports through `SubagentHandback`** — up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times; `last_assistant_message` now holds that report.
 - **`disableAllHooks` in user settings wins over a project's `.claude/settings.json`** — but not over `settings.local.json`.
 
+### New in v2.1.354
+
+- **`mcp_tool` hooks retry instead of blocking** when their server restarts or its connection keeps dropping, so they may run twice; set `"onFailure": "block"` to block if the retry fails.
+- **Managed `PostToolUse` hooks can't turn a failed tool call into a success** — it stays an error when they rewrite its output.
+- **Reverted: `SubagentStop` and structured output** — the 2.1.353 change that let `SubagentStop` hooks block structured output or read it in `last_assistant_message` is undone; use a `PreToolUse` hook on `StructuredOutput` instead.
+
 ---
 
 ---

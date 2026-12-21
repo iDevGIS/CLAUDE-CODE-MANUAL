@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.353         │
+│ Welcome to Claude Code v2.1.354         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -281,8 +281,8 @@ git checkout main
 **ตัวอย่าง:**
 ```bash
 claude --model claude-fable-5-2  # Fable 5.2 — เก่งสุด, context 1M (default Fable ตัวใหม่)
-claude --model opus              # ใช้ Opus 5.5 (default Opus ตัวใหม่, context 1M)
-claude --model sonnet            # ใช้ Sonnet 5.5 (default Sonnet ใหม่, context 1M)
+claude --model opus              # ใช้ Opus 5.6 (default Opus ตัวใหม่, context 1M)
+claude --model sonnet            # ใช้ Sonnet 5.6 (default Sonnet ใหม่, context 1M)
 claude --model haiku             # ใช้ Haiku 5.5 (default Haiku ใหม่, context 1M)
 claude --model claude-opus-5     # ใช้ชื่อเต็ม (ระบุ version ตรงๆ)
 ```
@@ -1204,7 +1204,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.353
+- run: npm install -g @anthropic-ai/claude-code@2.1.354
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -1638,6 +1638,16 @@ claude -p "..."              # ถามเร็ว ๆ
 - **`/diff` มีแท็บแยกตาม repository** — แท็บละ repo ของ session (เช่น repo ที่เพิ่มด้วย `/add-dir`) และใช้ได้กับ session ที่เริ่มในโฟลเดอร์ที่มีหลาย repository
 - **`/mcp` แสดง server ใน `.mcp.json` ที่รออนุมัติหรือถูกปฏิเสธ** — พร้อมบอกว่าต้องทำอะไรกับแต่ละตัว
 - **warning ใหม่ใน `/doctor` และ `claude doctor`** — เมื่อบริการ file-watching ของ macOS ใช้ memory มากเกินไป หรือ shell เริ่มช้าแม้ไม่มีไฟล์ startup
+
+### 🆕 ใหม่ใน v2.1.354
+
+- **`Shift+Up/Down` ปรับ effort** — บน Apple Terminal ใช้ `Ctrl+X` แล้ว `=` หรือ `-` · บน cloud ใช้ได้เฉพาะโมเดลใหม่สุด · ใช้ไม่ได้บน Claude apps gateway หรือ Claude API ที่ปิด telemetry
+- **effort เริ่มที่ medium บน Opus 5.6 และ Sonnet 5.6** — ระดับ effort หรือ auto-compact window ที่บันทึกไว้สำหรับ Opus 5.5 หรือ Sonnet 5.5 จะไม่ตามมา ตั้งใหม่ด้วย `/effort` หรือ `/autocompact`
+- **`/goal` รับได้ถึง 8,000 ตัวอักษร** (เดิม 4,000) — Claude หยุดเร็วขึ้นเมื่อบรรลุ goal แล้ว และบอกด้วยเมื่อ goal จบเพราะเงื่อนไขจำกัดอย่าง "or stop after 20 turns" เท่านั้น
+- **`/rewind` คง permission mode ปัจจุบันไว้** เมื่อเลือก prompt จากก่อนการ resume หรือ `/branch` · ถ้าเป็น prompt ใน plan mode ยังเปิด plan mode ให้เหมือนเดิม
+- **`/fast` บน Google Cloud's Agent Platform** — ใน terminal จะสลับไป Opus 5.6 ในที่ที่รัน fast ได้
+- **`/doctor prompt-audit` ตรวจ memory ที่บันทึกไว้ด้วย** — และหากฎสไตล์การเขียนอย่าง "sacrifice grammar" ที่ทำให้งานเขียนของ Claude แย่ลง
+- **`/status` เตือนเมื่อ `MEMORY.md` ใหญ่เกิน** — มีคำเตือนตอนเริ่มและบรรทัดใน `/status` เมื่อ `MEMORY.md` ของ auto memory เกินเพดานโหลด 200 บรรทัดหรือ 25KB
 
 ---
 
@@ -2232,6 +2242,14 @@ Skill(commit)                    # Skill เฉพาะ
 - **ต้องอนุมัติเมื่อ gateway เปิด `sandbox.autoAllowBashIfSandboxed`** — Claude Code ถามก่อนเมื่อ managed settings ของ gateway เปิดค่านี้
 - **ปฏิเสธ `find` ที่ใช้ทั้ง `-prune` และ `-delete`** — ใน Bash tool บน macOS และ Linux เพราะคำสั่งแบบนี้อาจลบไฟล์ในโฟลเดอร์ที่ prune ไว้
 
+### 🆕 ใหม่ใน v2.1.354
+
+- **`sandbox.filesystem.ask`** — path ที่คำสั่งใน sandbox จะเปิดไม่ได้จนกว่าเราจะอนุญาตผ่าน prompt
+- **@-mention ไม่รวม symlink บางตัวที่ชี้ออกนอกโปรเจกต์** — ถ้าจะแนบ ให้เพิ่มกฎ `Read` allow ให้ไฟล์ปลายทางที่มันชี้ไป
+- **ถอดบรรทัด "Sandbox blocked" เหนือช่องพิมพ์** — site ที่ถูกบล็อกจะแสดงใต้คำสั่งที่ถูกบล็อก และข้อความแจ้งว่า background command จบแล้วจะบอกจำนวนให้
+- **prompt ของ sandbox ใน fullscreen คลิกได้** — คลิกตัวเลือกเพื่อตอบได้ นอกเหนือจากกดปุ่ม
+- **auto mode สำหรับ session บน Bedrock ที่ย้ายไป Sonnet 5.6** — session ใน terminal และ VS Code จะเริ่มใน auto mode ถ้าไม่ได้ตั้ง mode ไว้ · ตั้ง `disableAutoMode` เป็น `"disable"` เพื่อปิด
+
 ---
 
 ## 6. การตั้งค่า (Configuration)
@@ -2777,6 +2795,21 @@ Skill(commit)                    # Skill เฉพาะ
 - **`x-api-key` เมื่อใช้ `ANTHROPIC_AUTH_TOKEN` กับ `ANTHROPIC_BASE_URL` แบบกำหนดเอง** — มีแค่ `ANTHROPIC_API_KEY`, `apiKeyHelper` หรือ custom header ที่ตั้งค่านี้; ตั้งอย่างใดอย่างหนึ่งถ้า proxy ตอบ 401
 - **toggle ใหม่ใน `/config`** — "Reduce motion" (animation ส่วนใหญ่หยุดนิ่งเมื่อเปิด Reduce Motion ของ Mac) และ "Show previews in local notifications" (desktop notification ของบัญชี claude.ai ส่วนใหญ่แสดงชื่อ session และต้นคำตอบของ Claude)
 - **การแสดงผล fullscreen (ไม่รวม third-party provider)** — thumbnail รูปใน transcript บน Ghostty และ kitty (ปิดด้วย `CLAUDE_CODE_IMAGE_THUMBNAILS=0`), dialog เช่น `/model` ทำให้ transcript มืดลง (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`) และตัวอักษรที่มองไม่เห็นแสดงเป็นรหัส `U+` ซึ่งติดไปกับข้อความที่ copy ด้วย (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`)
+
+### 🆕 ใหม่ใน v2.1.354
+
+- **Claude Opus 5.6** (`claude-opus-5-6`) และ **Claude Sonnet 5.6** (`claude-sonnet-5-6`) — **default Opus และ Sonnet ตัวใหม่**บนแผนและ provider ส่วนใหญ่: context 1M, ราคา **$4/$20** และ **$2/$10 ต่อ Mtok** · effort เริ่มที่ medium
+- **ค่าที่เคยเลือก 5.5 ย้ายไป 5.6** — Opus 5.5 และ Sonnet 5.5 ที่บันทึกไว้ในบัญชีจะย้ายไป 5.6 (บน Enterprise เมื่อ admin อนุญาต) ส่วน model ID ใน settings คงเดิม · จะกลับไปใช้ `/model claude-opus-5-5`
+- **Enterprise** — Opus 5.6 และ Sonnet 5.6 ปิดไว้ก่อน admin เปิดได้ · เมื่อเปิดแล้ว `opus`, `sonnet` และค่า 5.5 ที่บันทึกไว้จะใช้ 5.6 แต่ default ยังเป็น Opus 5.5 ไปก่อน
+- **default Opus ต้องมี data retention** — ยกเว้นองค์กรที่ได้รับการยืนยัน zero data retention กับโมเดลนั้น · ถ้าจะอยู่กับ Opus 5.5 ให้ตั้ง `ANTHROPIC_DEFAULT_OPUS_MODEL`
+- **Fast mode** — Opus 5.6 รัน fast ได้บน Google Cloud's Agent Platform (Vertex) และ Claude Models on Google Cloud (Anthropic managed) · session ใหม่ใน terminal และ VS Code ที่เปิด fast mode จะคงอยู่บน Opus 5.5 ในที่ที่ Opus 5.6 รัน fast ไม่ได้ · `"fastMode": true` ใน `--settings` ตอนนี้รัน Opus 5.6 แบบ fast บน Agent Platform ในราคาสองเท่า (region `global`, `us` และ `eu`)
+- **cloud provider** — Opus และ Sonnet ขยับเป็น 5.6 บน Agent Platform และ Bedrock region ส่วนใหญ่ (ถ้าไม่มี quota request จะ fail หรือค้าง: ตั้ง `ANTHROPIC_DEFAULT_OPUS_MODEL` และ `ANTHROPIC_DEFAULT_SONNET_MODEL`) · Microsoft Foundry ใช้ Sonnet 5.6 เป็น default · Bedrock ใน EU, ญี่ปุ่น และออสเตรเลียยังอยู่บน Opus/Sonnet รุ่นเก่าจนกว่าจะมี profile 5.6 (`ANTHROPIC_BEDROCK_REGION_PREFIX=global` ย้ายทุกโมเดลไป global profile) · 5.6 ยังไม่มีบน Mantle endpoint ของ Bedrock · Claude Platform on AWS, Claude Models on Google Cloud และ Bedrock Mantle จะสลับไป Opus/Sonnet รุ่นเก่าถ้าบัญชีไม่มีรุ่นใหม่
+- **`sonnet` และ `opusplan` บน Bedrock และ Claude Platform on AWS** หมายถึง Sonnet 5.6 แล้ว (เดิม 4.5 / 4.6) ซึ่งทำให้ to-do list ปิดไป · ตั้ง `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` เพื่อคงไว้
+- **skill และ command ที่มี `model: opus`, `sonnet` หรือ `haiku`** บน Bedrock, Agent Platform และ Foundry จะใช้เวอร์ชันของตระกูลนั้นตาม session
+- **Claude apps gateway คงอยู่บนโมเดล 5.5** — `auto_include_builtin_models` ไม่รวม Opus 5.6 และ Sonnet 5.6 ซึ่งจะถูกปฏิเสธจนกว่า admin จะใส่ไว้ใน `models`
+- **`enforceAvailableModels`** คง default model ตัวก่อนไว้เมื่อ list อนุญาตตัวนั้นแต่ไม่อนุญาตตัวใหม่ แทนการหยิบรายการแรก
+- **Breaking: `sonnet` กับ `CLAUDE_CODE_EXTRA_BODY`** — Sonnet 5.6 จะ error ถ้าตั้ง thinking เป็น `disabled` หรือ `between_tools` · ลบค่านั้นออก หรือ pin Sonnet 5.5 ซึ่งรับ `between_tools` ได้
+- **`forceLoginOrgUUID` ร่วมกับ `forceRemoteSettingsRefresh`** — session บางตัวที่ login จากองค์กรอื่นจะเริ่มไม่ได้แล้ว · รัน `claude auth logout` แล้ว `claude auth login`
 
 ---
 
@@ -3325,6 +3358,13 @@ claude --mcp-config ./mcp.json
 - **sign-in MCP จากลิงก์ที่ Claude ให้** — หลังทำเสร็จในเบราว์เซอร์ Claude Code จะถามยืนยันโดยเลือก No ไว้ก่อน; session ที่ถามไม่ได้จะถูกส่งไป `/mcp`
 - **`mcp_tool` hook เมื่อการเชื่อมต่อหลุด** — บางกรณีจะบล็อก action ที่ hook คุมอยู่เมื่อ connection หรือ session ของ server หลุด; ตั้ง `"onFailure": "continue"` ใน hook เพื่อให้ action ไปต่อ
 
+### 🆕 ใหม่ใน v2.1.354
+
+- **ส่งไฟล์ในเครื่องให้ connector** ที่รองรับ (terminal, VS Code, desktop app; ไม่รวม `-p`) — Claude จะถามก่อนส่งไฟล์แรกให้แต่ละตัว · บน Team และ Enterprise owner ต้องเปิด File transfers
+- **บันทึกไฟล์ที่ connector ส่งมา** — เก็บไว้ใน `connector-downloads` ใต้ `~/.claude/projects` (ใช้ได้ที่เดียวกัน และต้องเปิด File transfers บน Team/Enterprise)
+- **sign-in MCP ที่ Claude เริ่มให้ จบจาก browser ได้อีกครั้ง** — ไม่มีคำถามรอบสองใน Claude Code ที่เพิ่มมาใน 2.1.353 แล้ว
+- **connector ที่ใช้ชื่อสงวนจะถูกข้าม** — session บน cloud และ Remote Control จะข้าม connector ที่ชื่อเช่น `workspace` เมื่อรายการ connector อัปเดต · เปลี่ยนชื่อ connector เพื่อใช้งาน
+
 ---
 
 ## 10. Hooks (ระบบ Event Handler)
@@ -3648,6 +3688,12 @@ Event Handler ที่รันคำสั่ง Shell อัตโนมั�
 - **`mcp_tool` hook บล็อกได้เมื่อ server หลุด** — บางกรณีจะบล็อก action ที่ hook คุมอยู่เมื่อ connection หรือ session ของ server หลุด; ตั้ง `"onFailure": "continue"` ใน hook เพื่อให้ action ไปต่อ
 - **`SubagentStop` บล็อก subagent ที่รายงานผ่าน `SubagentHandback` ได้** — สูงสุด `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` ครั้ง; `last_assistant_message` เก็บรายงานนั้น
 - **`disableAllHooks` ใน user settings ชนะ `.claude/settings.json` ของโปรเจกต์** — แต่ไม่ชนะ `settings.local.json`
+
+### 🆕 ใหม่ใน v2.1.354
+
+- **`mcp_tool` hook retry แทนการบล็อก** เมื่อ server restart หรือการเชื่อมต่อหลุดซ้ำ ๆ จึงอาจรันสองครั้ง · ตั้ง `"onFailure": "block"` เพื่อบล็อกถ้า retry ล้มเหลว
+- **managed `PostToolUse` hook เปลี่ยน tool call ที่ล้มเหลวให้เป็นสำเร็จไม่ได้** — เมื่อ rewrite output แล้วผลยังคงเป็น error
+- **ยกเลิก: `SubagentStop` กับ structured output** — การเปลี่ยนแปลงใน 2.1.353 ที่ให้ `SubagentStop` hook บล็อก structured output หรืออ่านใน `last_assistant_message` ถูก revert แล้ว · ใช้ `PreToolUse` hook บน `StructuredOutput` แทน
 
 ---
 
@@ -5037,6 +5083,10 @@ claude --plugin-dir ./my-plugin
 - **`claude plugin disable --all` ไม่แตะ built-in plugin ที่เปิดเป็นค่าเริ่มต้น** — ถ้ารอบก่อนปิดไปแล้ว ให้รัน `claude plugin enable cc-plugin-<name>@builtin`
 - **VS Code: `/plugin install <plugin>@<marketplace>` และ `/plugin install <plugin> --marketplace <source>`** — เปิดขั้นติดตั้งของ plugin นั้น
 
+### 🆕 ใหม่ใน v2.1.354
+
+- **plugin ที่ติดตั้งจาก npm ต้องใช้ npm 7 ขึ้นไป** — ตัว wrapper ที่ครอบ `npm` ต้องส่งต่อ `NODE_OPTIONS` และอยู่ในโฟลเดอร์เดิม
+
 ---
 
 ## 19. Session Management
@@ -5275,7 +5325,7 @@ Claude จะใช้เวลาคิดนานขึ้นสำหรั�
 
 กด `Meta+O` / `Alt+O` หรือ `/fast`
 
-Fast mode ใช้กับ **Opus 5 และ Opus 4.8** (ถอด Opus 4.7 ออกใน v2.1.219) พร้อม Output ที่เร็วขึ้น · fast mode ของ Opus 4.8 ถูก deprecate และจะถูกถอดวันที่ 30 พ.ย. 2026 — หลังจากนั้นจะได้ error แทนการ fallback ให้ย้ายไป Opus 5.5 *(v2.1.316)* · ใช้บน Vertex AI ได้ใน region `global`, `us` และ `eu` — ถ้า Vertex ปฏิเสธจะกลับไปใช้ความเร็วปกติ *(v2.1.322)*
+Fast mode ใช้กับ **Opus 5 และ Opus 4.8** (ถอด Opus 4.7 ออกใน v2.1.219) พร้อม Output ที่เร็วขึ้น · fast mode ของ Opus 4.8 ถูก deprecate และจะถูกถอดวันที่ 30 พ.ย. 2026 — หลังจากนั้นจะได้ error แทนการ fallback ให้ย้ายไป Opus 5.5 *(v2.1.316)* · ใช้บน Vertex AI ได้ใน region `global`, `us` และ `eu` — ถ้า Vertex ปฏิเสธจะกลับไปใช้ความเร็วปกติ *(v2.1.322)* · Opus 5.6 ใช้ fast mode ได้บน Agent Platform (Vertex) ของ Google Cloud และ Claude Models on Google Cloud (Anthropic managed) · session ใหม่ที่เปิด fast mode จะคงอยู่บน Opus 5.5 ในที่ที่ Opus 5.6 รัน fast ไม่ได้ *(v2.1.354)*
 
 ### Code Intelligence
 
@@ -5469,6 +5519,7 @@ your-project/
 | `CLAUDE_CODE_IMAGE_THUMBNAILS` | ตั้งเป็น `0` เพื่อปิด thumbnail รูปใน transcript แบบ fullscreen (Ghostty และ kitty; ไม่รวม third-party provider) *(v2.1.353)* |
 | `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | ตั้งเป็น `0` เพื่อไม่ให้ dialog เช่น `/model` ทำ transcript มืดลงใน fullscreen (ไม่รวม third-party provider) *(v2.1.353)* |
 | `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | ตั้งเป็น `0` เพื่อไม่ให้ตัวอักษรที่มองไม่เห็นแสดงเป็นรหัส `U+` ซึ่งติดไปกับข้อความที่ copy (ไม่รวม third-party provider) *(v2.1.353)* |
+| `CLAUDE_CODE_HORIZONTAL_SCROLL` | ตั้งเป็น `0` เพื่อให้ตารางและ code block ที่กว้างตัดบรรทัดแทนการเลื่อนแนวนอนด้วยเมาส์ใน fullscreen (ไม่รวม third-party provider) *(v2.1.354)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | ตั้ง `1` เพื่อปิด tool WebFetch *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | จำกัดจำนวนครั้งที่ส่ง request แบบ non-streaming fallback ซ้ำเมื่อหมดเวลา *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | screen reader mode เขียนบรรทัดใหม่หรือบรรทัดที่เปลี่ยนโดยไม่หยุดพักให้ cursor ไปรอที่ต้นบรรทัดก่อนแล้ว · ตั้ง `50` เพื่อให้กลับมาหยุดพักเหมือนเดิม *(v2.1.287)* |
@@ -5525,6 +5576,7 @@ your-project/
 | `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | ขอ response ของโมเดลแบบไม่บีบอัด สำหรับใช้หลัง proxy ที่ตัด response แบบบีบอัดทิ้ง · ยังไม่แนะนำสำหรับ self-hosted runner หรือ Remote Control *(v2.1.331)* |
 | `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` | ตั้ง `1` บน Claude apps gateway ที่ใช้ `oidc.use_proxy: true` — request ตอน sign-in จะส่ง hostname ของ IdP แบบ `https` ให้ proxy แม้ตั้ง `NO_PROXY` ไว้ *(v2.1.331)* |
 | `VERTEX_REGION_CLAUDE_5_5_SONNET` | region ที่ `sonnet` และ background request บน Google Cloud's Agent Platform อ่าน · ถ้าตั้งไว้แค่ตัวแปร `4_5` จะไปที่ `CLOUD_ML_REGION` หรือ `us-east5` *(v2.1.332)* |
+| `VERTEX_REGION_CLAUDE_5_6_OPUS` / `VERTEX_REGION_CLAUDE_5_6_SONNET` | region ของ Opus 5.6 / Sonnet 5.6 บน Google Cloud's Agent Platform · ถ้าไม่ตั้ง โมเดล 5.6 จะใช้ region ที่ตั้งไว้สำหรับ 5.5 (และคงอยู่บน 5.5 ถ้า region นั้นไม่มี 5.6) *(v2.1.354)* |
 | `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` | ตั้ง `1` เพื่อหยุด PowerShell parser ที่ช้าก่อนที่ตัว retry จะเริ่ม ไม่ให้สองตัวรันพร้อมกัน *(v2.1.333)* |
 | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | ปรับจำนวนครั้งติดกันที่ hook `asyncRewake` ซึ่ง exit ด้วย code 2 ซ้ำ ๆ จะปลุก Claude ได้ก่อนหยุดปลุก (default 8) *(v2.1.333)* |
 
@@ -5693,8 +5745,8 @@ claude --version  # ตรวจสอบเวอร์ชัน
 | งาน | โมเดลที่แนะนำ | เหตุผล |
 |-----|--------------|--------|
 | งานคิดหนักสุด, context ใหญ่มาก | Fable 5.2 | โมเดลเก่งสุด, context 1M เป็นค่าเริ่มต้น |
-| วางสถาปัตยกรรม, แก้ Bug ซับซ้อน | Opus 5.5 | คิดลึก วิเคราะห์ดี |
-| เขียนโค้ดทั่วไป, แก้ Bug ธรรมดา | Sonnet 5.5 | เร็ว ประหยัด — เป็น default |
+| วางสถาปัตยกรรม, แก้ Bug ซับซ้อน | Opus 5.6 | คิดลึก วิเคราะห์ดี |
+| เขียนโค้ดทั่วไป, แก้ Bug ธรรมดา | Sonnet 5.6 | เร็ว ประหยัด — เป็น default |
 | งาน Boilerplate, Generate Data | Haiku 5.5 | เร็วมาก ถูกมาก |
 
 ### ประหยัดค่าใช้จ่าย
@@ -6858,7 +6910,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.353`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.354`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 
@@ -9140,4 +9192,4 @@ Claude Code เป็นเครื่องมือ AI สำหรับน�
 ---
 
 > **เวอร์ชันเอกสาร:** ปรับปรุงล่าสุด 25 มิถุนายน 2026  
-> **ใช้กับ:** Claude Code เวอร์ชันล่าสุด (Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5)
+> **ใช้กับ:** Claude Code เวอร์ชันล่าสุด (Claude Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5)

@@ -25,6 +25,30 @@
 
 ---
 
+## [1.131.0] — 2026-12-22
+
+### Compatibility
+- **Claude Code:** `v2.1.354+`
+
+### Added
+- **ch.03 Slash Commands** — section "New in v2.1.354": `Shift+Up/Down` ปรับ effort · effort เริ่มที่ medium บน Opus 5.6 / Sonnet 5.6 (ค่าเดิมของ 5.5 ไม่ตามมา) · `/goal` รับได้ 8,000 ตัวอักษร · `/rewind` คง permission mode · `/fast` บน Agent Platform สลับไป Opus 5.6 · `/doctor prompt-audit` ตรวจ memory · `/status` เตือน `MEMORY.md` เกิน 200 บรรทัด / 25KB
+- **ch.05 Permissions** — section "New in v2.1.354": `sandbox.filesystem.ask` · @-mention ไม่รวม symlink ที่ชี้ออกนอกโปรเจกต์ (เพิ่มกฎ `Read` allow) · ถอดบรรทัด "Sandbox blocked" · prompt sandbox คลิกได้ใน fullscreen · session Bedrock ที่ย้ายไป Sonnet 5.6 เริ่มใน auto mode (`disableAutoMode`)
+- **ch.06 Configuration** — section "New in v2.1.354": Opus 5.6 / Sonnet 5.6 เป็น default · ค่า 5.5 ที่บันทึกไว้ย้ายไป 5.6 · Enterprise เปิดผ่าน admin (default ยังเป็น Opus 5.5) · default Opus ต้องมี data retention · fast mode Opus 5.6 บน Google Cloud + `"fastMode": true` ใน `--settings` · default บน Agent Platform / Bedrock / Foundry / Mantle · `sonnet`/`opusplan` บน Bedrock = Sonnet 5.6 (to-do list ปิด) · `model: opus|sonnet|haiku` ของ skill บน cloud · gateway `auto_include_builtin_models` คงที่ 5.5 · `enforceAvailableModels` · (breaking) `CLAUDE_CODE_EXTRA_BODY` thinking `disabled`/`between_tools` กับ Sonnet 5.6 · `forceLoginOrgUUID` + `forceRemoteSettingsRefresh`
+- **ch.09 MCP** — section "New in v2.1.354": ส่งไฟล์ในเครื่องให้ connector + บันทึกไฟล์จาก connector ลง `connector-downloads` (File transfers) · sign-in MCP จบจาก browser อีกครั้ง · ข้าม connector ที่ใช้ชื่อสงวน
+- **ch.10 Hooks** — section "New in v2.1.354": `mcp_tool` hook retry แทนบล็อก (`"onFailure": "block"`) · managed `PostToolUse` เปลี่ยน error เป็นสำเร็จไม่ได้ · revert `SubagentStop` บล็อก structured output ของ 2.1.353
+- **ch.18 Plugins** — section "New in v2.1.354": plugin จาก npm ต้องใช้ npm 7+
+- **ch.23 Environment Variables** — แถวใหม่ `CLAUDE_CODE_HORIZONTAL_SCROLL`, `VERTEX_REGION_CLAUDE_5_6_OPUS` / `VERTEX_REGION_CLAUDE_5_6_SONNET`
+- README / README.EN — แถว What's-new (v2.1.354)
+
+### Changed
+- **Model lineup** — Claude Opus 5.6 (`claude-opus-5-6`) และ Claude Sonnet 5.6 (`claude-sonnet-5-6`) เป็น default Opus / Sonnet ตัวใหม่: เพิ่มแถวใน lineup ของ ch.06 (atomic) โดย Opus 5.5 = "default ตัวก่อน 2.1.280–2.1.353" และ Sonnet 5.5 = "default ตัวก่อน 2.1.284–2.1.353" · แก้ตัวอย่าง `--model opus` / `--model sonnet` ใน ch.02 · ตารางเลือกโมเดลใน ch.25 · "Applies to" ใน ch.26 · แถว lineup + บรรทัด lineup ใน README / README.EN · หมายเหตุ fast mode ใน ch.06 / ch.21 (section "New in" เก่าของ Opus 5.5 / Sonnet 5.5 คงไว้เป็นประวัติ)
+- Version strings bump `2.1.353` → `2.1.354` (welcome banner, npm pin, ตัวอย่างใน tutorial, compatibility ของ ProjectEx2, badge/version ใน README.md + README.EN.md) — heading "New in" และ version stamp ประวัติคงไว้ตามเดิม
+
+### Why
+- Claude Code `v2.1.354` เปลี่ยน default Opus / Sonnet เป็นรุ่น 5.6 พร้อมเปลี่ยนพฤติกรรมฝั่ง cloud provider, effort และ fast mode หลายจุด และเพิ่มการส่ง/บันทึกไฟล์ผ่าน connector, `sandbox.filesystem.ask`, env var ใหม่ — ข้าม bug fix, UI polish, รายการเฉพาะ VS Code / Remote Control / Code Review / self-hosted runner
+
+---
+
 ## [1.130.0] — 2026-12-19
 
 ### Compatibility
@@ -2930,6 +2954,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.131.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.130.0...v1.131.0
 [1.130.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.129.0...v1.130.0
 [1.129.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.128.0...v1.129.0
 [1.128.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.127.0...v1.128.0

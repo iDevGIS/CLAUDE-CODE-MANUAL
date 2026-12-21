@@ -329,6 +329,13 @@ Usage: Claude can open web pages, take screenshots, click buttons, etc.
 - **MCP sign-in from a link Claude gives you** — after you finish in your browser, Claude Code asks you to confirm, with No selected; sessions that can't ask are sent to `/mcp`.
 - **`mcp_tool` hooks and lost connections** — in some cases they now block the action they guard when their server's connection or session is lost; set `"onFailure": "continue"` on the hook to let the action go ahead.
 
+### New in v2.1.354
+
+- **Send local files to connectors** that support it (terminal, VS Code, desktop app; not `-p`) — Claude asks before the first file to each one. On Team and Enterprise, an owner turns on File transfers.
+- **Save files that connectors offer** — they go in `connector-downloads` under `~/.claude/projects` (same surfaces; File transfers on Team and Enterprise).
+- **MCP sign-ins that Claude starts finish from your browser again** — without the second question in Claude Code that 2.1.353 added.
+- **Connectors with a reserved name are skipped** — cloud and Remote Control sessions skip a connector named, for example, `workspace` when the connector list updates; rename the connector to use it.
+
 ---
 
 ---

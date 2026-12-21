@@ -103,6 +103,7 @@ related:
 | `CLAUDE_CODE_IMAGE_THUMBNAILS` | Set to `0` to turn off image thumbnails in the fullscreen transcript (Ghostty and kitty; not on third-party providers). *(v2.1.353)* |
 | `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | Set to `0` to stop dialogs such as `/model` dimming the transcript in fullscreen (not on third-party providers). *(v2.1.353)* |
 | `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | Set to `0` to stop invisible characters showing as `U+` codes, which copied text includes (not on third-party providers). *(v2.1.353)* |
+| `CLAUDE_CODE_HORIZONTAL_SCROLL` | Set to `0` to wrap wide tables and code blocks in fullscreen instead of scrolling them horizontally with the mouse (not on third-party providers). *(v2.1.354)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | Set `1` to turn off the WebFetch tool. *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | Caps how many times a non-streaming fallback request that timed out is re-sent. *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | Screen reader mode now writes new or changed lines without first pausing with the cursor at the start of the line; set `50` to restore the pause. *(v2.1.287)* |
@@ -159,6 +160,7 @@ related:
 | `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | Asks for uncompressed model responses, for use behind a proxy that cuts compressed ones off; not advised yet for self-hosted runners or Remote Control. *(v2.1.331)* |
 | `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` | Set `1` on a Claude apps gateway with `oidc.use_proxy: true`: sign-in requests hand the proxy an `https` IdP's hostname even with `NO_PROXY` set. *(v2.1.331)* |
 | `VERTEX_REGION_CLAUDE_5_5_SONNET` | Region that `sonnet` and background requests on Google Cloud's Agent Platform read; with only the `4_5` variable set they go to `CLOUD_ML_REGION` or `us-east5`. See [[06-configuration]]. *(v2.1.332)* |
+| `VERTEX_REGION_CLAUDE_5_6_OPUS` / `VERTEX_REGION_CLAUDE_5_6_SONNET` | Region for Opus 5.6 / Sonnet 5.6 on Google Cloud's Agent Platform. Unset, the 5.6 models use the region set for 5.5 (and 5.5 stays if that region lacks them). *(v2.1.354)* |
 | `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` | Set `1` to stop a slow PowerShell parser before its retry starts, so the two don't run together. *(v2.1.333)* |
 | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | Changes how many times in a row an `asyncRewake` hook that keeps exiting with code 2 may wake Claude before wakes stop (default 8). See [[10-hooks]]. *(v2.1.333)* |
 

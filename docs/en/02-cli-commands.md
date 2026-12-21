@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.353         │
+│ Welcome to Claude Code v2.1.354         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -172,8 +172,8 @@ git checkout main
 **Example:**
 ```bash
 claude --model claude-fable-5-2  # Fable 5.2 — most capable, 1M context (new default Fable)
-claude --model opus              # Opus 5.5 (new default Opus, 1M context)
-claude --model sonnet            # Sonnet 5.5 (new default Sonnet, 1M context)
+claude --model opus              # Opus 5.6 (new default Opus, 1M context)
+claude --model sonnet            # Sonnet 5.6 (new default Sonnet, 1M context)
 claude --model haiku             # Haiku 5.5 (new default Haiku, 1M context)
 claude --model claude-opus-5     # Full name (specify exact version)
 ```
@@ -1173,7 +1173,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.353
+- run: npm install -g @anthropic-ai/claude-code@2.1.354
 ```
 
 ---

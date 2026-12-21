@@ -75,8 +75,8 @@ related:
 | Task | Recommended Model | Why |
 |------|-------------------|-----|
 | Hardest reasoning, huge context | Fable 5.2 | Most capable model, 1M context by default |
-| Architecture, complex bugs | Opus 5.5 | Deep thought, strong analysis |
-| General coding, ordinary bugs | Sonnet 5.5 | Fast, economical — the default |
+| Architecture, complex bugs | Opus 5.6 | Deep thought, strong analysis |
+| General coding, ordinary bugs | Sonnet 5.6 | Fast, economical — the default |
 | Boilerplate, data generation | Haiku 5.5 | Very fast and very cheap |
 
 ### Save Money

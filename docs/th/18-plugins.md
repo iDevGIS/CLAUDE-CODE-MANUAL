@@ -349,6 +349,10 @@ claude plugin uninstall --prune  # ถอนการติดตั้งแล
 - **`claude plugin disable --all` ไม่แตะ built-in plugin ที่เปิดเป็นค่าเริ่มต้น** — ถ้ารอบก่อนปิดไปแล้ว ให้รัน `claude plugin enable cc-plugin-<name>@builtin`
 - **VS Code: `/plugin install <plugin>@<marketplace>` และ `/plugin install <plugin> --marketplace <source>`** — เปิดขั้นติดตั้งของ plugin นั้น
 
+### 🆕 ใหม่ใน v2.1.354
+
+- **plugin ที่ติดตั้งจาก npm ต้องใช้ npm 7 ขึ้นไป** — ตัว wrapper ที่ครอบ `npm` ต้องส่งต่อ `NODE_OPTIONS` และอยู่ในโฟลเดอร์เดิม
+
 ---
 
 ---

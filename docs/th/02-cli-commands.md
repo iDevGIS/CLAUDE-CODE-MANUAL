@@ -51,7 +51,7 @@ related:
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.353         │
+│ Welcome to Claude Code v2.1.354         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -172,8 +172,8 @@ git checkout main
 **ตัวอย่าง:**
 ```bash
 claude --model claude-fable-5-2  # Fable 5.2 — เก่งสุด, context 1M (default Fable ตัวใหม่)
-claude --model opus              # ใช้ Opus 5.5 (default Opus ตัวใหม่, context 1M)
-claude --model sonnet            # ใช้ Sonnet 5.5 (default Sonnet ใหม่, context 1M)
+claude --model opus              # ใช้ Opus 5.6 (default Opus ตัวใหม่, context 1M)
+claude --model sonnet            # ใช้ Sonnet 5.6 (default Sonnet ใหม่, context 1M)
 claude --model haiku             # ใช้ Haiku 5.5 (default Haiku ใหม่, context 1M)
 claude --model claude-opus-5     # ใช้ชื่อเต็ม (ระบุ version ตรงๆ)
 ```
@@ -1173,7 +1173,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.353
+- run: npm install -g @anthropic-ai/claude-code@2.1.354
 ```
 
 ---

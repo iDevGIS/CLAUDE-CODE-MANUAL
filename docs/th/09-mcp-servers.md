@@ -329,6 +329,13 @@ claude --mcp-config ./mcp.json
 - **sign-in MCP จากลิงก์ที่ Claude ให้** — หลังทำเสร็จในเบราว์เซอร์ Claude Code จะถามยืนยันโดยเลือก No ไว้ก่อน; session ที่ถามไม่ได้จะถูกส่งไป `/mcp`
 - **`mcp_tool` hook เมื่อการเชื่อมต่อหลุด** — บางกรณีจะบล็อก action ที่ hook คุมอยู่เมื่อ connection หรือ session ของ server หลุด; ตั้ง `"onFailure": "continue"` ใน hook เพื่อให้ action ไปต่อ
 
+### 🆕 ใหม่ใน v2.1.354
+
+- **ส่งไฟล์ในเครื่องให้ connector** ที่รองรับ (terminal, VS Code, desktop app; ไม่รวม `-p`) — Claude จะถามก่อนส่งไฟล์แรกให้แต่ละตัว · บน Team และ Enterprise owner ต้องเปิด File transfers
+- **บันทึกไฟล์ที่ connector ส่งมา** — เก็บไว้ใน `connector-downloads` ใต้ `~/.claude/projects` (ใช้ได้ที่เดียวกัน และต้องเปิด File transfers บน Team/Enterprise)
+- **sign-in MCP ที่ Claude เริ่มให้ จบจาก browser ได้อีกครั้ง** — ไม่มีคำถามรอบสองใน Claude Code ที่เพิ่มมาใน 2.1.353 แล้ว
+- **connector ที่ใช้ชื่อสงวนจะถูกข้าม** — session บน cloud และ Remote Control จะข้าม connector ที่ชื่อเช่น `workspace` เมื่อรายการ connector อัปเดต · เปลี่ยนชื่อ connector เพื่อใช้งาน
+
 ---
 
 ---

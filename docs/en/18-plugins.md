@@ -349,6 +349,10 @@ claude plugin uninstall --prune  # Uninstall and cascade-remove its orphaned dep
 - **`claude plugin disable --all` leaves default-on built-in plugins alone** — if an earlier run turned one off, run `claude plugin enable cc-plugin-<name>@builtin`.
 - **VS Code: `/plugin install <plugin>@<marketplace>` and `/plugin install <plugin> --marketplace <source>`** — open that plugin's install step.
 
+### New in v2.1.354
+
+- **Plugins installed from npm need npm 7 or later** — a wrapper around `npm` has to pass on `NODE_OPTIONS` and stay in the same folder.
+
 ---
 
 ---

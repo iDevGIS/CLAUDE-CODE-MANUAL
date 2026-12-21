@@ -381,6 +381,16 @@ related:
 - **`/mcp` แสดง server ใน `.mcp.json` ที่รออนุมัติหรือถูกปฏิเสธ** — พร้อมบอกว่าต้องทำอะไรกับแต่ละตัว
 - **warning ใหม่ใน `/doctor` และ `claude doctor`** — เมื่อบริการ file-watching ของ macOS ใช้ memory มากเกินไป หรือ shell เริ่มช้าแม้ไม่มีไฟล์ startup
 
+### 🆕 ใหม่ใน v2.1.354
+
+- **`Shift+Up/Down` ปรับ effort** — บน Apple Terminal ใช้ `Ctrl+X` แล้ว `=` หรือ `-` · บน cloud ใช้ได้เฉพาะโมเดลใหม่สุด · ใช้ไม่ได้บน Claude apps gateway หรือ Claude API ที่ปิด telemetry
+- **effort เริ่มที่ medium บน Opus 5.6 และ Sonnet 5.6** — ระดับ effort หรือ auto-compact window ที่บันทึกไว้สำหรับ Opus 5.5 หรือ Sonnet 5.5 จะไม่ตามมา ตั้งใหม่ด้วย `/effort` หรือ `/autocompact`
+- **`/goal` รับได้ถึง 8,000 ตัวอักษร** (เดิม 4,000) — Claude หยุดเร็วขึ้นเมื่อบรรลุ goal แล้ว และบอกด้วยเมื่อ goal จบเพราะเงื่อนไขจำกัดอย่าง "or stop after 20 turns" เท่านั้น
+- **`/rewind` คง permission mode ปัจจุบันไว้** เมื่อเลือก prompt จากก่อนการ resume หรือ `/branch` · ถ้าเป็น prompt ใน plan mode ยังเปิด plan mode ให้เหมือนเดิม
+- **`/fast` บน Google Cloud's Agent Platform** — ใน terminal จะสลับไป Opus 5.6 ในที่ที่รัน fast ได้
+- **`/doctor prompt-audit` ตรวจ memory ที่บันทึกไว้ด้วย** — และหากฎสไตล์การเขียนอย่าง "sacrifice grammar" ที่ทำให้งานเขียนของ Claude แย่ลง
+- **`/status` เตือนเมื่อ `MEMORY.md` ใหญ่เกิน** — มีคำเตือนตอนเริ่มและบรรทัดใน `/status` เมื่อ `MEMORY.md` ของ auto memory เกินเพดานโหลด 200 บรรทัดหรือ 25KB
+
 ---
 
 ---

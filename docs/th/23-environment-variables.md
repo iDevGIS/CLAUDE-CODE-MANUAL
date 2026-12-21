@@ -103,6 +103,7 @@ related:
 | `CLAUDE_CODE_IMAGE_THUMBNAILS` | ตั้งเป็น `0` เพื่อปิด thumbnail รูปใน transcript แบบ fullscreen (Ghostty และ kitty; ไม่รวม third-party provider) *(v2.1.353)* |
 | `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | ตั้งเป็น `0` เพื่อไม่ให้ dialog เช่น `/model` ทำ transcript มืดลงใน fullscreen (ไม่รวม third-party provider) *(v2.1.353)* |
 | `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | ตั้งเป็น `0` เพื่อไม่ให้ตัวอักษรที่มองไม่เห็นแสดงเป็นรหัส `U+` ซึ่งติดไปกับข้อความที่ copy (ไม่รวม third-party provider) *(v2.1.353)* |
+| `CLAUDE_CODE_HORIZONTAL_SCROLL` | ตั้งเป็น `0` เพื่อให้ตารางและ code block ที่กว้างตัดบรรทัดแทนการเลื่อนแนวนอนด้วยเมาส์ใน fullscreen (ไม่รวม third-party provider) *(v2.1.354)* |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH` | ตั้ง `1` เพื่อปิด tool WebFetch *(v2.1.285)* |
 | `CLAUDE_CODE_NONSTREAMING_TIMEOUT_RETRIES` | จำกัดจำนวนครั้งที่ส่ง request แบบ non-streaming fallback ซ้ำเมื่อหมดเวลา *(v2.1.285)* |
 | `CLAUDE_AX_PREPARK_MS` | screen reader mode เขียนบรรทัดใหม่หรือบรรทัดที่เปลี่ยนโดยไม่หยุดพักให้ cursor ไปรอที่ต้นบรรทัดก่อนแล้ว · ตั้ง `50` เพื่อให้กลับมาหยุดพักเหมือนเดิม *(v2.1.287)* |
@@ -159,6 +160,7 @@ related:
 | `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | ขอ response ของโมเดลแบบไม่บีบอัด สำหรับใช้หลัง proxy ที่ตัด response แบบบีบอัดทิ้ง · ยังไม่แนะนำสำหรับ self-hosted runner หรือ Remote Control *(v2.1.331)* |
 | `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` | ตั้ง `1` บน Claude apps gateway ที่ใช้ `oidc.use_proxy: true` — request ตอน sign-in จะส่ง hostname ของ IdP แบบ `https` ให้ proxy แม้ตั้ง `NO_PROXY` ไว้ *(v2.1.331)* |
 | `VERTEX_REGION_CLAUDE_5_5_SONNET` | region ที่ `sonnet` และ background request บน Google Cloud's Agent Platform อ่าน · ถ้าตั้งไว้แค่ตัวแปร `4_5` จะไปที่ `CLOUD_ML_REGION` หรือ `us-east5` ดู [[06-configuration]] *(v2.1.332)* |
+| `VERTEX_REGION_CLAUDE_5_6_OPUS` / `VERTEX_REGION_CLAUDE_5_6_SONNET` | region ของ Opus 5.6 / Sonnet 5.6 บน Google Cloud's Agent Platform · ถ้าไม่ตั้ง โมเดล 5.6 จะใช้ region ที่ตั้งไว้สำหรับ 5.5 (และคงอยู่บน 5.5 ถ้า region นั้นไม่มี 5.6) *(v2.1.354)* |
 | `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` | ตั้ง `1` เพื่อหยุด PowerShell parser ที่ช้าก่อนที่ตัว retry จะเริ่ม ไม่ให้สองตัวรันพร้อมกัน *(v2.1.333)* |
 | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | ปรับจำนวนครั้งติดกันที่ hook `asyncRewake` ซึ่ง exit ด้วย code 2 ซ้ำ ๆ จะปลุก Claude ได้ก่อนหยุดปลุก (default 8) ดู [[10-hooks]] *(v2.1.333)* |
 

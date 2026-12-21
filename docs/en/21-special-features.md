@@ -50,7 +50,7 @@ Claude spends more time thinking on hard problems such as:
 
 Press `Meta+O` / `Alt+O`, or use `/fast`.
 
-Fast mode runs on **Opus 5 and Opus 4.8** (Opus 4.7 was removed in v2.1.219), with faster output. Fast mode for Opus 4.8 is deprecated and will be removed on November 30, 2026 — after that it returns an error instead of falling back; migrate to Opus 5.5. *(v2.1.316)* Fast mode also works on Vertex AI in the `global`, `us` and `eu` regions, falling back to standard speed if Vertex refuses it. *(v2.1.322)*
+Fast mode runs on **Opus 5 and Opus 4.8** (Opus 4.7 was removed in v2.1.219), with faster output. Fast mode for Opus 4.8 is deprecated and will be removed on November 30, 2026 — after that it returns an error instead of falling back; migrate to Opus 5.5. *(v2.1.316)* Fast mode also works on Vertex AI in the `global`, `us` and `eu` regions, falling back to standard speed if Vertex refuses it. *(v2.1.322)* Opus 5.6 also runs fast on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed); new fast-mode sessions stay on Opus 5.5 where Opus 5.6 can't run fast. *(v2.1.354)*
 
 ### Code Intelligence
 

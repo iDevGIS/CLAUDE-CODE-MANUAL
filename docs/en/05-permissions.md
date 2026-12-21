@@ -445,6 +445,14 @@ Skill(commit)                    # Specific skill
 - **Approval for gateway-managed `sandbox.autoAllowBashIfSandboxed`** — Claude Code asks before a gateway's managed settings turn it on.
 - **`find` with both `-prune` and `-delete` is refused** — in the Bash tool on macOS and Linux, since such commands could delete files in the pruned folder.
 
+### New in v2.1.354
+
+- **`sandbox.filesystem.ask`** — paths that sandboxed commands can't open until you allow them on a prompt.
+- **@-mentions leave out some symlinks that lead outside the project** — to attach one, add a `Read` allow rule for the file it leads to.
+- **"Sandbox blocked" line above the input removed** — blocked sites show under the command that was blocked, and the notice that a background command ended gives their number.
+- **Clickable sandbox prompts in fullscreen** — click a choice to answer, as well as pressing its keys.
+- **Auto mode for Bedrock sessions moved to Sonnet 5.6** — terminal and VS Code sessions start in auto mode if no mode is set; set `disableAutoMode` to `"disable"` to stop it.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

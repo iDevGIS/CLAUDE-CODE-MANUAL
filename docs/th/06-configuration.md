@@ -113,15 +113,17 @@ related:
 | **Fable 5.2** | `claude-fable-5-2` | **default Fable ตัวใหม่** (ตั้งแต่ Claude Code **2.1.321**); context **1M**; ราคา **$8/$40 ต่อ Mtok** + **cache read $0.20 ต่อ Mtok** — เก่งที่สุดที่เปิดให้ใช้ทั่วไป เหมาะกับงานคิดหนักสุด, context ใหญ่ และงาน agentic |
 | **Fable 5.1** | `claude-fable-5-1` | default Fable ตัวก่อน (Claude Code **2.1.257–2.1.320**); context **1M**; ราคา **$10/$50 ต่อ Mtok** + **cache read $0.25 ต่อ Mtok** · ค่าที่เคยเลือก Fable 5.1 ไว้จะย้ายไป `fable` — ใช้ `/model claude-fable-5-1` เพื่อสลับกลับ |
 | **Fable 5** | `claude-fable-5` | โมเดล **Mythos-class** default Fable รุ่นก่อนหน้านั้น (มาใน Claude Code **2.1.170**) มาพร้อม **context window 1M token เป็นค่าเริ่มต้น** |
-| **Opus 5.5** | `claude-opus-5-5` | **default Opus ตัวใหม่** (ตั้งแต่ Claude Code **2.1.280**); context **1M**; ราคา **$4/$20 ต่อ Mtok** + **cache read $0.20 ต่อ Mtok** |
+| **Opus 5.6** | `claude-opus-5-6` | **default Opus ตัวใหม่**บนแผนและ provider ส่วนใหญ่ (ตั้งแต่ Claude Code **2.1.354**); context **1M**; ราคา **$4/$20 ต่อ Mtok**; effort เริ่มที่ **medium** |
+| **Opus 5.5** | `claude-opus-5-5` | default Opus ตัวก่อน (Claude Code **2.1.280–2.1.353**; บน Enterprise ยังเป็น default อยู่ตอนนี้); context **1M**; ราคา **$4/$20 ต่อ Mtok** + **cache read $0.20 ต่อ Mtok** · ค่าที่เคยเลือก Opus 5.5 ไว้จะย้ายไป 5.6 — ใช้ `/model claude-opus-5-5` เพื่อสลับกลับ |
 | **Opus 5** | `claude-opus-5` | default Opus ตัวก่อน (Claude Code **2.1.219–2.1.278**); context **1M**; fast mode ราคา **$10/$50 ต่อ Mtok** |
 | **Opus 4.8** | `claude-opus-4-8` | เรือธง **Opus** ตัวก่อน; coding และวิเคราะห์บั๊กซับซ้อนเก่งสุด; default เป็น **high effort** กับงานหนัก |
-| **Sonnet 5.5** | `claude-sonnet-5-5` | **default Sonnet ตัวใหม่**บน Anthropic API (ตั้งแต่ Claude Code **2.1.284**); context **1M**; ราคา **$2/$10 ต่อ Mtok** + **cache read $0.10 ต่อ Mtok** (ตัวเลขค่าใช้จ่ายของ Claude Code ใช้ค่านี้ตั้งแต่ 2.1.296; เดิม $0.20) |
+| **Sonnet 5.6** | `claude-sonnet-5-6` | **default Sonnet ตัวใหม่**บนแผนและ provider ส่วนใหญ่ (ตั้งแต่ Claude Code **2.1.354**); context **1M**; ราคา **$2/$10 ต่อ Mtok**; effort เริ่มที่ **medium** |
+| **Sonnet 5.5** | `claude-sonnet-5-5` | default Sonnet ตัวก่อน (Claude Code **2.1.284–2.1.353**); context **1M**; ราคา **$2/$10 ต่อ Mtok** + **cache read $0.10 ต่อ Mtok** (ตัวเลขค่าใช้จ่ายของ Claude Code ใช้ค่านี้ตั้งแต่ 2.1.296; เดิม $0.20) |
 | **Sonnet 5** | `claude-sonnet-5` | default Sonnet ตัวก่อน (Claude Code **2.1.197–2.1.283**); สมดุล เร็ว, context **1M native** ($2/$10 ต่อ Mtok — เป็นราคา standard ตั้งแต่ 2.1.243) |
 | **Haiku 5.5** | `claude-haiku-5-5` | **default Haiku ตัวใหม่**บน Anthropic API (ตั้งแต่ Claude Code **2.1.293**); context **1M**; ราคา **$0.10/$0.50 ต่อ Mtok** ($0.50/$2.50 สำหรับ prompt เกิน 100K) — เร็วสุด ถูกสุด; สำหรับงานง่าย/boilerplate |
 | **Haiku 4.5** | `claude-haiku-4-5` | default Haiku ตัวก่อน |
 
-> หมายเหตุ: Fast mode ใช้กับ **Opus 5 และ Opus 4.8** (ถอด Opus 4.7 ออกจาก fast mode ใน 2.1.219; fast mode ของ Opus 4.8 ถูก deprecate ตั้งแต่ 30 ต.ค. 2026 และจะถูกถอด 30 พ.ย. 2026 — ย้ายไป Opus 5.5) — Fable 5.2 คือโมเดลที่เก่งที่สุดโดยรวม ส่วน Opus 5.5 คือ **default Opus** ตัวปัจจุบัน
+> หมายเหตุ: Fast mode ใช้กับ **Opus 5 และ Opus 4.8** (ถอด Opus 4.7 ออกจาก fast mode ใน 2.1.219; fast mode ของ Opus 4.8 ถูก deprecate ตั้งแต่ 30 ต.ค. 2026 และจะถูกถอด 30 พ.ย. 2026 — ย้ายไป Opus 5.5) · ตั้งแต่ 2.1.354 Opus 5.6 ใช้ fast mode ได้บน Agent Platform (Vertex) ของ Google Cloud และ Claude Models on Google Cloud (Anthropic managed) — Fable 5.2 คือโมเดลที่เก่งที่สุดโดยรวม ส่วน Opus 5.6 คือ **default Opus** ตัวปัจจุบัน
 
 ### 🆕 Settings ใหม่ใน v2.1.191
 
@@ -570,6 +572,21 @@ related:
 - **`x-api-key` เมื่อใช้ `ANTHROPIC_AUTH_TOKEN` กับ `ANTHROPIC_BASE_URL` แบบกำหนดเอง** — มีแค่ `ANTHROPIC_API_KEY`, `apiKeyHelper` หรือ custom header ที่ตั้งค่านี้; ตั้งอย่างใดอย่างหนึ่งถ้า proxy ตอบ 401
 - **toggle ใหม่ใน `/config`** — "Reduce motion" (animation ส่วนใหญ่หยุดนิ่งเมื่อเปิด Reduce Motion ของ Mac) และ "Show previews in local notifications" (desktop notification ของบัญชี claude.ai ส่วนใหญ่แสดงชื่อ session และต้นคำตอบของ Claude)
 - **การแสดงผล fullscreen (ไม่รวม third-party provider)** — thumbnail รูปใน transcript บน Ghostty และ kitty (ปิดด้วย `CLAUDE_CODE_IMAGE_THUMBNAILS=0`), dialog เช่น `/model` ทำให้ transcript มืดลง (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`) และตัวอักษรที่มองไม่เห็นแสดงเป็นรหัส `U+` ซึ่งติดไปกับข้อความที่ copy ด้วย (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`)
+
+### 🆕 ใหม่ใน v2.1.354
+
+- **Claude Opus 5.6** (`claude-opus-5-6`) และ **Claude Sonnet 5.6** (`claude-sonnet-5-6`) — **default Opus และ Sonnet ตัวใหม่**บนแผนและ provider ส่วนใหญ่: context 1M, ราคา **$4/$20** และ **$2/$10 ต่อ Mtok** · effort เริ่มที่ medium
+- **ค่าที่เคยเลือก 5.5 ย้ายไป 5.6** — Opus 5.5 และ Sonnet 5.5 ที่บันทึกไว้ในบัญชีจะย้ายไป 5.6 (บน Enterprise เมื่อ admin อนุญาต) ส่วน model ID ใน settings คงเดิม · จะกลับไปใช้ `/model claude-opus-5-5`
+- **Enterprise** — Opus 5.6 และ Sonnet 5.6 ปิดไว้ก่อน admin เปิดได้ · เมื่อเปิดแล้ว `opus`, `sonnet` และค่า 5.5 ที่บันทึกไว้จะใช้ 5.6 แต่ default ยังเป็น Opus 5.5 ไปก่อน
+- **default Opus ต้องมี data retention** — ยกเว้นองค์กรที่ได้รับการยืนยัน zero data retention กับโมเดลนั้น · ถ้าจะอยู่กับ Opus 5.5 ให้ตั้ง `ANTHROPIC_DEFAULT_OPUS_MODEL`
+- **Fast mode** — Opus 5.6 รัน fast ได้บน Google Cloud's Agent Platform (Vertex) และ Claude Models on Google Cloud (Anthropic managed) · session ใหม่ใน terminal และ VS Code ที่เปิด fast mode จะคงอยู่บน Opus 5.5 ในที่ที่ Opus 5.6 รัน fast ไม่ได้ · `"fastMode": true` ใน `--settings` ตอนนี้รัน Opus 5.6 แบบ fast บน Agent Platform ในราคาสองเท่า (region `global`, `us` และ `eu`)
+- **cloud provider** — Opus และ Sonnet ขยับเป็น 5.6 บน Agent Platform และ Bedrock region ส่วนใหญ่ (ถ้าไม่มี quota request จะ fail หรือค้าง: ตั้ง `ANTHROPIC_DEFAULT_OPUS_MODEL` และ `ANTHROPIC_DEFAULT_SONNET_MODEL`) · Microsoft Foundry ใช้ Sonnet 5.6 เป็น default · Bedrock ใน EU, ญี่ปุ่น และออสเตรเลียยังอยู่บน Opus/Sonnet รุ่นเก่าจนกว่าจะมี profile 5.6 (`ANTHROPIC_BEDROCK_REGION_PREFIX=global` ย้ายทุกโมเดลไป global profile) · 5.6 ยังไม่มีบน Mantle endpoint ของ Bedrock · Claude Platform on AWS, Claude Models on Google Cloud และ Bedrock Mantle จะสลับไป Opus/Sonnet รุ่นเก่าถ้าบัญชีไม่มีรุ่นใหม่
+- **`sonnet` และ `opusplan` บน Bedrock และ Claude Platform on AWS** หมายถึง Sonnet 5.6 แล้ว (เดิม 4.5 / 4.6) ซึ่งทำให้ to-do list ปิดไป · ตั้ง `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` เพื่อคงไว้
+- **skill และ command ที่มี `model: opus`, `sonnet` หรือ `haiku`** บน Bedrock, Agent Platform และ Foundry จะใช้เวอร์ชันของตระกูลนั้นตาม session
+- **Claude apps gateway คงอยู่บนโมเดล 5.5** — `auto_include_builtin_models` ไม่รวม Opus 5.6 และ Sonnet 5.6 ซึ่งจะถูกปฏิเสธจนกว่า admin จะใส่ไว้ใน `models`
+- **`enforceAvailableModels`** คง default model ตัวก่อนไว้เมื่อ list อนุญาตตัวนั้นแต่ไม่อนุญาตตัวใหม่ แทนการหยิบรายการแรก
+- **Breaking: `sonnet` กับ `CLAUDE_CODE_EXTRA_BODY`** — Sonnet 5.6 จะ error ถ้าตั้ง thinking เป็น `disabled` หรือ `between_tools` · ลบค่านั้นออก หรือ pin Sonnet 5.5 ซึ่งรับ `between_tools` ได้
+- **`forceLoginOrgUUID` ร่วมกับ `forceRemoteSettingsRefresh`** — session บางตัวที่ login จากองค์กรอื่นจะเริ่มไม่ได้แล้ว · รัน `claude auth logout` แล้ว `claude auth login`
 
 ### การ Persist ของ `/config` และ `/model`
 

@@ -56,14 +56,16 @@ Set the `model` key to any of these (newest → cheapest):
 - **Fable 5.2** (`claude-fable-5-2`) — the **new default Fable model** (since Claude Code **2.1.321**): **1M context**, **$8/$40 per Mtok** with **$0.20/Mtok cache reads** — the most capable model generally available. Best for the hardest reasoning, large-context, and agentic work.
 - **Fable 5.1** (`claude-fable-5-1`) — the previous default Fable model (Claude Code 2.1.257–2.1.320); **1M context**, **$10/$50 per Mtok** with **$0.25/Mtok cache reads**. Saved Fable 5.1 picks move to `fable`; `/model claude-fable-5-1` switches back.
 - **Fable 5** (`claude-fable-5`) — an earlier default **Mythos-class** Fable model; introduced in Claude Code **2.1.170**. Ships with a **1M-token context window by default**.
-- **Opus 5.5** (`claude-opus-5-5`) — the **new default Opus model** (since Claude Code 2.1.280); **1M context**; **$4/$20 per Mtok** with **$0.20/Mtok cache reads**.
+- **Opus 5.6** (`claude-opus-5-6`) — the **new default Opus model** on most plans and providers (since Claude Code **2.1.354**); **1M context**; **$4/$20 per Mtok**; effort starts at **medium**.
+- **Opus 5.5** (`claude-opus-5-5`) — the previous default Opus model (Claude Code 2.1.280–2.1.353; still the default on Enterprise for now); **1M context**; **$4/$20 per Mtok** with **$0.20/Mtok cache reads**. Saved Opus 5.5 picks move to 5.6; `/model claude-opus-5-5` switches back.
 - **Opus 5** (`claude-opus-5`) — the previous default Opus model (Claude Code 2.1.219–2.1.278); **1M context**; fast mode at **$10/$50 per Mtok**.
 - **Opus 4.8** (`claude-opus-4-8`) — previous **Opus** flagship; top-tier coding and complex-bug analysis; defaults to **high effort** on demanding tasks.
-- **Sonnet 5.5** (`claude-sonnet-5-5`) — the **new default Sonnet model** on the Anthropic API (since Claude Code 2.1.284); **1M context**; **$2/$10 per Mtok** with **$0.10/Mtok cache reads** (Claude Code's cost figures use this since 2.1.296; was $0.20).
+- **Sonnet 5.6** (`claude-sonnet-5-6`) — the **new default Sonnet model** on most plans and providers (since Claude Code **2.1.354**); **1M context**; **$2/$10 per Mtok**; effort starts at **medium**.
+- **Sonnet 5.5** (`claude-sonnet-5-5`) — the previous default Sonnet model (Claude Code 2.1.284–2.1.353); **1M context**; **$2/$10 per Mtok** with **$0.10/Mtok cache reads** (Claude Code's cost figures use this since 2.1.296; was $0.20).
 - **Sonnet 5** (`claude-sonnet-5`) — the previous default Sonnet model (Claude Code 2.1.197–2.1.283); balanced and fast, with a **native 1M-token context window** ($2/$10 per Mtok — its standard list price since 2.1.243).
 - **Haiku 5.5** (`claude-haiku-5-5`) — the **new default Haiku model** on the Anthropic API (since Claude Code 2.1.293); **1M context**; **$0.10/$0.50 per Mtok** ($0.50/$2.50 for prompts over 100K) — fastest, cheapest; for easy/boilerplate tasks.
 - **Haiku 4.5** (`claude-haiku-4-5`) — the previous default Haiku model.
-- Fast mode runs on **Opus 5 and Opus 4.8** (Opus 4.7 was removed from fast mode in 2.1.219). Fast mode for Opus 4.8 is deprecated as of October 30, 2026 and will be removed on November 30, 2026 — migrate to Opus 5.5.
+- Fast mode runs on **Opus 5 and Opus 4.8** (Opus 4.7 was removed from fast mode in 2.1.219). Fast mode for Opus 4.8 is deprecated as of October 30, 2026 and will be removed on November 30, 2026 — migrate to Opus 5.5. Since 2.1.354, Opus 5.6 also runs fast on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed).
 
 ### Example settings.json
 
@@ -570,6 +572,21 @@ Set the `model` key to any of these (newest → cheapest):
 - **`x-api-key` with `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`** — only `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header sets it; set one if your proxy answers 401.
 - **New `/config` toggles** — "Reduce motion" (most animations hold still when your Mac's Reduce Motion setting is on) and "Show previews in local notifications" (desktop notifications on most claude.ai accounts now show the session's name and the start of Claude's reply).
 - **Fullscreen display (not on third-party providers)** — image thumbnails in the transcript in Ghostty and kitty (`CLAUDE_CODE_IMAGE_THUMBNAILS=0` turns them off), dialogs such as `/model` dim the transcript (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`), and invisible characters show as `U+` codes that copied text includes (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`).
+
+### New in v2.1.354
+
+- **Claude Opus 5.6** (`claude-opus-5-6`) and **Claude Sonnet 5.6** (`claude-sonnet-5-6`) — the new **default Opus and Sonnet** on most plans and providers: 1M context, **$4/$20** and **$2/$10 per Mtok**; effort starts at medium.
+- **Saved 5.5 picks move to 5.6** — Opus 5.5 and Sonnet 5.5 picks saved to your account move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use `/model claude-opus-5-5`.
+- **Enterprise** — Opus 5.6 and Sonnet 5.6 are off at first and an admin can turn them on; `opus`, `sonnet` and saved 5.5 picks then use them, but the default stays on Opus 5.5 for now.
+- **Default Opus requires data retention** — unless your organization is confirmed for zero data retention with it; to stay on Opus 5.5, set `ANTHROPIC_DEFAULT_OPUS_MODEL`.
+- **Fast mode** — Opus 5.6 runs fast on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed); new terminal and VS Code sessions with fast mode on stay on Opus 5.5 where Opus 5.6 can't run fast. `"fastMode": true` in `--settings` now runs Opus 5.6 fast on Agent Platform at double the price (`global`, `us` and `eu` regions).
+- **Cloud providers** — Opus and Sonnet move to 5.6 on Agent Platform and most Bedrock regions (with no quota, requests fail or hang: set `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`); Microsoft Foundry defaults to Sonnet 5.6; Bedrock stays on an older Opus and Sonnet in the EU, Japan and Australia while they have no 5.6 profile (`ANTHROPIC_BEDROCK_REGION_PREFIX=global` moves all models to global profiles); 5.6 isn't on Bedrock's Mantle endpoint yet. Claude Platform on AWS, Claude Models on Google Cloud and Bedrock Mantle switch to an older Opus or Sonnet when your account lacks the new one.
+- **`sonnet` and `opusplan` on Bedrock and Claude Platform on AWS** now mean Sonnet 5.6 (was 4.5 / 4.6), which turns the to-do list off; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` keeps it.
+- **Skills and commands with `model: opus`, `sonnet` or `haiku`** on Bedrock, Agent Platform and Foundry use the session's version of that family.
+- **Claude apps gateway stays on the 5.5 models** — `auto_include_builtin_models` leaves out Opus 5.6 and Sonnet 5.6; they are refused until an admin lists them under `models`.
+- **`enforceAvailableModels`** keeps the previous default model when the list allows it but not the new one, instead of taking the first entry.
+- **Breaking: `sonnet` with `CLAUDE_CODE_EXTRA_BODY`** — Sonnet 5.6 gives an error if it sets thinking to `disabled` or `between_tools`; drop that setting, or pin Sonnet 5.5, which accepts `between_tools`.
+- **`forceLoginOrgUUID` with `forceRemoteSettingsRefresh`** — some sessions with a login from another organization no longer start; run `claude auth logout`, then `claude auth login`.
 
 ---
 
