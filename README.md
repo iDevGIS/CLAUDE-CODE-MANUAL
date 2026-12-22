@@ -11,8 +11,8 @@
 
 [![Made with Claude Code](https://img.shields.io/badge/Made_with-Claude_Code-7B61FF?style=for-the-badge)](https://docs.claude.com/claude-code)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.354-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
-[![Manual](https://img.shields.io/badge/Manual-v1.131.0-22C55E?style=flat-square)](./CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-v2.1.355-7B61FF?style=flat-square)](https://docs.claude.com/claude-code)
+[![Manual](https://img.shields.io/badge/Manual-v1.132.0-22C55E?style=flat-square)](./CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-TH_%2B_EN-3B82F6?style=flat-square)](./README.EN.md)
 [![Obsidian Ready](https://img.shields.io/badge/Obsidian-Ready-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](./docs/th/README.md)
 [![Last commit](https://img.shields.io/github/last-commit/iDevGIS/CLAUDE-CODE-MANUAL?style=flat-square&color=orange)](https://github.com/iDevGIS/CLAUDE-CODE-MANUAL/commits)
@@ -33,7 +33,7 @@
 
 ---
 
-## 🆕 มีอะไรใหม่ — sync ตาม Claude Code `v2.1.354`
+## 🆕 มีอะไรใหม่ — sync ตาม Claude Code `v2.1.355`
 
 > คู่มืออัปเดตตรงเวอร์ชันล่าสุด ครอบคลุมของใหม่เหล่านี้แล้ว 👇
 
@@ -200,7 +200,7 @@
 | 🧩 **Skills จาก MCP server GA + `ctrl+x d` + `onFailure` ของ `mcp_tool` hook** | Skills จาก MCP server เป็น GA · `earlier_results` ใน `claude -p --output-format json` · `ctrl+x d` ปฏิเสธ site/คำสั่งที่ถูกบล็อก · auto mode เห็นกฎบล็อกใน settings · `"onFailure": "continue"` ของ `mcp_tool` hook · Mods `$.mcp.call` `{ asApp: true }` · คำเตือนปลดระวาง Opus 4.1 · `CLAUDE_CODE_IMAGE_THUMBNAILS` / `CLAUDE_CODE_DIM_BEHIND_DIALOGS` / `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` (v2.1.353) |
 | 🚀 **Opus 5.6 + Sonnet 5.6 เป็น default + ส่งไฟล์ให้ connector** | `claude-opus-5-6` / `claude-sonnet-5-6` เป็น default Opus/Sonnet (effort เริ่มที่ medium) · ส่งไฟล์ในเครื่องให้ connector และบันทึกไฟล์จาก connector ลง `connector-downloads` · `Shift+Up/Down` ปรับ effort · `sandbox.filesystem.ask` · `/goal` รับได้ 8,000 ตัวอักษร · `mcp_tool` hook retry แทนบล็อก · ยกเลิก `SubagentStop` บล็อก structured output · plugin จาก npm ต้องใช้ npm 7+ · `CLAUDE_CODE_HORIZONTAL_SCROLL` / `VERTEX_REGION_CLAUDE_5_6_OPUS` / `VERTEX_REGION_CLAUDE_5_6_SONNET` (v2.1.354) |
 
-> 📋 ดูครบทุกเวอร์ชันใน [`CHANGELOG.md`](./CHANGELOG.md) — คู่มืออ้างอิง Claude Code `v2.1.354` (manual `v1.131.0`)
+> 📋 ดูครบทุกเวอร์ชันใน [`CHANGELOG.md`](./CHANGELOG.md) — คู่มืออ้างอิง Claude Code `v2.1.355` (manual `v1.132.0`)
 
 ---
 
@@ -223,7 +223,7 @@
 <td width="33%" align="center" valign="top">
 
 ### 🔄 อัปเดตสด
-ตรงกับ Claude Code **v2.1.354** + โมเดล Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5
+ตรงกับ Claude Code **v2.1.355** + โมเดล Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5
 
 </td>
 </tr>
@@ -283,7 +283,7 @@ Repo นี้เป็น **คู่มือภาษาไทยและอ
 
 เนื้อหารวมทั้งหมด **5,000+ บรรทัด** แบ่งเป็น **26 หัวข้อหลัก + 15 atomic notes พิเศษ** (ชุดมือใหม่ 4 บท, Deep Dives 3 บท, Tutorial 3 ตอน, Cookbook 40+ recipes, Cost Management, Security, Use Cases, Tool Comparisons) พร้อมตัวอย่าง CLI, config, และ flow การทำงานจริง
 
-> **Claude Code Version:** `2.1.354`
+> **Claude Code Version:** `2.1.355`
 > _เนื้อหาในคู่มืออ้างอิงจาก Claude Code เวอร์ชันนี้ — feature/flag/command บางส่วนอาจเปลี่ยนใน version ใหม่กว่า_
 
 📕 **อ่านคู่มือเต็ม:**
