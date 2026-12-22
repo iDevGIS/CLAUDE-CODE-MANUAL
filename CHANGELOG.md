@@ -25,6 +25,19 @@
 
 ---
 
+## [1.133.0] — 2026-12-23
+
+### Compatibility
+- **Claude Code:** `v2.1.356+`
+
+### Changed
+- Version strings bump `2.1.355` → `2.1.356` (welcome banner, npm pin, ตัวอย่างใน tutorial, compatibility ของ ProjectEx2, badge/version ใน README.md + README.EN.md) — heading "New in" และ version stamp ประวัติคงไว้ตามเดิม
+
+### Why
+- Claude Code `v2.1.356` มีแค่ "Bug fixes and reliability improvements" ตาม changelog ทางการ — ไม่มี model/คำสั่ง/flag/setting/env var ใหม่ จึงไม่มี section "New in" เพิ่ม แค่ sync เลขเวอร์ชันให้ตรงกับ npm latest
+
+---
+
 ## [1.132.0] — 2026-12-22
 
 ### Compatibility
@@ -2967,6 +2980,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.133.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.132.0...v1.133.0
 [1.132.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.131.0...v1.132.0
 [1.131.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.130.0...v1.131.0
 [1.130.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.129.0...v1.130.0
