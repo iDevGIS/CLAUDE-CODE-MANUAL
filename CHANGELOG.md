@@ -25,6 +25,23 @@
 
 ---
 
+## [1.135.0] — 2026-12-24
+
+### Compatibility
+- **Claude Code:** `v2.1.358+`
+
+### Added
+- **ch.05 Permissions** — section "New in v2.1.358": บน Windows auto mode ตรวจ `rm` ใน Git Bash ที่ไม่ได้เขียนเป้าหมายไว้ตรง ๆ แทนการถามหรือปฏิเสธ
+- แถว What's new ของ v2.1.358 ใน README.md + README.EN.md
+
+### Changed
+- Version strings bump `2.1.357` → `2.1.358` (welcome banner, npm pin, ตัวอย่างใน tutorial, compatibility ของ ProjectEx2, badge/version ใน README.md + README.EN.md) — heading "New in" และ version stamp ประวัติคงไว้ตามเดิม
+
+### Why
+- Claude Code `v2.1.358` มีการเปลี่ยนแปลงข้อเดียวตาม changelog ทางการ คือพฤติกรรมของ auto mode บน Windows — ไม่มี model/คำสั่ง/flag/setting/env var ใหม่
+
+---
+
 ## [1.134.0] — 2026-12-23
 
 ### Compatibility
@@ -2993,6 +3010,7 @@
 ---
 
 [Unreleased]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.33.0...HEAD
+[1.135.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.134.0...v1.135.0
 [1.134.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.133.0...v1.134.0
 [1.133.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.132.0...v1.133.0
 [1.132.0]: https://github.com/your-org/CLAUDE-CODE-MANUAL/compare/v1.131.0...v1.132.0

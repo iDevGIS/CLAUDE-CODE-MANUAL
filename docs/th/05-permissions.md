@@ -482,6 +482,10 @@ Skill(commit)                    # Skill เฉพาะ
 - **prompt ของ sandbox ใน fullscreen คลิกได้** — คลิกตัวเลือกเพื่อตอบได้ นอกเหนือจากกดปุ่ม
 - **auto mode สำหรับ session บน Bedrock ที่ย้ายไป Sonnet 5.6** — session ใน terminal และ VS Code จะเริ่มใน auto mode ถ้าไม่ได้ตั้ง mode ไว้ · ตั้ง `disableAutoMode` เป็น `"disable"` เพื่อปิด
 
+### 🆕 ใหม่ใน v2.1.358
+
+- **Windows: auto mode ตรวจ `rm` ที่ไม่ได้ระบุเป้าหมายชัด ๆ** — ใน Git Bash ถ้าเป้าหมายไม่ได้เขียนไว้ตรง ๆ เช่น `cd out && rm -rf *` ตอนนี้ auto mode จะตรวจคำสั่งให้ แทนการถามหรือปฏิเสธ
+
 ---
 
 ---

@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.357         │
+│ Welcome to Claude Code v2.1.358         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > Please read src/index.ts for me
@@ -955,7 +955,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin the version in setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.357
+- run: npm install -g @anthropic-ai/claude-code@2.1.358
 ```
 
 #### Pitfall 10: Expecting `--bare` to Disable the **Network** Too
@@ -2255,6 +2255,10 @@ Skill(commit)                    # Specific skill
 - **"Sandbox blocked" line above the input removed** — blocked sites show under the command that was blocked, and the notice that a background command ended gives their number.
 - **Clickable sandbox prompts in fullscreen** — click a choice to answer, as well as pressing its keys.
 - **Auto mode for Bedrock sessions moved to Sonnet 5.6** — terminal and VS Code sessions start in auto mode if no mode is set; set `disableAutoMode` to `"disable"` to stop it.
+
+### New in v2.1.358
+
+- **Windows: auto mode checks an `rm` with an unclear target** — in Git Bash, when the target isn't written out, such as `cd out && rm -rf *`, auto mode now checks the command instead of asking or refusing.
 
 ---
 
@@ -6924,7 +6928,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-If you see a version number (e.g. `2.1.357`) → success! If not, see 01. Installation for more details.
+If you see a version number (e.g. `2.1.358`) → success! If not, see 01. Installation for more details.
 
 ### Step 2: Your first conversation (5 minutes)
 

@@ -453,6 +453,10 @@ Skill(commit)                    # Specific skill
 - **Clickable sandbox prompts in fullscreen** — click a choice to answer, as well as pressing its keys.
 - **Auto mode for Bedrock sessions moved to Sonnet 5.6** — terminal and VS Code sessions start in auto mode if no mode is set; set `disableAutoMode` to `"disable"` to stop it.
 
+### New in v2.1.358
+
+- **Windows: auto mode checks an `rm` with an unclear target** — in Git Bash, when the target isn't written out, such as `cd out && rm -rf *`, auto mode now checks the command instead of asking or refusing.
+
 ### Rule Priority
 
 1. **Deny** (highest) — always block

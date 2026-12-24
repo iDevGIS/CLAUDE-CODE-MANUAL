@@ -160,7 +160,7 @@ claude auth status
 ```bash
 $ claude
 ╭─────────────────────────────────────────╮
-│ Welcome to Claude Code v2.1.357         │
+│ Welcome to Claude Code v2.1.358         │
 │ Working directory: ~/my-project         │
 ╰─────────────────────────────────────────╯
 > ช่วยอ่านไฟล์ src/index.ts ให้หน่อย
@@ -1204,7 +1204,7 @@ claude --allowedTools "Bash(git *),Bash(npm test),Bash(npm run *)"
 
 ✅ **Pin version ใน setup:**
 ```yaml
-- run: npm install -g @anthropic-ai/claude-code@2.1.357
+- run: npm install -g @anthropic-ai/claude-code@2.1.358
 ```
 
 #### Pitfall 10: คาดหวัง `--bare` ปิด **เครือข่าย** ด้วย
@@ -2249,6 +2249,10 @@ Skill(commit)                    # Skill เฉพาะ
 - **ถอดบรรทัด "Sandbox blocked" เหนือช่องพิมพ์** — site ที่ถูกบล็อกจะแสดงใต้คำสั่งที่ถูกบล็อก และข้อความแจ้งว่า background command จบแล้วจะบอกจำนวนให้
 - **prompt ของ sandbox ใน fullscreen คลิกได้** — คลิกตัวเลือกเพื่อตอบได้ นอกเหนือจากกดปุ่ม
 - **auto mode สำหรับ session บน Bedrock ที่ย้ายไป Sonnet 5.6** — session ใน terminal และ VS Code จะเริ่มใน auto mode ถ้าไม่ได้ตั้ง mode ไว้ · ตั้ง `disableAutoMode` เป็น `"disable"` เพื่อปิด
+
+### 🆕 ใหม่ใน v2.1.358
+
+- **Windows: auto mode ตรวจ `rm` ที่ไม่ได้ระบุเป้าหมายชัด ๆ** — ใน Git Bash ถ้าเป้าหมายไม่ได้เขียนไว้ตรง ๆ เช่น `cd out && rm -rf *` ตอนนี้ auto mode จะตรวจคำสั่งให้ แทนการถามหรือปฏิเสธ
 
 ---
 
@@ -6910,7 +6914,7 @@ irm https://claude.ai/install.ps1 | iex
 claude --version
 ```
 
-ถ้าขึ้นเลข version (เช่น `2.1.357`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
+ถ้าขึ้นเลข version (เช่น `2.1.358`) → สำเร็จ! ถ้ายังเขียวๆ ดูที่ 01. การติดตั้ง เพิ่มเติม
 
 ### Step 2: คุยครั้งแรก (5 นาที)
 
